@@ -1223,12 +1223,12 @@ Cmplx tempimp;
 							tempimp=tempimp+YMatrix[m+2][k][n];
 						}
 						tempimp=Cmplx(1,0)/tempimp;
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.005*(1+AnalysisFrequency));f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.03);f++;
 					}
 					else
 					{
 						tempimp=-1*Cmplx(1,0)/YMatrix[m+2][j][k];
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.005*(1+AnalysisFrequency));f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.03);f++;
 					}
 				}
 			}
