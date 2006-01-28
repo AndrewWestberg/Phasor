@@ -653,7 +653,7 @@ double Pi=4*atan(1.);
 				OutT(pDC,360,y,"Common Point Impedance");
 				OutT(pDC,550,y,"VSWR");
 				inc(pDC,20);
-				OutD(pDC,150,y,pDoc->m_Phasor.Frequency-0.01);
+				OutD(pDC,150,y,pDoc->m_Phasor.Frequency-0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
 				OutC(pDC,360,y,pDoc->m_Phasor.CPImped[j][1]);
 				OutD(pDC,550,y,pDoc->m_Phasor.vswr[j][1]);
 				inc(pDC,20);
@@ -661,7 +661,7 @@ double Pi=4*atan(1.);
 				OutC(pDC,360,y,pDoc->m_Phasor.CPImped[j][2]);
 				OutD(pDC,550,y,pDoc->m_Phasor.vswr[j][2]);
 				inc(pDC,20);
-				OutD(pDC,150,y,pDoc->m_Phasor.Frequency+0.01);
+				OutD(pDC,150,y,pDoc->m_Phasor.Frequency+0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
 				OutC(pDC,360,y,pDoc->m_Phasor.CPImped[j][3]);
 				OutD(pDC,550,y,pDoc->m_Phasor.vswr[j][3]);
 				inc(pDC,50);
@@ -670,9 +670,11 @@ double Pi=4*atan(1.);
 				*******/
 				OutT(pDC,360,y,"Field Ratios");
 				inc(pDC,20);
-				OutT(pDC,150,y,"-0.01 MHz");
+				sprintf(str,"-%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
+				OutT(pDC,150,y,str);
 				OutT(pDC,360,y,"Carrier");
-				OutT(pDC,550,y,"+0.01 MHz");
+				sprintf(str,"+%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
+				OutT(pDC,550,y,str);
 				inc(pDC,30);
 				for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 				{
@@ -705,10 +707,13 @@ double Pi=4*atan(1.);
 void CPhasorView::DrawView2(CPhasorDoc *pDoc, CDC *pDC)
 {
 int j,direction;
+char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	pDC->TextOut(10,-10,"-10 KHz Pattern <GREEN>");
-	pDC->TextOut(10,-50,"+10 KHz Pattern <BLUE>");
+	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-10,str);
+	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
 	pDC->Ellipse(164,-84,516,-436);
@@ -748,10 +753,13 @@ int j,direction;
 void CPhasorView::DrawView3(CPhasorDoc *pDoc, CDC *pDC)
 {
 int j,direction;
+char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	pDC->TextOut(10,-10,"-10 KHz Pattern <GREEN>");
-	pDC->TextOut(10,-50,"+10 KHz Pattern <BLUE>");
+	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-10,str);
+	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
 	pDC->Ellipse(164,-84,516,-436);
@@ -791,10 +799,13 @@ int j,direction;
 void CPhasorView::DrawView4(CPhasorDoc *pDoc, CDC *pDC)
 {
 int j,direction;
+char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	pDC->TextOut(10,-10,"-10 KHz Pattern <GREEN>");
-	pDC->TextOut(10,-50,"+10 KHz Pattern <BLUE>");
+	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-10,str);
+	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
 	pDC->Ellipse(164,-84,516,-436);

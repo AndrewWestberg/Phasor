@@ -223,6 +223,7 @@ double re,im;
 			for(j=0;j<=349;j++)
 				for(k=0;k<=254;k++)
 					ar << m_Phasor.WCAP[i][j][k];
+		ar << m_Phasor.AnalysisFrequency;
 	}
 	else
 	{
@@ -348,6 +349,7 @@ double re,im;
 			for(j=0;j<=349;j++)
 				for(k=0;k<=254;k++)
 					ar >> m_Phasor.WCAP[i][j][k];
+		ar >> m_Phasor.AnalysisFrequency;
 	}
 }
 
@@ -1259,6 +1261,7 @@ double omega;
 	CDialogPiDesign dlg9;
 	CDialogCommonTeeDesign dlg10;
 	CDialogZeroDegPhaseDesign dlg11;
+	CDialogAnalysisFreq dlg12;
 
 	BOOL cont=TRUE;
 	static int i,j;
@@ -4022,7 +4025,25 @@ double omega;
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		
-		case 65: //do system analysis
+		case 65: //do analysis frequency
+			dlg12.m_AnalysisFrequency = m_Phasor.AnalysisFrequency;
+			i = dlg12.DoModal();
+			if(i == IDOK)
+			{
+				i = 1;
+				m_Phasor.AnalysisFrequency = dlg12.m_AnalysisFrequency;
+			}
+			else if(i == IDCANCEL)
+			{
+				i = 0;
+			}
+			else
+			{
+				i = -1;
+			}
+			position += i;
+			break;
+		case 66: //do system analysis
 			m_Phasor.FileBuild();
 			BeginWaitCursor();
 			m_Phasor.RunWCAP();
@@ -4034,7 +4055,7 @@ double omega;
 
 		default:
 			i=0;
-			position=64;
+			position=65;
 			break;
 		}//end switch
 		

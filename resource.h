@@ -1,5 +1,5 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Developer Studio generated include file.
+// Microsoft Visual C++ generated include file.
 // Used by Phasor.rc
 //
 #define IDD_ABOUTBOX                    100
@@ -40,6 +40,7 @@
 #define IDD_DIALOG_RUNONCE              158
 #define IDI_FLAG                        159
 #define IDS_REG_SAMPLING                160
+#define IDD_DIALOG_ANALYSISFREQ         160
 #define IDC_EDIT_CALL                   1000
 #define IDC_EDIT_TOWERS                 1001
 #define IDC_EDIT_FREQUENCY              1002
@@ -437,6 +438,8 @@
 #define IDC_POWER2                      1347
 #define IDC_MODEA                       1348
 #define IDC_MODEB                       1349
+#define IDC_COMBO1                      1350
+#define IDC_EDIT_ANALYSIS_FREQ          1350
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -454,9 +457,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        160
+#define _APS_NEXT_RESOURCE_VALUE        162
 #define _APS_NEXT_COMMAND_VALUE         32787
-#define _APS_NEXT_CONTROL_VALUE         1350
+#define _APS_NEXT_CONTROL_VALUE         1351
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

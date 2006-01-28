@@ -1,4 +1,4 @@
-//Microsoft Developer Studio generated resource script.
+// Microsoft Visual C++ generated resource script.
 //
 #include "resource.h"
 
@@ -27,18 +27,18 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 // TEXTINCLUDE
 //
 
-1 TEXTINCLUDE DISCARDABLE 
+1 TEXTINCLUDE 
 BEGIN
     "resource.h\0"
 END
 
-2 TEXTINCLUDE DISCARDABLE 
+2 TEXTINCLUDE 
 BEGIN
     "#include ""afxres.h""\r\n"
     "\0"
 END
 
-3 TEXTINCLUDE DISCARDABLE 
+3 TEXTINCLUDE 
 BEGIN
     "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
     "#define _AFX_NO_OLE_RESOURCES\r\n"
@@ -66,24 +66,24 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDR_MAINFRAME           ICON    DISCARDABLE     "res\\Phasor.ico"
-IDR_PHASORTYPE          ICON    DISCARDABLE     "res\\PhasorDoc.ico"
-IDI_FLAG                ICON    DISCARDABLE     "res\\icon1.ico"
+IDR_MAINFRAME           ICON                    "res\\Phasor.ico"
+IDR_PHASORTYPE          ICON                    "res\\PhasorDoc.ico"
+IDI_FLAG                ICON                    "res\\icon1.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // Bitmap
 //
 
-IDR_MAINFRAME           BITMAP  MOVEABLE PURE   "res\\Toolbar.bmp"
-IDB_SPLASH              BITMAP  DISCARDABLE     "setup.bmp"
+IDR_MAINFRAME           BITMAP                  "res\\Toolbar.bmp"
+IDB_SPLASH              BITMAP                  "setup.bmp"
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // Toolbar
 //
 
-IDR_MAINFRAME TOOLBAR DISCARDABLE  17, 18
+IDR_MAINFRAME TOOLBAR  17, 18
 BEGIN
     BUTTON      ID_FILE_NEW
     BUTTON      ID_FILE_OPEN
@@ -113,7 +113,7 @@ END
 // Menu
 //
 
-IDR_MAINFRAME MENU PRELOAD DISCARDABLE 
+IDR_MAINFRAME MENU 
 BEGIN
     POPUP "&File"
     BEGIN
@@ -176,7 +176,7 @@ END
 // Accelerator
 //
 
-IDR_MAINFRAME ACCELERATORS PRELOAD MOVEABLE PURE 
+IDR_MAINFRAME ACCELERATORS 
 BEGIN
     "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
     "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
@@ -203,20 +203,20 @@ END
 // Dialog
 //
 
-IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 217, 55
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_ABOUTBOX DIALOGEX 0, 0, 217, 55
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "About Phasor"
-FONT 8, "MS Sans Serif"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
-    LTEXT           "Phasor Professional 2.0",IDC_STATIC,40,10,119,8,
+    LTEXT           "Phasor Professional 2.1",IDC_STATIC,40,10,119,8,
                     SS_NOPREFIX
-    LTEXT           "Copyright (C) 1999",IDC_STATIC,40,25,119,8
+    LTEXT           "Copyright (C) 1999-2006",IDC_STATIC,40,25,119,8
     DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
 END
 
-IDD_DIALOG_CALL DIALOG DISCARDABLE  0, 0, 189, 154
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+IDD_DIALOG_CALL DIALOG  0, 0, 189, 154
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
 CAPTION "Station Information"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -231,8 +231,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,133,50,14
 END
 
-IDD_DIALOG_MMA DIALOG DISCARDABLE  0, 0, 265, 183
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+IDD_DIALOG_MMA DIALOG  0, 0, 265, 183
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
 CAPTION "Tower Information"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -316,8 +316,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,162,50,14
 END
 
-IDD_DIALOG_MODES DIALOG DISCARDABLE  0, 0, 241, 95
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+IDD_DIALOG_MODES DIALOG  0, 0, 241, 95
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
 CAPTION "Phasor Mode Information"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -342,8 +342,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,74,50,14
 END
 
-IDD_DIALOG_FIELDS DIALOG DISCARDABLE  0, 0, 278, 241
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+IDD_DIALOG_FIELDS DIALOG  0, 0, 278, 241
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION
 CAPTION "Field Information"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -398,8 +398,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,220,50,14
 END
 
-IDD_DIALOG_TLINE DIALOG DISCARDABLE  0, 0, 278, 221
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_TLINE DIALOG  0, 0, 278, 221
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Transmission Line Information"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -449,8 +449,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,200,50,14
 END
 
-IDD_PROPPAGE_DESIGN DIALOG DISCARDABLE  0, 0, 382, 214
-STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+IDD_PROPPAGE_DESIGN DIALOG  0, 0, 382, 214
+STYLE DS_SETFONT | WS_CHILD | WS_DISABLED | WS_CAPTION
 CAPTION "Design"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -502,8 +502,8 @@ BEGIN
     PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,310,7,65,14
 END
 
-IDD_PROPPAGE_ACCESSORIES DIALOG DISCARDABLE  0, 0, 368, 173
-STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+IDD_PROPPAGE_ACCESSORIES DIALOG  0, 0, 368, 173
+STYLE DS_SETFONT | WS_CHILD | WS_DISABLED | WS_CAPTION
 CAPTION "Accessories"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -545,8 +545,8 @@ BEGIN
     GROUPBOX        "Sampling",IDC_STATIC,248,111,93,47
 END
 
-IDD_PROPPAGE_PWRDIV DIALOG DISCARDABLE  0, 0, 388, 186
-STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+IDD_PROPPAGE_PWRDIV DIALOG  0, 0, 388, 186
+STYLE DS_SETFONT | WS_CHILD | WS_DISABLED | WS_CAPTION
 CAPTION "Power Divider Types"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -556,8 +556,8 @@ BEGIN
     PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,316,7,65,14
 END
 
-IDD_DIALOG_PHASING DIALOG DISCARDABLE  0, 0, 528, 237
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_PHASING DIALOG  0, 0, 528, 237
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "System Phasing"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -732,8 +732,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,216,50,14
 END
 
-IDD_DIALOG_TEEDESIGN DIALOG DISCARDABLE  0, 0, 413, 223
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_TEEDESIGN DIALOG  0, 0, 413, 223
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Tee Network Design"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -794,8 +794,8 @@ BEGIN
     CTEXT           "",IDC_POWER,297,36,67,8
 END
 
-IDD_DIALOG_COMMON_COMPONENTS DIALOG DISCARDABLE  0, 0, 322, 162
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_COMMON_COMPONENTS DIALOG  0, 0, 322, 162
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Common Components"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -884,8 +884,8 @@ BEGIN
     PUSHBUTTON      "&Help",ID_MYHELP,57,141,50,14
 END
 
-IDD_DIALOG_PIDESIGN DIALOG DISCARDABLE  0, 0, 413, 237
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_PIDESIGN DIALOG  0, 0, 413, 237
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Pi Network Design"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -938,8 +938,8 @@ BEGIN
     CTEXT           "",IDC_POWER,296,28,67,8
 END
 
-IDD_DIALOG_CTEEDESIGN DIALOG DISCARDABLE  0, 0, 578, 274
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_CTEEDESIGN DIALOG  0, 0, 578, 274
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Common Component ACU Design"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -1024,8 +1024,8 @@ BEGIN
     LTEXT           "Mode 2",IDC_MODEB,90,230,25,8
 END
 
-IDD_DIALOG_ZERODEGPHASE DIALOG DISCARDABLE  0, 0, 320, 166
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_ZERODEGPHASE DIALOG  0, 0, 320, 166
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Zero Degree Phase Shifter for Tower x"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -1056,8 +1056,9 @@ BEGIN
     CTEXT           "",IDC_POWER,244,122,67,8
 END
 
-IDD_DIALOG_RUNONCE DIALOG DISCARDABLE  0, 0, 248, 122
-STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DIALOG_RUNONCE DIALOG  0, 0, 248, 122
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | 
+    WS_SYSMENU
 CAPTION "Welcome to Phasor Professional 2.0"
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -1069,8 +1070,20 @@ BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,20,19,21,20
 END
 
+IDD_DIALOG_ANALYSISFREQ DIALOGEX 0, 0, 170, 71
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | 
+    WS_SYSMENU
+CAPTION "Analysis Frequency"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    PUSHBUTTON      "Cancel",IDCANCEL,7,50,50,14
+    DEFPUSHBUTTON   "&Next >>",IDOK,113,50,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,60,50,50,14
+    COMBOBOX        IDC_EDIT_ANALYSIS_FREQ,61,23,48,83,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+END
 
-#ifndef _MAC
+
 /////////////////////////////////////////////////////////////////////////////
 //
 // Version
@@ -1093,18 +1106,14 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "Comments", "\0"
-            VALUE "CompanyName", "Westberg Consulting\0"
-            VALUE "FileDescription", "Phasor MFC Application\0"
-            VALUE "FileVersion", "1, 0, 0, 1\0"
-            VALUE "InternalName", "Phasor\0"
-            VALUE "LegalCopyright", "Copyright (C) 1999\0"
-            VALUE "LegalTrademarks", "\0"
-            VALUE "OriginalFilename", "Phasor.EXE\0"
-            VALUE "PrivateBuild", "\0"
-            VALUE "ProductName", "Phasor Application\0"
-            VALUE "ProductVersion", "1, 0, 0, 1\0"
-            VALUE "SpecialBuild", "\0"
+            VALUE "CompanyName", "Westberg Consulting"
+            VALUE "FileDescription", "Phasor MFC Application"
+            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "InternalName", "Phasor"
+            VALUE "LegalCopyright", "Copyright (C) 1999"
+            VALUE "OriginalFilename", "Phasor.EXE"
+            VALUE "ProductName", "Phasor Application"
+            VALUE "ProductVersion", "1, 0, 0, 1"
         END
     END
     BLOCK "VarFileInfo"
@@ -1113,8 +1122,6 @@ BEGIN
     END
 END
 
-#endif    // !_MAC
-
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -1122,7 +1129,7 @@ END
 //
 
 #ifdef APSTUDIO_INVOKED
-GUIDELINES DESIGNINFO DISCARDABLE 
+GUIDELINES DESIGNINFO 
 BEGIN
     IDD_ABOUTBOX, DIALOG
     BEGIN
@@ -1251,6 +1258,14 @@ BEGIN
         RIGHTMARGIN, 241
         TOPMARGIN, 7
         BOTTOMMARGIN, 115
+    END
+
+    IDD_DIALOG_ANALYSISFREQ, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 163
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 64
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -1746,25 +1761,42 @@ BEGIN
     0
 END
 
+IDD_DIALOG_ANALYSISFREQ DLGINIT
+BEGIN
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 7, 0
+0x35b1, 0x6b20, 0x7a48, "\000" 
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 8, 0
+0x31b1, 0x2030, 0x486b, 0x007a, 
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 8, 0
+0x31b1, 0x2035, 0x486b, 0x007a, 
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 8, 0
+0x32b1, 0x2030, 0x486b, 0x007a, 
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 8, 0
+0x32b1, 0x2035, 0x486b, 0x007a, 
+    IDC_EDIT_ANALYSIS_FREQ, 0x403, 8, 0
+0x33b1, 0x2030, 0x486b, 0x007a, 
+    0
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // String Table
 //
 
-STRINGTABLE PRELOAD DISCARDABLE 
+STRINGTABLE 
 BEGIN
     IDR_MAINFRAME           "Phasor\n\nPhasor\nPhasor Document (*.phs)\n.phs\nPhasor.Document\nPhasor Document"
 END
 
-STRINGTABLE PRELOAD DISCARDABLE 
+STRINGTABLE 
 BEGIN
     AFX_IDS_APP_TITLE       "Phasor"
     AFX_IDS_IDLEMESSAGE     "For Help, press F1"
     AFX_IDS_HELPMODEMESSAGE "Select an object on which to get Help"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_INDICATOR_EXT        "EXT"
     ID_INDICATOR_CAPS       "CAP"
@@ -1774,7 +1806,7 @@ BEGIN
     ID_INDICATOR_REC        "REC"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_FILE_NEW             "Create a new document\nNew"
     ID_FILE_OPEN            "Open an existing document\nOpen"
@@ -1787,7 +1819,7 @@ BEGIN
     ID_FILE_PRINT_PREVIEW   "Display full pages\nPrint Preview"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_VIEW_VIEW1           "Switch to Data View\nData View"
     ID_VIEW_VIEW2           "Switch to Pattern Plot for Mode 1\nPattern Plot Mode 1"
@@ -1799,7 +1831,7 @@ BEGIN
     ID_VIEW_VIEW5           "Switch to Schematic\nSchematic Plot"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
     ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
@@ -1810,7 +1842,7 @@ BEGIN
     ID_HELP                 "Display help for current task or command\nHelp"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_FILE_MRU_FILE1       "Open this document"
     ID_FILE_MRU_FILE2       "Open this document"
@@ -1830,18 +1862,18 @@ BEGIN
     ID_FILE_MRU_FILE16      "Open this document"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
     ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_EDIT_CLEAR           "Erase the selection\nErase"
     ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
@@ -1856,13 +1888,13 @@ BEGIN
     ID_EDIT_REDO            "Redo the previously undone action\nRedo"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
     ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     AFX_IDS_SCSIZE          "Change the window size"
     AFX_IDS_SCMOVE          "Change the window position"
@@ -1873,18 +1905,18 @@ BEGIN
     AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     AFX_IDS_SCRESTORE       "Restore the window to normal size"
     AFX_IDS_SCTASKLIST      "Activate Task List"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     AFX_IDS_PREVIEW_CLOSE   "Close print preview mode\nCancel Preview"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     IDS_PROPSHT_CAPTION1    "Phasor Professional 2.0 Properties"
     IDS_REG_SIDEBAND        "SideBand"
@@ -1894,7 +1926,7 @@ BEGIN
     IDS_REG_CPB             "CommonPointBridge"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     IDS_REG_CPTEE           "CommonPointTee"
     IDS_REG_IMPEDVARIATION  "ImpedVariation"
@@ -1908,12 +1940,12 @@ BEGIN
     IDS_REG_SECTION         "Settings"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     IDS_REG_SAMPLING        "Sampling"
 END
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE 
 BEGIN
     ID_WCAP                 "Save WCAP Analysis Files"
     ID_SAVE_METAFILE        "Save Current drawing to a windows Metafile"

@@ -119,6 +119,7 @@ public:
 	double vswr[4][4];//modes freq
 	BOOL SingleTower[4];
 	int uh[4];
+	int AnalysisFrequency;
 	void MmaDrive(HWND hwndParent);
 	CPhasorType();
 	virtual ~CPhasorType();

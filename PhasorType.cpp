@@ -120,6 +120,7 @@ char str[300];
 	Frequency = 0.0;
 	Towers = 1;
 	CurrentPart=0;
+	AnalysisFrequency=1;
 	for (i=0;i<=8;i++)
 	{
 		Height[i]=0;
@@ -371,7 +372,8 @@ Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9
 	//this is where we will loop through three times
 	for(int p=1;p<4;p++)
 	{
-	bk=pi*(Frequency+(p*.01)-.02)/150;
+		//evaluate at +-30kHz
+    bk=pi*(Frequency+((p-2)*0.03))/150;
 	lr[nr+1]=2000;
 	ll[nw+1]=2000;
 	for(i=1;i<=nr;i++)//loop 46       ---p*nr---
@@ -842,7 +844,7 @@ Cmplx tempimp;
 		f=0;
 		if(SingleTower[i])//do single tower
 		{
-			sprintf(WCAP[i][f],"%1.4f .01 3",Frequency-.01);f++;
+			sprintf(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
 			for(j=1;j<=Towers;j++)
 			{
 				if(FieldRatio[i][j]!=0)
@@ -905,7 +907,7 @@ Cmplx tempimp;
 		}//end do single tower
 		else //do normal tower array
 		{
-			sprintf(WCAP[i][f],"%1.4f .01 3",Frequency-.01);f++;
+			sprintf(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
 			sprintf(WCAP[i][f],"TL 50. 10 11 100. 1.");f++;
 			for(j=1;j<=Towers;j++)
 			{
@@ -1221,12 +1223,12 @@ Cmplx tempimp;
 							tempimp=tempimp+YMatrix[m+2][k][n];
 						}
 						tempimp=Cmplx(1,0)/tempimp;
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*.01);f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.005*(1+AnalysisFrequency));f++;
 					}
 					else
 					{
 						tempimp=-1*Cmplx(1,0)/YMatrix[m+2][j][k];
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*.01);f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.005*(1+AnalysisFrequency));f++;
 					}
 				}
 			}

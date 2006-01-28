@@ -22,6 +22,7 @@
 #include "DialogCommonTeeDesign.h"
 #include "DialogZeroDegPhaseDesign.h"
 #include "DialogRunOnce.h"
+#include "DialogAnalysisFreq.h"
 
 class CPhasorDoc : public CDocument
 {

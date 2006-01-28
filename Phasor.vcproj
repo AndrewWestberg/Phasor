@@ -147,6 +147,9 @@
 			Name="Source Files"
 			Filter="cpp;c;cxx;rc;def;r;odl;idl;hpj;bat">
 			<File
+				RelativePath=".\DialogAnalysisFreq.cpp">
+			</File>
+			<File
 				RelativePath="DialogCall.cpp">
 				<FileConfiguration
 					Name="Release|Win32">
@@ -599,6 +602,9 @@
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl">
 			<File
+				RelativePath=".\DialogAnalysisFreq.h">
+			</File>
+			<File
 				RelativePath="DialogCall.h">
 			</File>
 			<File
@@ -780,5 +786,8 @@
 		</File>
 	</Files>
 	<Globals>
+		<Global
+			Name="RESOURCE_FILE"
+			Value="Phasor.rc"/>
 	</Globals>
 </VisualStudioProject>
