@@ -1,0 +1,185 @@
+# Microsoft Developer Studio Generated Dependency File, included by Phasor.mak
+
+.\DialogCall.cpp : \
+	".\DialogCall.h"\
+	".\Phasor.h"\
+	
+
+.\DialogCommon.cpp : \
+	".\DialogCommon.h"\
+	".\Phasor.h"\
+	
+
+.\DialogCommonTeeDesign.cpp : \
+	".\cmplx.h"\
+	".\DialogCommonTeeDesign.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorType.h"\
+	
+
+.\DialogFields.cpp : \
+	".\DialogFields.h"\
+	".\Phasor.h"\
+	
+
+.\DialogMMA.cpp : \
+	".\DialogMMA.h"\
+	".\Phasor.h"\
+	
+
+.\DialogModes.cpp : \
+	".\DialogModes.h"\
+	".\Phasor.h"\
+	
+
+.\DialogPhasing.cpp : \
+	".\cmplx.h"\
+	".\DialogPhasing.h"\
+	".\MainFrm.h"\
+	".\Phasor.h"\
+	
+
+.\DialogPiDesign.cpp : \
+	".\cmplx.h"\
+	".\DialogPiDesign.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorType.h"\
+	
+
+.\DialogRunOnce.cpp : \
+	".\DialogRunOnce.h"\
+	".\Phasor.h"\
+	
+
+.\DialogTeeDesign.cpp : \
+	".\cmplx.h"\
+	".\DialogTeeDesign.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorType.h"\
+	
+
+.\DialogTline.cpp : \
+	".\DialogTline.h"\
+	".\Phasor.h"\
+	
+
+.\DialogZeroDegPhaseDesign.cpp : \
+	".\cmplx.h"\
+	".\DialogZeroDegPhaseDesign.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorType.h"\
+	
+
+.\MainFrm.cpp : \
+	".\MainFrm.h"\
+	".\Phasor.h"\
+	
+
+.\Pages.cpp : \
+	".\Pages.h"\
+	
+
+.\Phasor.cpp : \
+	".\cmplx.h"\
+	".\DialogCall.h"\
+	".\DialogCommon.h"\
+	".\DialogCommonTeeDesign.h"\
+	".\DialogFields.h"\
+	".\DialogMMA.h"\
+	".\DialogModes.h"\
+	".\DialogPhasing.h"\
+	".\DialogPiDesign.h"\
+	".\DialogRunOnce.h"\
+	".\DialogTeeDesign.h"\
+	".\DialogTline.h"\
+	".\DialogZeroDegPhaseDesign.h"\
+	".\MainFrm.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorDoc.h"\
+	".\PhasorType.h"\
+	".\PhasorView.h"\
+	
+
+!IF  "$(CFG)" == "Phasor - Win32 Release"
+
+!ELSEIF  "$(CFG)" == "Phasor - Win32 Debug"
+
+!ENDIF 
+
+.\Phasor.rc : \
+	".\res\icon1.ico"\
+	".\res\Phasor.ico"\
+	".\res\Phasor.rc2"\
+	".\res\PhasorDoc.ico"\
+	".\res\Toolbar.bmp"\
+	
+
+.\PhasorComponent.cpp : \
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	
+
+.\PhasorDoc.cpp : \
+	".\cmplx.h"\
+	".\DialogCall.h"\
+	".\DialogCommon.h"\
+	".\DialogCommonTeeDesign.h"\
+	".\DialogFields.h"\
+	".\DialogMMA.h"\
+	".\DialogModes.h"\
+	".\DialogPhasing.h"\
+	".\DialogPiDesign.h"\
+	".\DialogRunOnce.h"\
+	".\DialogTeeDesign.h"\
+	".\DialogTline.h"\
+	".\DialogZeroDegPhaseDesign.h"\
+	".\Pages.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorDoc.h"\
+	".\PhasorType.h"\
+	".\Properties.h"\
+	
+
+.\PhasorType.cpp : \
+	".\cmplx.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorType.h"\
+	
+
+.\PhasorView.cpp : \
+	".\cmplx.h"\
+	".\DialogCall.h"\
+	".\DialogCommon.h"\
+	".\DialogCommonTeeDesign.h"\
+	".\DialogFields.h"\
+	".\DialogMMA.h"\
+	".\DialogModes.h"\
+	".\DialogPhasing.h"\
+	".\DialogPiDesign.h"\
+	".\DialogRunOnce.h"\
+	".\DialogTeeDesign.h"\
+	".\DialogTline.h"\
+	".\DialogZeroDegPhaseDesign.h"\
+	".\Phasor.h"\
+	".\PhasorComponent.h"\
+	".\PhasorDoc.h"\
+	".\PhasorType.h"\
+	".\PhasorView.h"\
+	
+
+.\Properties.cpp : \
+	".\Pages.h"\
+	".\Properties.h"\
+	
+
+.\StdAfx.cpp : \
+	"..\..\..\microsoft visual studio\vc98\include\basetsd.h"\
+	".\StdAfx.h"\
+	

@@ -1,0 +1,91 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: Phasor - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP15.tmp" with contents
+[
+/nologo /Gr /MT /W3 /GR /GX /O2 /Ob2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /FR"Release/" /Fp"Release/Phasor.pch" /Yu"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"C:\Program Files\DevStudio\MyProjects\Phasor\PhasorView.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP15.tmp" 
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP16.tmp" with contents
+[
+/nologo /subsystem:windows /incremental:no /pdb:"Release/Phasor.pdb" /machine:I386 /out:"Release/Phasor.exe" 
+".\Release\DialogCall.obj"
+".\Release\DialogCommon.obj"
+".\Release\DialogCommonTeeDesign.obj"
+".\Release\DialogFields.obj"
+".\Release\DialogMMA.obj"
+".\Release\DialogModes.obj"
+".\Release\DialogPhasing.obj"
+".\Release\DialogPiDesign.obj"
+".\Release\DialogRunOnce.obj"
+".\Release\DialogTeeDesign.obj"
+".\Release\DialogTline.obj"
+".\Release\DialogZeroDegPhaseDesign.obj"
+".\Release\MainFrm.obj"
+".\Release\Pages.obj"
+".\Release\Phasor.obj"
+".\Release\PhasorComponent.obj"
+".\Release\PhasorDoc.obj"
+".\Release\PhasorType.obj"
+".\Release\PhasorView.obj"
+".\Release\Properties.obj"
+".\Release\Splash.obj"
+".\Release\StdAfx.obj"
+".\Release\Phasor.res"
+]
+Creating command line "link.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP16.tmp"
+<h3>Output Window</h3>
+Compiling...
+PhasorView.cpp
+Linking...
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP18.tmp" with contents
+[
+/nologo /o"Release/Phasor.bsc" 
+".\Release\StdAfx.sbr"
+".\Release\DialogCall.sbr"
+".\Release\DialogCommon.sbr"
+".\Release\DialogCommonTeeDesign.sbr"
+".\Release\DialogFields.sbr"
+".\Release\DialogMMA.sbr"
+".\Release\DialogModes.sbr"
+".\Release\DialogPhasing.sbr"
+".\Release\DialogPiDesign.sbr"
+".\Release\DialogRunOnce.sbr"
+".\Release\DialogTeeDesign.sbr"
+".\Release\DialogTline.sbr"
+".\Release\DialogZeroDegPhaseDesign.sbr"
+".\Release\MainFrm.sbr"
+".\Release\Pages.sbr"
+".\Release\Phasor.sbr"
+".\Release\PhasorComponent.sbr"
+".\Release\PhasorDoc.sbr"
+".\Release\PhasorType.sbr"
+".\Release\PhasorView.sbr"
+".\Release\Properties.sbr"
+".\Release\Splash.sbr"]
+Creating command line "bscmake.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP18.tmp"
+Creating browse info file...
+<h3>Output Window</h3>
+
+
+
+<h3>Results</h3>
+Phasor.exe - 0 error(s), 0 warning(s)
+<h3>
+--------------------Configuration: Phasor - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+
+
+
+<h3>Results</h3>
+Phasor.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

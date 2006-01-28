@@ -1,0 +1,42 @@
+// MAKEHELP.BAT generated Help Map file.  Used by PHASOR.HPJ. 
+ 
+// Commands (ID_* and IDM_*) 
+HID_MYHELP                              0x10537
+HID_VIEW_VIEW1                          0x18003
+HID_VIEW_VIEW2                          0x18004
+HID_VIEW_VIEW3                          0x18005
+HID_VIEW_VIEW4                          0x18006
+HID_DO_WIZARD                           0x18007
+HID_PROPERTIES                          0x18009
+HID_VIEW_VIEW6                          0x1800B
+HID_VIEW_VIEW5                          0x1800C
+HID_WCAP                                0x18010
+HID_PLIST                               0x18011
+HID_SAVE_METAFILE                       0x18012
+ 
+// Prompts (IDP_*) 
+ 
+// Resources (IDR_*) 
+HIDR_MAINFRAME                          0x20080
+HIDR_PHASORTYPE                         0x20081
+HIDR_WIZARD                             0x20083
+ 
+// Dialogs (IDD_*) 
+HIDD_ABOUTBOX                           0x20064
+HIDD_PROPPAGE_DESIGN                    0x20067
+HIDD_PROPPAGE_ACCESSORIES               0x20068
+HIDD_PROPPAGE_PWRDIV                    0x20069
+HIDD_DIALOG_CALL                        0x20082
+HIDD_DIALOG_MMA                         0x20084
+HIDD_DIALOG_MODES                       0x20086
+HIDD_DIALOG_FIELDS                      0x2008A
+HIDD_DIALOG_TLINE                       0x2008B
+HIDD_DIALOG_PHASING                     0x20092
+HIDD_DIALOG_TEEDESIGN                   0x20094
+HIDD_DIALOG_COMMON_COMPONENTS           0x20097
+HIDD_DIALOG_PIDESIGN                    0x20098
+HIDD_DIALOG_CTEEDESIGN                  0x2009A
+HIDD_DIALOG_ZERODEGPHASE                0x2009C
+HIDD_DIALOG_RUNONCE                     0x2009E
+ 
+// Frame Controls (IDW_*) 

@@ -1,0 +1,1948 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif\r\n"
+    "#include ""res\\Phasor.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#include ""afxprint.rc""       // printing/print preview resources\r\n"
+    "#endif\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\Phasor.ico"
+IDR_PHASORTYPE          ICON    DISCARDABLE     "res\\PhasorDoc.ico"
+IDI_FLAG                ICON    DISCARDABLE     "res\\icon1.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDR_MAINFRAME           BITMAP  MOVEABLE PURE   "res\\Toolbar.bmp"
+IDB_SPLASH              BITMAP  DISCARDABLE     "setup.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_MAINFRAME TOOLBAR DISCARDABLE  17, 18
+BEGIN
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_FILE_SAVE
+    SEPARATOR
+    BUTTON      ID_FILE_PRINT
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      ID_VIEW_VIEW1
+    BUTTON      ID_VIEW_VIEW6
+    BUTTON      ID_VIEW_VIEW2
+    BUTTON      ID_VIEW_VIEW3
+    BUTTON      ID_VIEW_VIEW4
+    BUTTON      ID_VIEW_VIEW5
+    SEPARATOR
+    BUTTON      ID_DO_WIZARD
+    SEPARATOR
+    BUTTON      ID_APP_ABOUT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MAINFRAME MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
+        MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
+        MENUITEM "Save As &Metafile",           ID_SAVE_METAFILE
+        MENUITEM SEPARATOR
+        MENUITEM "&Print...\tCtrl+P",           ID_FILE_PRINT
+        MENUITEM "Print Pre&view",              ID_FILE_PRINT_PREVIEW
+        MENUITEM "P&rint Setup...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z",               ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tShift+Delete",          ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+Insert",          ID_EDIT_COPY
+        MENUITEM "&Paste\tShift+Insert",        ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Properties",                 ID_PROPERTIES
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "D&ata View",                  ID_VIEW_VIEW1
+        MENUITEM "&Bill of Materials",          ID_VIEW_VIEW6
+        MENUITEM "Pattern Plot Mode &1",        ID_VIEW_VIEW2
+        MENUITEM "Pattern Plot Mode &2",        ID_VIEW_VIEW3
+        MENUITEM "Pattern Plot Mode &3",        ID_VIEW_VIEW4
+        MENUITEM "Schematic &Plot",             ID_VIEW_VIEW5
+    END
+    POPUP "&Wizard"
+    BEGIN
+        MENUITEM "Design &Wizard\tCtrl+W",      ID_DO_WIZARD
+    END
+    POPUP "&Advanced"
+    BEGIN
+        MENUITEM "&Save WCAP Files",            ID_WCAP, GRAYED
+        MENUITEM "Save &Parts List",            ID_PLIST, GRAYED
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Help Topics",                ID_HELP_FINDER
+        MENUITEM SEPARATOR
+        MENUITEM "&About Phasor...",            ID_APP_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_MAINFRAME ACCELERATORS PRELOAD MOVEABLE PURE 
+BEGIN
+    "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
+    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
+    VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
+    VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
+    VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+    "W",            ID_DO_WIZARD,           VIRTKEY, CONTROL, NOINVERT
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 217, 55
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Phasor"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "Phasor Professional 2.0",IDC_STATIC,40,10,119,8,
+                    SS_NOPREFIX
+    LTEXT           "Copyright (C) 1999",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
+END
+
+IDD_DIALOG_CALL DIALOG DISCARDABLE  0, 0, 189, 154
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Station Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_CALL,43,15,40,14,ES_UPPERCASE | ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_TOWERS,43,50,40,14,ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDIT_FREQUENCY,43,85,40,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "&Next >>",IDOK,131,133,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,133,50,14
+    LTEXT           "Call Letters",IDC_STATIC,88,18,36,8
+    LTEXT           "Number of Towers",IDC_STATIC,88,54,59,8
+    LTEXT           "Frequency(MHz)",IDC_STATIC,88,87,53,8
+    PUSHBUTTON      "&Help",ID_MYHELP,57,133,50,14
+END
+
+IDD_DIALOG_MMA DIALOG DISCARDABLE  0, 0, 265, 183
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Tower Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_HEIGHT1,45,18,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_SPACING1,97,18,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ORIENTATION1,149,18,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_FACE1,201,18,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_HEIGHT2,45,34,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING2,97,34,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION2,149,34,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE2,201,34,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT3,45,50,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING3,97,50,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION3,149,50,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE3,201,50,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT4,45,66,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING4,97,66,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION4,149,66,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE4,201,66,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT5,45,82,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING5,97,82,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION5,149,82,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE5,201,82,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT6,45,98,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING6,97,98,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION6,149,98,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE6,201,98,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT7,45,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING7,97,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION7,149,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE7,201,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_HEIGHT8,45,130,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SPACING8,97,130,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_ORIENTATION8,149,130,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_FACE8,201,130,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    DEFPUSHBUTTON   "&Next >>",IDOK,205,162,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,148,162,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,162,50,14
+    LTEXT           "Tower Height",IDC_STATIC,43,7,44,8
+    LTEXT           "Spacing",IDC_STATIC,103,7,27,8
+    LTEXT           "Orientation",IDC_STATIC,151,7,35,8
+    LTEXT           "Face Width",IDC_STATIC,202,7,38,8
+    LTEXT           "Tower 1",IDC_STATIC1,7,21,27,8
+    LTEXT           "Tower 2",IDC_STATIC2,7,37,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 3",IDC_STATIC3,7,53,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 4",IDC_STATIC4,7,69,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 5",IDC_STATIC5,7,85,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 6",IDC_STATIC6,7,101,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 7",IDC_STATIC7,7,117,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 8",IDC_STATIC8,7,133,27,8,NOT WS_VISIBLE
+    EDITTEXT        IDC_EDIT_TOWERS,7,145,6,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED | NOT WS_TABSTOP
+    PUSHBUTTON      "&Help",ID_MYHELP,57,162,50,14
+END
+
+IDD_DIALOG_MODES DIALOG DISCARDABLE  0, 0, 241, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Phasor Mode Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_MODENAME1,125,13,76,14,ES_UPPERCASE | ES_AUTOHSCROLL
+    GROUPBOX        "No. Modes",IDC_STATIC,35,7,53,47
+    CONTROL         "1 Mode",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,41,18,40,10
+    CONTROL         "2 Modes",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,41,29,
+                    43,10
+    CONTROL         "3 Modes",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,41,40,
+                    43,10
+    EDITTEXT        IDC_MODENAME2,125,30,76,14,ES_UPPERCASE | ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_MODENAME3,125,47,76,14,ES_UPPERCASE | ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    DEFPUSHBUTTON   "&Next >>",IDOK,185,74,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,133,74,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,74,50,14
+    LTEXT           "Mode 1",IDC_STATIC1,95,16,25,8,WS_DISABLED
+    LTEXT           "Mode 2",IDC_STATIC2,95,33,25,8,WS_DISABLED
+    LTEXT           "Mode 3",IDC_STATIC3,95,49,25,8,WS_DISABLED
+    PUSHBUTTON      "&Help",ID_MYHELP,57,74,50,14
+END
+
+IDD_DIALOG_FIELDS DIALOG DISCARDABLE  0, 0, 278, 241
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Field Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_RATIO1,61,38,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PHASE1,172,38,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_RATIO2,61,57,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE2,172,57,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO3,61,76,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE3,172,76,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO4,61,95,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE4,172,95,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO5,61,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE5,172,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO6,61,133,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE6,172,133,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO7,61,152,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE7,172,152,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_RATIO8,61,171,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_PHASE8,172,171,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_SYSPOWER,118,198,40,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "&Next >>",IDOK,221,220,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,163,220,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,220,50,14
+    CTEXT           "ModeNameHere",IDC_MODENAMEHERE,103,7,70,8
+    LTEXT           "Field Ratio",IDC_STATIC,63,22,34,8
+    LTEXT           "Field Phase",IDC_STATIC,172,23,38,8
+    LTEXT           "Tower 1",IDC_STATIC,7,41,27,8
+    LTEXT           "Tower 2",IDC_STATIC2,7,60,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 3",IDC_STATIC3,7,79,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 4",IDC_STATIC4,7,98,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 5",IDC_STATIC5,7,117,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 6",IDC_STATIC6,7,136,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 7",IDC_STATIC7,7,155,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 8",IDC_STATIC8,7,174,27,8,NOT WS_VISIBLE
+    EDITTEXT        IDC_TOWERS,123,152,12,12,ES_AUTOHSCROLL | NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "System Power",IDC_STATIC,66,201,46,8
+    PUSHBUTTON      "&Help",ID_MYHELP,57,220,50,14
+END
+
+IDD_DIALOG_TLINE DIALOG DISCARDABLE  0, 0, 278, 221
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Transmission Line Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_LENGTH1,61,38,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_VELOCITY1,172,38,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_LENGTH2,61,57,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY2,172,57,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH3,61,76,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY3,172,76,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH4,61,95,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY4,172,95,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH5,61,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY5,172,114,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH6,61,133,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY6,172,133,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH7,61,152,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY7,172,152,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_LENGTH8,61,171,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    EDITTEXT        IDC_EDIT_VELOCITY8,172,171,40,14,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    DEFPUSHBUTTON   "&Next >>",IDOK,221,200,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,163,200,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,200,50,14
+    LTEXT           "Length (ft.)",IDC_STATIC,63,22,35,8
+    LTEXT           "Percent Velocity",IDC_STATIC,165,23,52,8
+    LTEXT           "Tower 1",IDC_STATIC,7,42,27,8
+    LTEXT           "Tower 2",IDC_STATIC2,7,61,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 3",IDC_STATIC3,7,80,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 4",IDC_STATIC4,7,99,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 5",IDC_STATIC5,7,118,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 6",IDC_STATIC6,7,137,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 7",IDC_STATIC7,7,156,27,8,NOT WS_VISIBLE
+    LTEXT           "Tower 8",IDC_STATIC8,7,175,27,8,NOT WS_VISIBLE
+    PUSHBUTTON      "&Help",ID_MYHELP,57,200,50,14
+END
+
+IDD_PROPPAGE_DESIGN DIALOG DISCARDABLE  0, 0, 382, 214
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Design"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_VARIATION,172,96,40,14,ES_AUTOHSCROLL | 
+                    ES_NUMBER
+    CONTROL         "Spin1",IDC_SPIN_VARIATION,"msctls_updown32",UDS_WRAP | 
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | 
+                    UDS_ARROWKEYS,162,96,11,14
+    EDITTEXT        IDC_EDIT_MODULATION,105,164,40,14,ES_AUTOHSCROLL | 
+                    ES_NUMBER
+    CONTROL         "Spin3",IDC_SPIN_MODULATION,"msctls_updown32",UDS_WRAP | 
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | 
+                    UDS_ARROWKEYS,95,164,11,14
+    EDITTEXT        IDC_EDIT_SAFETY,241,164,40,14,ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Spin2",IDC_SPIN_SAFETY,"msctls_updown32",UDS_WRAP | 
+                    UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | 
+                    UDS_ARROWKEYS,231,164,11,14
+    CONTROL         "",IDC_STATIC,"Static",SS_BLACKFRAME,7,55,368,151
+    LTEXT           "SAFETY FACTORS",IDC_STATIC,161,57,64,8
+    LTEXT           "Current",IDC_STATIC,181,72,24,8
+    LTEXT           "100% Tone Modulation",IDC_STATIC,55,84,74,8
+    LTEXT           "1.225",IDC_STATIC,87,115,19,8
+    LTEXT           "Impedance Variation",IDC_STATIC,155,84,66,8
+    LTEXT           "X",IDC_STATIC,132,115,8,8
+    CTEXT           "Static",IDC_STATIC_VARIATION,151,115,74,8
+    LTEXT           "=",IDC_STATIC,240,115,8,8
+    LTEXT           "Vacuum Capacitor Voltage",IDC_STATIC,149,140,85,8
+    LTEXT           "RMS -> Peak",IDC_STATIC,43,153,44,8
+    LTEXT           "1.414",IDC_STATIC,56,188,19,8
+    LTEXT           "Positive Modulation",IDC_STATIC,93,153,62,8
+    LTEXT           "%",IDC_STATIC,147,168,8,8
+    LTEXT           "%",IDC_STATIC,214,100,8,8
+    LTEXT           "X",IDC_STATIC,87,188,8,8
+    CTEXT           "Static",IDC_STATIC_MODULATION,95,188,55,8
+    LTEXT           "DC -> RF Derating",IDC_STATIC,164,153,59,8
+    LTEXT           "%",IDC_STATIC,283,168,8,8
+    LTEXT           "1.667",IDC_STATIC,182,188,19,8
+    LTEXT           "X",IDC_STATIC,154,189,8,8
+    LTEXT           "Safety",IDC_STATIC,250,153,21,8
+    CTEXT           "Static",IDC_STATIC_SAFETY,230,188,65,8
+    LTEXT           "X",IDC_STATIC,222,188,8,8
+    LTEXT           "=",IDC_STATIC,297,188,8,8
+    LTEXT           "Safety Factor",IDC_STATIC,271,84,43,8
+    LTEXT           "Safety Factor",IDC_STATIC,313,153,43,8
+    EDITTEXT        IDC_EDIT_SFACTOR1,273,115,40,14,ES_AUTOHSCROLL | 
+                    ES_READONLY | ES_NUMBER | NOT WS_BORDER | NOT WS_TABSTOP
+    EDITTEXT        IDC_EDIT_SFACTOR2,315,188,40,12,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,310,7,65,14
+END
+
+IDD_PROPPAGE_ACCESSORIES DIALOG DISCARDABLE  0, 0, 368, 173
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Accessories"
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_COIL_DATABASE,188,15,66,42,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "At Common Point",IDC_CHECK_CP,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,65,62,70,10
+    CONTROL         "After Common Point Tee Network",IDC_CHECK_CPTEE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,65,72,121,10
+    CONTROL         "Before Phase Shifters",IDC_CHECK_PSHIFTER,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,65,82,84,10
+    CONTROL         "Before and After Transmission Lines",IDC_CHECK_TLINE,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,65,92,129,10
+    CONTROL         "Common Point Bridge",IDC_CHECK_CPB,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,211,62,83,10
+    CONTROL         "Main Auxiliary Switching",IDC_CHECK_MAINAUX,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,211,72,91,10
+    CONTROL         "Delta Meters",IDC_RADIO_DELTA,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,27,121,56,10
+    CONTROL         "Thermocouple Meters",IDC_RADIO_THERMOCOUPLE,"Button",
+                    BS_AUTORADIOBUTTON,27,132,85,10
+    CONTROL         "No Metering",IDC_RADIO_NOMETERING,"Button",
+                    BS_AUTORADIOBUTTON,27,142,55,10
+    CONTROL         "Static Drain Choke",IDC_RADIO_SDC,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,143,121,75,10
+    CONTROL         "Tower Light Choke",IDC_RADIO_TLC,"Button",
+                    BS_AUTORADIOBUTTON,143,132,76,10
+    CONTROL         "No Choke",IDC_RADIO_NOCHOKE,"Button",BS_AUTORADIOBUTTON,
+                    143,142,48,10
+    LTEXT           "Default Coil Database",IDC_STATIC,113,17,70,8
+    LTEXT           "Test Jack Positions",IDC_STATIC,65,45,62,8
+    GROUPBOX        "Drain Choke",IDC_STATIC,135,111,93,47
+    GROUPBOX        "Metering",IDC_STATIC,21,110,93,48
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,296,7,65,14
+    CONTROL         "TCT",IDC_RADIO_TCT,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,256,121,30,10
+    CONTROL         "Loops",IDC_RADIO_LOOPS,"Button",BS_AUTORADIOBUTTON,256,
+                    131,35,10
+    GROUPBOX        "Sampling",IDC_STATIC,248,111,93,47
+END
+
+IDD_PROPPAGE_PWRDIV DIALOG DISCARDABLE  0, 0, 388, 186
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Power Divider Types"
+FONT 8, "MS Sans Serif"
+BEGIN
+    COMBOBOX        IDC_DIV_TYPES,160,39,66,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Default Power Divider Types",IDC_STATIC,148,14,91,8
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,316,7,65,14
+END
+
+IDD_DIALOG_PHASING DIALOG DISCARDABLE  0, 0, 528, 237
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "System Phasing"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EDIT_CPTEE,11,16,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_BUSPHASE,11,43,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE1,93,25,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE1,136,16,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER1,197,16,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU1,319,16,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE2,93,49,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE2,135,39,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER2,197,39,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU2,319,40,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE3,93,73,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE3,136,63,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER3,197,63,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU3,319,64,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE4,93,97,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE4,136,87,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER4,197,87,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU4,319,88,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE5,93,121,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE5,135,111,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER5,197,111,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU5,319,112,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE6,93,145,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE6,136,135,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER6,197,135,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU6,319,136,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE7,93,169,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE7,136,160,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER7,197,160,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU7,319,160,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_PDTYPE8,93,193,40,42,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_EDIT_PDPHASE8,135,184,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSHIFTER8,197,184,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ACU8,319,184,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_DIV_TYPES,7,173,60,42,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    PUSHBUTTON      "Recalculate Initial Values",IDC_INITIALVALUES,219,216,
+                    89,14
+    DEFPUSHBUTTON   "&Next >>",IDOK,471,216,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,417,216,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,216,50,14
+    LTEXT           "Tower 1",IDC_STATIC_TOWER1,408,15,27,8
+    RTEXT           "Power",IDC_STATIC_POWER1,387,23,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED1,442,15,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE1,467,23,33,8
+    LTEXT           "Tower 2",IDC_STATIC_TOWER2,408,39,27,8
+    RTEXT           "Power",IDC_STATIC_POWER2,387,47,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED2,442,39,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE2,467,47,33,8
+    LTEXT           "Tower 3",IDC_STATIC_TOWER3,408,63,27,8
+    RTEXT           "Power",IDC_STATIC_POWER3,387,71,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED3,442,63,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE3,467,71,33,8
+    LTEXT           "Tower 4",IDC_STATIC_TOWER4,408,87,27,8
+    RTEXT           "Power",IDC_STATIC_POWER4,387,95,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED4,442,87,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE4,467,95,33,8
+    LTEXT           "Tower 5",IDC_STATIC_TOWER5,408,111,27,8
+    RTEXT           "Power",IDC_STATIC_POWER5,387,119,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED5,442,111,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE5,467,119,33,8
+    LTEXT           "Tower 6",IDC_STATIC_TOWER6,408,135,27,8
+    RTEXT           "Power",IDC_STATIC_POWER6,387,143,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED6,442,135,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE6,467,143,33,8
+    LTEXT           "Tower 7",IDC_STATIC_TOWER7,408,159,27,8
+    RTEXT           "Power",IDC_STATIC_POWER7,387,167,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED7,442,159,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE7,467,167,33,8
+    LTEXT           "Tower 8",IDC_STATIC_TOWER8,408,183,27,8
+    RTEXT           "Power",IDC_STATIC_POWER8,387,191,33,8
+    RTEXT           "Imped",IDC_STATIC_IMPED8,442,183,58,8
+    RTEXT           "Phase",IDC_STATIC_PHASE8,467,191,33,8
+    LTEXT           "ACU",IDC_STATIC,330,7,16,8
+    LTEXT           "T-Line",IDC_STATIC,265,7,21,8
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE1,251,19,48,8
+    CTEXT           "Zo",IDC_STATIC_Z1,251,26,48,8
+    LTEXT           "Phase Shifter",IDC_STATIC,197,7,43,8
+    LTEXT           "Power Divider Phase",IDC_STATIC,121,7,67,8
+    LTEXT           "Common Pt. Tee",IDC_STATIC,7,7,54,8
+    CONTROL         "",IDC_LINE2_1,"Static",SS_BLACKFRAME,175,23,22,1
+    CONTROL         "",IDC_LINE3_1,"Static",SS_BLACKFRAME,237,23,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE2,251,42,48,8
+    CTEXT           "Zo",IDC_STATIC_Z2,251,49,48,8
+    CONTROL         "",IDC_LINE2_2,"Static",SS_BLACKFRAME,175,45,22,1
+    CONTROL         "",IDC_LINE3_2,"Static",SS_BLACKFRAME,237,45,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE3,251,67,48,8
+    CTEXT           "Zo",IDC_STATIC_Z3,251,74,48,8
+    CONTROL         "",IDC_LINE2_3,"Static",SS_BLACKFRAME,175,70,22,1
+    CONTROL         "",IDC_LINE3_3,"Static",SS_BLACKFRAME,237,70,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE4,251,91,48,8
+    CTEXT           "Zo",IDC_STATIC_Z4,251,98,48,8
+    CONTROL         "",IDC_LINE2_4,"Static",SS_BLACKFRAME,175,94,22,1
+    CONTROL         "",IDC_LINE3_4,"Static",SS_BLACKFRAME,237,94,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE5,251,115,48,8
+    CTEXT           "Zo",IDC_STATIC_Z5,251,122,48,8
+    CONTROL         "",IDC_LINE2_5,"Static",SS_BLACKFRAME,175,118,22,1
+    CONTROL         "",IDC_LINE3_5,"Static",SS_BLACKFRAME,237,118,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE6,251,139,48,8
+    CTEXT           "Zo",IDC_STATIC_Z6,251,146,48,8
+    CONTROL         "",IDC_LINE2_6,"Static",SS_BLACKFRAME,175,142,22,1
+    CONTROL         "",IDC_LINE3_6,"Static",SS_BLACKFRAME,237,142,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE7,251,163,48,8
+    CTEXT           "Zo",IDC_STATIC_Z7,251,170,48,8
+    CONTROL         "",IDC_LINE2_7,"Static",SS_BLACKFRAME,175,166,22,1
+    CONTROL         "",IDC_LINE3_7,"Static",SS_BLACKFRAME,237,166,13,1
+    CTEXT           "Phase",IDC_STATIC_TLINEPHASE8,251,187,48,8
+    CTEXT           "Zo",IDC_STATIC_Z8,251,194,48,8
+    CONTROL         "",IDC_LINE2_8,"Static",SS_BLACKFRAME,175,191,22,1
+    CONTROL         "",IDC_LINE3_8,"Static",SS_BLACKFRAME,237,191,13,1
+    CONTROL         "",IDC_LINE1_8,"Static",SS_BLACKFRAME,70,191,66,1
+    CONTROL         "",IDC_LINE1_7,"Static",SS_BLACKFRAME,70,166,66,1
+    CONTROL         "",IDC_LINE1_6,"Static",SS_BLACKFRAME,70,142,66,1
+    CONTROL         "",IDC_LINE1_5,"Static",SS_BLACKFRAME,70,118,66,1
+    CONTROL         "",IDC_LINE1_4,"Static",SS_BLACKFRAME,70,94,66,1
+    CONTROL         "",IDC_LINE1_3,"Static",SS_BLACKFRAME,70,70,66,1
+    CONTROL         "",IDC_LINE1_2,"Static",SS_BLACKFRAME,70,45,66,1
+    CONTROL         "",IDC_DOWN8,"Static",SS_BLACKFRAME,70,167,1,24
+    CONTROL         "",IDC_DOWN7,"Static",SS_BLACKFRAME,70,143,1,24
+    CONTROL         "",IDC_DOWN6,"Static",SS_BLACKFRAME,70,118,1,24
+    CONTROL         "",IDC_DOWN5,"Static",SS_BLACKFRAME,70,94,1,24
+    CONTROL         "",IDC_DOWN4,"Static",SS_BLACKFRAME,70,71,1,24
+    CONTROL         "",IDC_DOWN3,"Static",SS_BLACKFRAME,70,47,1,24
+    CONTROL         "",IDC_DOWN2,"Static",SS_BLACKFRAME,70,23,1,24
+    LTEXT           "Bus Phase",IDC_STATIC,13,34,35,8
+    LTEXT           "Bus Impedance",IDC_STATIC,7,60,50,8
+    CTEXT           "Z",IDC_STATIC_BUSIMPED,7,70,52,8
+    CONTROL         "",IDC_STATIC,"Static",SS_BLACKFRAME,51,23,20,1
+    CONTROL         "",IDC_LINE1_1,"Static",SS_BLACKFRAME,71,23,64,1
+    CONTROL         "",IDC_LINE4_1,"Static",SS_BLACKFRAME,304,23,15,1
+    CONTROL         "",IDC_LINE4_2,"Static",SS_BLACKFRAME,304,45,15,1
+    CONTROL         "",IDC_LINE4_3,"Static",SS_BLACKFRAME,304,70,15,1
+    CONTROL         "",IDC_LINE4_4,"Static",SS_BLACKFRAME,304,94,15,1
+    CONTROL         "",IDC_LINE4_5,"Static",SS_BLACKFRAME,304,118,15,1
+    CONTROL         "",IDC_LINE4_6,"Static",SS_BLACKFRAME,304,142,15,1
+    CONTROL         "",IDC_LINE4_7,"Static",SS_BLACKFRAME,304,166,15,1
+    CONTROL         "",IDC_LINE4_8,"Static",SS_BLACKFRAME,304,191,15,1
+    LTEXT           "Calculate Initial",IDC_STATIC,7,143,48,8
+    LTEXT           "Values Using",IDC_STATIC,7,154,42,8
+    LTEXT           "W",IDC_W8,427,191,8,8
+    LTEXT           "W",IDC_W6,427,143,8,8
+    LTEXT           "W",IDC_W7,427,167,8,8
+    LTEXT           "W",IDC_W5,427,119,8,8
+    LTEXT           "W",IDC_W4,427,95,8,8
+    LTEXT           "W",IDC_W3,427,71,8,8
+    LTEXT           "W",IDC_W2,427,47,8,8
+    LTEXT           "W",IDC_W1,427,23,8,8
+    LTEXT           "°",IDC_D1,505,23,8,8
+    LTEXT           "°",IDC_D2,505,47,8,8
+    LTEXT           "°",IDC_D3,505,71,8,8
+    LTEXT           "°",IDC_D5,505,119,8,8
+    LTEXT           "°",IDC_D4,505,95,8,8
+    LTEXT           "°",IDC_D6,505,143,8,8
+    LTEXT           "°",IDC_D7,505,167,8,8
+    LTEXT           "°",IDC_D8,505,191,8,8
+    COMBOBOX        IDC_UH,7,115,28,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "µH",IDC_STATIC,39,119,10,8
+    LTEXT           "Shunt Power",IDC_STATIC,7,95,42,8
+    LTEXT           "Divider Inductance",IDC_STATIC,7,105,61,8
+    PUSHBUTTON      "&Help",ID_MYHELP,57,216,50,14
+END
+
+IDD_DIALOG_TEEDESIGN DIALOG DISCARDABLE  0, 0, 413, 223
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Tee Network Design"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&Next >>",IDOK,356,202,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,300,202,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,202,50,14
+    LTEXT           "Reactance (Ohms):",IDC_STATIC,9,98,62,8
+    LTEXT           "Inductance (µH):",IDC_STATIC,17,106,54,8
+    LTEXT           "Capacitance (µF):",IDC_STATIC,14,76,57,8
+    LTEXT           "Current (Amps):",IDC_STATIC,22,114,49,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,9,122,62,8
+    LTEXT           "react",IDC_IN_REACTANCE,73,98,47,8
+    LTEXT           "Induc",IDC_IN_INDUCTANCE,73,106,47,8
+    LTEXT           "curr",IDC_IN_CURRENT,73,114,47,8
+    LTEXT           "volt",IDC_IN_VOLTAGE,73,122,47,8
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,173,202,66,14
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,7,89,64,8
+    LTEXT           "cap",IDC_IN_CAP_R,73,89,47,8
+    COMBOBOX        IDC_IN_CAP,73,74,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Reactance (Ohms):",IDC_STATIC,62,160,62,8
+    LTEXT           "Inductance (µH):",IDC_STATIC,70,168,54,8
+    LTEXT           "Capacitance (µF):",IDC_STATIC,67,139,57,8
+    LTEXT           "Current (Amps):",IDC_STATIC,75,176,49,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,62,184,62,8
+    LTEXT           "react",IDC_SHUNT_REACTANCE,126,160,47,8
+    LTEXT           "Induc",IDC_SHUNT_INDUCTANCE,126,168,47,8
+    LTEXT           "curr",IDC_SHUNT_CURRENT,126,176,47,8
+    LTEXT           "volt",IDC_SHUNT_VOLTAGE,126,184,47,8
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,60,151,64,8
+    LTEXT           "cap",IDC_SHUNT_CAP_R,126,151,47,8
+    COMBOBOX        IDC_SHUNT_CAP,126,136,48,71,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Reactance (Ohms):",IDC_STATIC,228,98,62,8
+    LTEXT           "Inductance (µH):",IDC_STATIC,236,106,54,8
+    LTEXT           "Capacitance (µF):",IDC_STATIC,233,76,57,8
+    LTEXT           "Current (Amps):",IDC_STATIC,241,114,49,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,228,122,62,8
+    LTEXT           "react",IDC_OUT_REACTANCE,292,98,47,8
+    LTEXT           "Induc",IDC_OUT_INDUCTANCE,292,106,47,8
+    LTEXT           "curr",IDC_OUT_CURRENT,292,114,47,8
+    LTEXT           "volt",IDC_OUT_VOLTAGE,292,122,47,8
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,226,89,64,8
+    LTEXT           "cap",IDC_OUT_CAP_R,292,89,47,8
+    COMBOBOX        IDC_OUT_CAP,292,74,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    ICON            IDI_FLAG,IDC_INFLAG,123,74,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_OUTFLAG,341,74,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_SHUNTFLAG,176,136,20,20,NOT WS_VISIBLE
+    PUSHBUTTON      "&Help",ID_MYHELP,57,202,50,14
+    LTEXT           "Rin =",IDC_STATIC,67,23,18,8
+    LTEXT           "Phase =",IDC_STATIC,147,23,27,8
+    LTEXT           "Zout =",IDC_STATIC,233,23,22,8
+    LTEXT           "Power =",IDC_STATIC,317,23,27,8
+    CTEXT           "",IDC_RIN,43,36,67,8
+    CTEXT           "",IDC_PHASE,127,36,67,8
+    CTEXT           "",IDC_ZOUT,211,36,67,8
+    CTEXT           "",IDC_POWER,297,36,67,8
+END
+
+IDD_DIALOG_COMMON_COMPONENTS DIALOG DISCARDABLE  0, 0, 322, 162
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Common Components"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&Next >>",IDOK,265,141,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,210,141,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,141,50,14
+    LTEXT           "Tower 1",IDC_TOWER_1,7,20,27,8
+    LTEXT           "Tower 2",IDC_TOWER_2,7,34,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 3",IDC_TOWER_3,7,48,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 4",IDC_TOWER_4,7,62,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 5",IDC_TOWER_5,7,76,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 6",IDC_TOWER_6,7,90,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 7",IDC_TOWER_7,7,104,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    LTEXT           "Tower 8",IDC_TOWER_8,7,118,27,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    CONTROL         "None",IDC_CHECK1_1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,66,18,33,10
+    CONTROL         "1 and 2",IDC_CHECK1_2,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,117,18,54,10
+    CONTROL         "1 and 3",IDC_CHECK1_3,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,175,18,54,10
+    CONTROL         "2 and 3",IDC_CHECK1_4,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,233,18,54,10
+    CONTROL         "None",IDC_CHECK2_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,32,33,10
+    CONTROL         "1 and 2",IDC_CHECK2_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,32,54,10
+    CONTROL         "1 and 3",IDC_CHECK2_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,32,54,10
+    CONTROL         "2 and 3",IDC_CHECK2_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,32,54,10
+    CONTROL         "None",IDC_CHECK3_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,46,33,10
+    CONTROL         "1 and 2",IDC_CHECK3_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,46,54,10
+    CONTROL         "1 and 3",IDC_CHECK3_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,46,54,10
+    CONTROL         "2 and 3",IDC_CHECK3_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,46,54,10
+    CONTROL         "None",IDC_CHECK4_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,60,33,10
+    CONTROL         "1 and 2",IDC_CHECK4_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,60,54,10
+    CONTROL         "1 and 3",IDC_CHECK4_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,60,54,10
+    CONTROL         "2 and 3",IDC_CHECK4_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,60,54,10
+    CONTROL         "None",IDC_CHECK5_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,74,33,10
+    CONTROL         "1 and 2",IDC_CHECK5_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,74,54,10
+    CONTROL         "1 and 3",IDC_CHECK5_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,74,54,10
+    CONTROL         "2 and 3",IDC_CHECK5_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,74,54,10
+    CONTROL         "None",IDC_CHECK6_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,88,33,10
+    CONTROL         "1 and 2",IDC_CHECK6_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,88,54,10
+    CONTROL         "1 and 3",IDC_CHECK6_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,88,54,10
+    CONTROL         "2 and 3",IDC_CHECK6_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,88,54,10
+    CONTROL         "None",IDC_CHECK7_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,102,33,10
+    CONTROL         "1 and 2",IDC_CHECK7_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,102,54,10
+    CONTROL         "1 and 3",IDC_CHECK7_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,102,54,10
+    CONTROL         "2 and 3",IDC_CHECK7_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,102,54,10
+    CONTROL         "None",IDC_CHECK8_1,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,66,116,33,10
+    CONTROL         "1 and 2",IDC_CHECK8_2,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,117,116,54,10
+    CONTROL         "1 and 3",IDC_CHECK8_3,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,175,116,54,10
+    CONTROL         "2 and 3",IDC_CHECK8_4,"Button",BS_AUTOCHECKBOX | NOT 
+                    WS_VISIBLE | WS_DISABLED | WS_TABSTOP,233,116,54,10
+    PUSHBUTTON      "&Help",ID_MYHELP,57,141,50,14
+END
+
+IDD_DIALOG_PIDESIGN DIALOG DISCARDABLE  0, 0, 413, 237
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Pi Network Design"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Parallel Shunt Leg",IDC_RADIO_PARALLEL,"Button",
+                    BS_AUTORADIOBUTTON,315,45,73,10
+    CONTROL         "Series Shunt Leg",IDC_RADIO_SERIES,"Button",
+                    BS_AUTORADIOBUTTON,315,58,70,10
+    DEFPUSHBUTTON   "&Next >>",IDOK,356,215,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,301,215,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,215,50,14
+    LTEXT           "Reactance (Ohms):",IDC_STATIC,70,159,62,8
+    LTEXT           "Inductance (µH):",IDC_STATIC,78,167,54,8
+    RTEXT           "Capacitor Current (Amps):",IDC_STATIC_CAP,51,183,81,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,70,175,62,8
+    RTEXT           "react",IDC_OUT_REACTANCE,134,159,47,8
+    RTEXT           "Induc",IDC_OUT_INDUCTANCE,134,167,47,8
+    RTEXT           "volt",IDC_OUT_VOLTAGE,134,175,47,8
+    RTEXT           "curr",IDC_OUT_CURRENT,134,183,47,8
+    RTEXT           "Icurr",IDC_OUT_ICURRENT,134,191,47,8
+    LTEXT           "Capacitance (µF):",IDC_STATIC,75,137,57,8
+    LTEXT           "Inductor Current (Amps):",IDC_STATIC_IND,55,191,77,8
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,173,215,66,14
+    LTEXT           "Reactance (Ohms):",IDC_STATIC,9,86,62,8
+    LTEXT           "Inductance (µH):",IDC_STATIC,17,94,54,8
+    LTEXT           "Capacitance (µF):",IDC_STATIC,14,65,57,8
+    LTEXT           "Current (Amps):",IDC_STATIC,22,102,49,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,9,110,62,8
+    LTEXT           "react",IDC_IN_REACTANCE,73,86,47,8
+    LTEXT           "Induc",IDC_IN_INDUCTANCE,73,94,47,8
+    LTEXT           "curr",IDC_IN_CURRENT,73,102,47,8
+    LTEXT           "volt",IDC_IN_VOLTAGE,73,110,47,8
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,7,78,64,8
+    LTEXT           "cap",IDC_IN_CAP_R,73,78,47,8
+    COMBOBOX        IDC_IN_CAP,73,62,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,68,150,64,8
+    RTEXT           "cap",IDC_OUT_CAP_R,134,150,47,8
+    COMBOBOX        IDC_OUT_CAP,134,133,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    ICON            IDI_FLAG,IDC_INFLAG,122,76,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_OUTFLAG,183,142,20,20,NOT WS_VISIBLE
+    PUSHBUTTON      "&Help",ID_MYHELP,58,215,50,14
+    LTEXT           "Rin =",IDC_STATIC,66,14,18,8
+    LTEXT           "Phase =",IDC_STATIC,146,14,27,8
+    LTEXT           "Zout =",IDC_STATIC,232,14,22,8
+    LTEXT           "Power =",IDC_STATIC,316,14,27,8
+    CTEXT           "",IDC_RIN,42,28,67,8
+    CTEXT           "",IDC_PHASE,126,28,67,8
+    CTEXT           "",IDC_ZOUT,210,28,67,8
+    CTEXT           "",IDC_POWER,296,28,67,8
+END
+
+IDD_DIALOG_CTEEDESIGN DIALOG DISCARDABLE  0, 0, 578, 274
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Common Component ACU Design"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&Next >>",IDOK,520,253,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,253,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,463,253,50,14
+    LTEXT           "Capacitance (µF):",IDC_STATIC,27,103,57,8
+    LTEXT           "react",IDC_IN_REACTANCE1,27,138,47,8
+    LTEXT           "Induc",IDC_IN_INDUCTANCE1,27,146,47,8
+    LTEXT           "curr",IDC_IN_CURRENT1,27,154,47,8
+    LTEXT           "volt",IDC_IN_VOLTAGE1,27,162,47,8
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,249,253,66,14
+    LTEXT           "cap",IDC_IN_CAP_R1,27,130,47,8
+    COMBOBOX        IDC_IN_CAP1,27,114,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Capacitance (µF):",IDC_STATIC,124,103,57,8
+    LTEXT           "react",IDC_IN_REACTANCE2,124,138,47,8
+    LTEXT           "Induc",IDC_IN_INDUCTANCE2,124,146,47,8
+    LTEXT           "curr",IDC_IN_CURRENT2,124,154,47,8
+    LTEXT           "volt",IDC_IN_VOLTAGE2,124,162,47,8
+    LTEXT           "cap",IDC_IN_CAP_R2,124,130,47,8
+    COMBOBOX        IDC_IN_CAP2,124,114,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Capacitance (µF):",IDC_STATIC,203,103,57,8
+    LTEXT           "react",IDC_SHUNT_REACTANCE2,203,138,47,8
+    LTEXT           "Induc",IDC_SHUNT_INDUCTANCE2,203,146,47,8
+    LTEXT           "curr",IDC_SHUNT_CURRENT2,203,154,47,8
+    LTEXT           "volt",IDC_SHUNT_VOLTAGE2,203,162,47,8
+    LTEXT           "cap",IDC_SHUNT_CAP_R2,203,130,47,8
+    COMBOBOX        IDC_SHUNT_CAP2,203,114,48,71,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Capacitance (µF):",IDC_STATIC,319,103,57,8
+    LTEXT           "react",IDC_SHUNT_REACTANCE1,319,138,47,8
+    LTEXT           "Induc",IDC_SHUNT_INDUCTANCE1,319,146,47,8
+    LTEXT           "curr",IDC_SHUNT_CURRENT1,319,154,47,8
+    LTEXT           "volt",IDC_SHUNT_VOLTAGE1,319,162,47,8
+    LTEXT           "cap",IDC_SHUNT_CAP_R1,319,130,47,8
+    COMBOBOX        IDC_SHUNT_CAP1,319,114,48,71,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Capacitance (µF):",IDC_STATIC,403,103,57,8
+    LTEXT           "react",IDC_OUT_REACTANCE2,403,138,47,8
+    LTEXT           "Induc",IDC_OUT_INDUCTANCE2,403,146,47,8
+    LTEXT           "curr",IDC_OUT_CURRENT2,403,154,47,8
+    LTEXT           "volt",IDC_OUT_VOLTAGE2,403,162,47,8
+    LTEXT           "cap",IDC_OUT_CAP_R2,403,130,47,8
+    COMBOBOX        IDC_OUT_CAP2,403,114,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Capacitance (µF):",IDC_STATIC,494,103,57,8
+    LTEXT           "react",IDC_OUT_REACTANCE1,494,138,47,8
+    LTEXT           "Induc",IDC_OUT_INDUCTANCE1,494,146,47,8
+    LTEXT           "curr",IDC_OUT_CURRENT1,494,154,47,8
+    LTEXT           "volt",IDC_OUT_VOLTAGE1,494,162,47,8
+    LTEXT           "cap",IDC_OUT_CAP_R1,494,130,47,8
+    COMBOBOX        IDC_OUT_CAP1,494,114,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Mode A",IDC_M1,27,169,26,8
+    LTEXT           "Mode B",IDC_M2,124,169,26,8
+    LTEXT           "Mode A",IDC_M4,319,169,26,8
+    LTEXT           "Mode A",IDC_M6,494,169,26,8
+    LTEXT           "Mode B",IDC_M3,203,169,26,8
+    LTEXT           "Mode B",IDC_M5,403,169,26,8
+    ICON            IDI_FLAG,IDC_INFLAG1,27,177,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_INFLAG2,124,177,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_SHUNTFLAG2,203,177,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_SHUNTFLAG1,319,177,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_OUTFLAG2,403,177,20,20,NOT WS_VISIBLE
+    ICON            IDI_FLAG,IDC_OUTFLAG1,494,177,20,20,NOT WS_VISIBLE
+    PUSHBUTTON      "&Help",ID_MYHELP,57,253,50,14
+    LTEXT           "Rin =",IDC_STATIC,150,202,18,8
+    LTEXT           "Phase =",IDC_STATIC,230,202,27,8
+    LTEXT           "Zout =",IDC_STATIC,316,202,22,8
+    LTEXT           "Power =",IDC_STATIC,400,202,27,8
+    CTEXT           "",IDC_RIN1,126,215,67,8
+    CTEXT           "",IDC_PHASE1,210,215,67,8
+    CTEXT           "",IDC_ZOUT1,294,215,67,8
+    CTEXT           "",IDC_POWER1,380,215,67,8
+    CTEXT           "",IDC_RIN2,126,230,67,8
+    CTEXT           "",IDC_PHASE2,210,230,67,8
+    CTEXT           "",IDC_ZOUT2,294,230,67,8
+    CTEXT           "",IDC_POWER2,380,230,67,8
+    LTEXT           "Mode 1",IDC_MODEA,90,215,25,8
+    LTEXT           "Mode 2",IDC_MODEB,90,230,25,8
+END
+
+IDD_DIALOG_ZERODEGPHASE DIALOG DISCARDABLE  0, 0, 320, 166
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Zero Degree Phase Shifter for Tower x"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&Next >>",IDOK,263,144,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,7,144,50,14
+    PUSHBUTTON      "<< &Back",IDPREV,207,144,50,14
+    LTEXT           "Inductance (µH):",IDC_STATIC,133,69,54,8
+    LTEXT           "Current (Amps):",IDC_STATIC,138,77,49,8
+    LTEXT           "Cap. Voltage (Volt):",IDC_STATIC,125,85,62,8
+    LTEXT           "Induc",IDC_IN_INDUCTANCE,189,69,47,8
+    LTEXT           "curr",IDC_IN_CURRENT,189,77,47,8
+    LTEXT           "volt",IDC_IN_VOLTAGE,189,85,47,8
+    PUSHBUTTON      "Restore Defaults",IDC_DEFAULTS,127,144,66,14
+    LTEXT           "Capacitance (µF):",IDC_STATIC,130,48,57,8
+    LTEXT           "Realizable Cap.(µF):",IDC_STATIC,123,60,64,8
+    LTEXT           "cap",IDC_IN_CAP_R,189,60,47,8
+    COMBOBOX        IDC_IN_CAP,189,44,48,71,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    ICON            IDI_FLAG,IDC_INFLAG,238,44,21,20,NOT WS_VISIBLE
+    PUSHBUTTON      "&Help",ID_MYHELP,57,144,50,14
+    LTEXT           "Rin =",IDC_STATIC,31,109,18,8
+    LTEXT           "Phase =",IDC_STATIC,106,109,27,8
+    LTEXT           "Zout =",IDC_STATIC,188,109,22,8
+    LTEXT           "Power =",IDC_STATIC,263,109,27,8
+    CTEXT           "",IDC_RIN,7,122,67,8
+    CTEXT           "",IDC_PHASE,86,122,67,8
+    CTEXT           "",IDC_ZOUT,165,122,67,8
+    CTEXT           "",IDC_POWER,244,122,67,8
+END
+
+IDD_DIALOG_RUNONCE DIALOG DISCARDABLE  0, 0, 248, 122
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Welcome to Phasor Professional 2.0"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,98,101,50,14
+    LTEXT           "Welcome to Phasor Professional 2.0, the complete solution to AM phasor design.",
+                    IDC_STATIC,47,19,179,23
+    LTEXT           "Since this is the first time Phasor is being run, the properties sheet will be opened so you can customize Phasor Professional.  Most items have been preset to acceptible settings.",
+                    IDC_STATIC,47,49,179,33
+    ICON            IDR_MAINFRAME,IDC_STATIC,20,19,21,20
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Westberg Consulting\0"
+            VALUE "FileDescription", "Phasor MFC Application\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "Phasor\0"
+            VALUE "LegalCopyright", "Copyright (C) 1999\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "Phasor.EXE\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "Phasor Application\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 210
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_DIALOG_CALL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 181
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 147
+    END
+
+    IDD_DIALOG_MMA, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 255
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 176
+        HORZGUIDE, 127
+    END
+
+    IDD_DIALOG_MODES, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 234
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_DIALOG_FIELDS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 271
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+
+    IDD_DIALOG_TLINE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 271
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 214
+    END
+
+    IDD_PROPPAGE_DESIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 375
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 206
+    END
+
+    IDD_PROPPAGE_ACCESSORIES, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 361
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 165
+    END
+
+    IDD_PROPPAGE_PWRDIV, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 381
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 178
+    END
+
+    IDD_DIALOG_PHASING, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 521
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 230
+    END
+
+    IDD_DIALOG_TEEDESIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 406
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 216
+    END
+
+    IDD_DIALOG_COMMON_COMPONENTS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 315
+        TOPMARGIN, 6
+        BOTTOMMARGIN, 155
+    END
+
+    IDD_DIALOG_PIDESIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 406
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 229
+    END
+
+    IDD_DIALOG_CTEEDESIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 570
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 267
+    END
+
+    IDD_DIALOG_ZERODEGPHASE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 158
+    END
+
+    IDD_DIALOG_RUNONCE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 241
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 115
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_PROPPAGE_ACCESSORIES DLGINIT
+BEGIN
+    IDC_COIL_DATABASE, 0x403, 9, 0
+0x2031, 0x203a, 0x4c20, 0x4142, "\000" 
+    IDC_COIL_DATABASE, 0x403, 16, 0
+0x2032, 0x203a, 0x4b20, 0x6e69, 0x7274, 0x6e6f, 0x6369, 0x0073, 
+    IDC_COIL_DATABASE, 0x403, 14, 0
+0x2033, 0x203a, 0x5020, 0x6168, 0x6573, 0x6574, 0x006b, 
+    0
+END
+
+IDD_PROPPAGE_PWRDIV DLGINIT
+BEGIN
+    IDC_DIV_TYPES, 0x403, 11, 0
+0x2031, 0x203a, 0x5320, 0x7568, 0x746e, "\000" 
+    IDC_DIV_TYPES, 0x403, 17, 0
+0x2032, 0x203a, 0x5320, 0x7568, 0x746e, 0x2b20, 0x5420, 0x6565, "\000" 
+    IDC_DIV_TYPES, 0x403, 16, 0
+0x2033, 0x203a, 0x5320, 0x7568, 0x746e, 0x2b20, 0x5020, 0x0049, 
+    0
+END
+
+IDD_DIALOG_PHASING DLGINIT
+BEGIN
+    IDC_PDTYPE1, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE1, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE1, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE2, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE2, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE2, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE3, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE3, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE3, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE4, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE4, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE4, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE5, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE5, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE5, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE6, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE6, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE6, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE7, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE7, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE7, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_PDTYPE8, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_PDTYPE8, 0x403, 4, 0
+0x6554, 0x0065, 
+    IDC_PDTYPE8, 0x403, 3, 0
+0x4950, "\000" 
+    IDC_DIV_TYPES, 0x403, 6, 0
+0x6853, 0x6e75, 0x0074, 
+    IDC_DIV_TYPES, 0x403, 12, 0
+0x6853, 0x6e75, 0x2074, 0x202b, 0x6554, 0x0065, 
+    IDC_DIV_TYPES, 0x403, 11, 0
+0x6853, 0x6e75, 0x2074, 0x202b, 0x4950, "\000" 
+    0
+END
+
+IDD_DIALOG_TEEDESIGN DLGINIT
+BEGIN
+    IDC_IN_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_IN_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_SHUNT_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_SHUNT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_SHUNT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_SHUNT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_SHUNT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_SHUNT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_SHUNT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_SHUNT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_SHUNT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_OUT_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_OUT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_OUT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    0
+END
+
+IDD_DIALOG_PIDESIGN DLGINIT
+BEGIN
+    IDC_IN_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_IN_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_OUT_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_OUT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_OUT_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_OUT_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_OUT_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    0
+END
+
+IDD_DIALOG_CTEEDESIGN DLGINIT
+BEGIN
+    IDC_IN_CAP1, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_IN_CAP1, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_IN_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_IN_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_IN_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_IN_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_IN_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_IN_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_IN_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_IN_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_IN_CAP2, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_IN_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_IN_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_IN_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_IN_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_IN_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_IN_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_IN_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_IN_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_SHUNT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_SHUNT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_SHUNT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_SHUNT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_SHUNT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_SHUNT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_SHUNT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_SHUNT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_OUT_CAP2, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_OUT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_OUT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_OUT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_OUT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_OUT_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_OUT_CAP2, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_OUT_CAP2, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_OUT_CAP2, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_OUT_CAP1, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_OUT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_OUT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_OUT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_OUT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_OUT_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_OUT_CAP1, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_OUT_CAP1, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_OUT_CAP1, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    0
+END
+
+IDD_DIALOG_ZERODEGPHASE DLGINIT
+BEGIN
+    IDC_IN_CAP, 0x403, 7, 0
+0x4f4e, 0x4320, 0x7061, "\000" 
+    IDC_IN_CAP, 0x403, 5, 0
+0x2e30, 0x3130, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0034, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0033, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3532, "\000" 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0032, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3531, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3231, 0x0035, 
+    IDC_IN_CAP, 0x403, 6, 0
+0x2e30, 0x3030, 0x0031, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3830, "\000" 
+    IDC_IN_CAP, 0x403, 8, 0
+0x2e30, 0x3030, 0x3630, 0x0035, 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3530, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3430, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3330, "\000" 
+    IDC_IN_CAP, 0x403, 7, 0
+0x2e30, 0x3030, 0x3230, "\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    IDR_MAINFRAME           "Phasor\n\nPhasor\nPhasor Document (*.phs)\n.phs\nPhasor.Document\nPhasor Document"
+END
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "Phasor"
+    AFX_IDS_IDLEMESSAGE     "For Help, press F1"
+    AFX_IDS_HELPMODEMESSAGE "Select an object on which to get Help"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_INDICATOR_EXT        "EXT"
+    ID_INDICATOR_CAPS       "CAP"
+    ID_INDICATOR_NUM        "NUM"
+    ID_INDICATOR_SCRL       "SCRL"
+    ID_INDICATOR_OVR        "OVR"
+    ID_INDICATOR_REC        "REC"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_NEW             "Create a new document\nNew"
+    ID_FILE_OPEN            "Open an existing document\nOpen"
+    ID_FILE_CLOSE           "Close the active document\nClose"
+    ID_FILE_SAVE            "Save the active document\nSave"
+    ID_FILE_SAVE_AS         "Save the active document with a new name\nSave As"
+    ID_FILE_PAGE_SETUP      "Change the printing options\nPage Setup"
+    ID_FILE_PRINT_SETUP     "Change the printer and printing options\nPrint Setup"
+    ID_FILE_PRINT           "Print the active document\nPrint"
+    ID_FILE_PRINT_PREVIEW   "Display full pages\nPrint Preview"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_VIEW1           "Switch to Data View\nData View"
+    ID_VIEW_VIEW2           "Switch to Pattern Plot for Mode 1\nPattern Plot Mode 1"
+    ID_VIEW_VIEW3           "Switch to Pattern Plot for Mode 2\nPattern Plot Mode 2"
+    ID_VIEW_VIEW4           "Switch to Pattern Plot for Mode 3\nPattern Plot Mode 3"
+    ID_DO_WIZARD            "Start Design Wizard\nDesign Wizard (Ctrl + W)"
+    ID_PROPERTIES           "Edit Global Phasor Professional Properties"
+    ID_VIEW_VIEW6           "Switch to  Bill of Materials View\nBill of Materials"
+    ID_VIEW_VIEW5           "Switch to Schematic\nSchematic Plot"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
+    ID_HELP_INDEX           "Opens Help\nHelp Topics"
+    ID_HELP_FINDER          "List Help topics\nHelp Topics"
+    ID_HELP_USING           "Display instructions about how to use help\nHelp"
+    ID_CONTEXT_HELP         "Display help for clicked on buttons, menus and windows\nHelp"
+    ID_HELP                 "Display help for current task or command\nHelp"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_MRU_FILE1       "Open this document"
+    ID_FILE_MRU_FILE2       "Open this document"
+    ID_FILE_MRU_FILE3       "Open this document"
+    ID_FILE_MRU_FILE4       "Open this document"
+    ID_FILE_MRU_FILE5       "Open this document"
+    ID_FILE_MRU_FILE6       "Open this document"
+    ID_FILE_MRU_FILE7       "Open this document"
+    ID_FILE_MRU_FILE8       "Open this document"
+    ID_FILE_MRU_FILE9       "Open this document"
+    ID_FILE_MRU_FILE10      "Open this document"
+    ID_FILE_MRU_FILE11      "Open this document"
+    ID_FILE_MRU_FILE12      "Open this document"
+    ID_FILE_MRU_FILE13      "Open this document"
+    ID_FILE_MRU_FILE14      "Open this document"
+    ID_FILE_MRU_FILE15      "Open this document"
+    ID_FILE_MRU_FILE16      "Open this document"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_EDIT_CLEAR           "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
+    ID_EDIT_COPY            "Copy the Entire drawing to the Clipboard\nCopy"
+    ID_EDIT_CUT             "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND            "Find the specified text\nFind"
+    ID_EDIT_PASTE           "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT          "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE         "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL      "Select the entire document\nSelect All"
+    ID_EDIT_UNDO            "Undo the last action\nUndo"
+    ID_EDIT_REDO            "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCSIZE          "Change the window size"
+    AFX_IDS_SCMOVE          "Change the window position"
+    AFX_IDS_SCMINIMIZE      "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE      "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW    "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW    "Switch to the previous document window"
+    AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCRESTORE       "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST      "Activate Task List"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_PREVIEW_CLOSE   "Close print preview mode\nCancel Preview"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_PROPSHT_CAPTION1    "Phasor Professional 2.0 Properties"
+    IDS_REG_SIDEBAND        "SideBand"
+    IDS_REG_CHOKE           "Choke"
+    IDS_REG_COILDBASE       "CoilDBase"
+    IDS_REG_CP              "CommonPoint"
+    IDS_REG_CPB             "CommonPointBridge"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_REG_CPTEE           "CommonPointTee"
+    IDS_REG_IMPEDVARIATION  "ImpedVariation"
+    IDS_REG_MAINAUX         "MainAux"
+    IDS_REG_METERING        "Metering"
+    IDS_REG_PSHIFTERS       "PhaseShifters"
+    IDS_REG_MODULATION      "PosModulation"
+    IDS_REG_PWRDIV          "PwrDiv"
+    IDS_REG_SAFETY          "Safety"
+    IDS_REG_TLINES          "TLines"
+    IDS_REG_SECTION         "Settings"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_REG_SAMPLING        "Sampling"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_WCAP                 "Save WCAP Analysis Files"
+    ID_SAVE_METAFILE        "Save Current drawing to a windows Metafile"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif
+#include "res\Phasor.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#include "afxprint.rc"       // printing/print preview resources
+#endif
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

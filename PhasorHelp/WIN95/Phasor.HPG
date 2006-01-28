@@ -1,0 +1,59 @@
+{\rtf1\ansi\deff12
+\sectd \ftnbj {\*\listtable
+{\list\listtemplateid536870963\listsimple{\listlevel\levelnfc4\leveljc0\levelstartat1\levelfollow0{\leveltext\'02\'00.;}{\levelnumbers\'01;}}{\listname ; }\listid51}
+{\list\listtemplateid536870964\listsimple{\listlevel\levelnfc2\leveljc0\levelstartat1\levelfollow0{\leveltext\'02\'00.;}{\levelnumbers\'01;}}{\listname ; }\listid52}
+{\list\listtemplateid536870965\listsimple{\listlevel\levelnfc3\leveljc0\levelstartat1\levelfollow0{\leveltext\'02\'00.;}{\levelnumbers\'01;}}{\listname ; }\listid53}
+{\list\listtemplateid536870966\listsimple{\listlevel\levelnfc1\leveljc0\levelstartat1\levelfollow0{\leveltext\'02\'00.;}{\levelnumbers\'01;}}{\listname ; }\listid54}
+{\list\listtemplateid536870962\listsimple{\listlevel\levelnfc0\leveljc0\levelstartat1\levelfollow0{\leveltext\'02\'00.;}{\levelnumbers\'01;}}{\listname ; }\listid50}
+}{\*\listoverridetable
+{\listoverride\listid51\listoverridecount0\ls5}
+{\listoverride\listid52\listoverridecount0\ls4}
+{\listoverride\listid53\listoverridecount0\ls3}
+{\listoverride\listid54\listoverridecount0\ls2}
+{\listoverride\listid50\listoverridecount0\ls1}
+}
+{\fonttbl
+{\f4\fswiss\fcharset0 MS Sans Serif;}
+{\f12\fswiss\fcharset0 Arial;}
+{\f13\fmodern\fcharset0 Courier New;}
+{\f16\froman\fcharset0 Times New Roman;}
+{\f44\froman\fcharset238 Times New Roman CE;}
+{\f45\froman\fcharset204 Times New Roman Cyr;}
+{\f46\froman\fcharset161 Times New Roman Greek;}
+{\f47\froman\fcharset162 Times New Roman Tur;}
+{\f48\froman\fcharset186 Times New Roman Baltic;}
+{\f49\fmodern\fcharset238 Courier New CE;}
+{\f50\fmodern\fcharset204 Courier New Cyr;}
+{\f51\fmodern\fcharset161 Courier New Greek;}
+{\f52\fmodern\fcharset162 Courier New Tur;}
+{\f53\fmodern\fcharset186 Courier New Baltic;}
+}
+{\stylesheet
+{\s0\fs20\snext0 Base;}
+{\s1\b\snext1 Banner Base;}
+{\s2\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvlblt\pnstart1\pnf17\pnfs20{\pntxtb \'a1}}\sbasedon0\snext2 Bullet1;}
+{\s3\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvlblt\pnstart1\pnf17\pnfs20{\pntxtb \'a1}}\sbasedon0\snext3 Bullet2;}
+{\s4\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvlblt\pnstart1\pnf17\pnfs20{\pntxtb \'a1}}\sbasedon0\snext4 Bullet3;}
+{\s5\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvlblt\pnstart1\pnf17\pnfs20{\pntxtb \'a1}}\sbasedon0\snext5 Bullet4;}
+{\s6\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvlblt\pnstart1\pnf17\pnfs20{\pntxtb \'a1}}\sbasedon0\snext6 Bullet5;}
+{\s7\fs12\b\li-144\sbasedon1\snext7 Button Bar;}
+{\s8\f16\fs20\snext8 Normal;}
+{\s9\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvl1\pndec\pnstart1{\pntxta .}}\ls1\sbasedon0\snext9 Number1;}
+{\s10\fs20\li360\fi-360\tx360{\*\pn\pnlvlcont\pnlvl1\pnucrm\pnstart1{\pntxta .}}\ls2\sbasedon0\snext10 Number2;}
+{\s11\fs20\li720\fi-360\tx720{\*\pn\pnlvlcont\pnlvl1\pnucltr\pnstart1{\pntxta .}}\ls3\sbasedon0\snext11 Number3;}
+{\s12\fs20\li1080\fi-360\tx1080{\*\pn\pnlvlcont\pnlvl1\pnlcrm\pnstart1{\pntxta .}}\ls4\sbasedon0\snext12 Number4;}
+{\s13\fs20\li1440\fi-360\tx1440{\*\pn\pnlvlcont\pnlvl1\pnlcltr\pnstart1{\pntxta .}}\ls5\sbasedon0\snext13 Number5;}
+{\s14\f13\fs20\sbasedon8\snext14 Plain Text;}
+}
+\pard\plain\s0 {\field{\*\fldinst{PRIVATE ForeHelp xTopic ID=33554453}}{\fldrslt }}{\up $}{\footnote $ <Template> NewContentsTpc_ }
+{\up #}{\footnote # 769671}
+\plain\fs20 
+\page\pard\plain\s0 {\field{\*\fldinst{PRIVATE ForeHelp xTopic ID=33554455}}{\fldrslt }}{\up $}{\footnote $ <Template> ~ContextMap~ }
+{\up #}{\footnote # 769703}
+\plain\fs20 
+\page\pard\plain\s0 {\field{\*\fldinst{PRIVATE ForeHelp xTopic ID=33554451}}{\fldrslt }}{\up #}{\footnote # 769625}
+\plain\fs20 
+\page\pard\plain\s0 {\field{\*\fldinst{PRIVATE ForeHelp xTopic ID=33554449}}{\fldrslt }}{\up $}{\footnote $ <Template> ~ContextSensDlg~ }
+{\up #}{\footnote # 769578}
+\plain\fs20 
+}

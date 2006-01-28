@@ -1,0 +1,25 @@
+:Base PHASOR.HLP
+:Title Phasor
+1 Menus
+2 File menu=File_menu
+2 Edit menu=Edit_menu
+2 View menu=View_menu
+2 Wizard menu=Wizard_menu
+2 Help menu=Help_menu
+1 Design Wizard
+2 Station Information=Station_Information
+2 Tower Information=Tower_Information
+2 Phasor Mode Information=Phasor_Mode_Information
+2 Field Information=Field_Information
+2 Transmission Line Information=Transmission_Line_Information
+2 System Phasing=System_Phasing
+2 Common Components=Common_Components
+2 Tee Network Design=Tee_Network_Design
+2 Pi Network Design=Pi_Network_Design
+2 Zero Degree Phase Shifter Design=Zero_Degree_Phase_Shifter_Design
+2 Common Component ACU Design=Common_Component_ACU_Design
+1 Output Views
+2 Data View=Data_View
+2 Bill of Materials/Parts List View=Bill_of_Materials_Parts_List_View
+2 Pattern Plot View=Pattern_Plot_View
+2 Schematic View=Schematic_View
