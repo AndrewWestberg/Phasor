@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "Phasor.h"
 #include "DialogAnalysisFreq.h"
+#include ".\dialoganalysisfreq.h"
 
 
 // CDialogAnalysisFreq dialog
@@ -27,7 +28,14 @@ void CDialogAnalysisFreq::DoDataExchange(CDataExchange* pDX)
 
 
 BEGIN_MESSAGE_MAP(CDialogAnalysisFreq, CDialog)
+	ON_BN_CLICKED(IDPREV, OnBnClickedPrev)
 END_MESSAGE_MAP()
 
 
 // CDialogAnalysisFreq message handlers
+
+void CDialogAnalysisFreq::OnBnClickedPrev()
+{
+	UpdateData(TRUE);
+	EndDialog(IDPREV);	
+}

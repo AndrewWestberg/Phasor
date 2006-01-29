@@ -20,4 +20,5 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	int m_AnalysisFrequency;
+	afx_msg void OnBnClickedPrev();
 };

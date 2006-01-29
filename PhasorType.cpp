@@ -1240,15 +1240,16 @@ void CPhasorType::RunWCAP()
 {
 int f=0,i,j,nb,ib,node,ic,ii,k,nnn,q,iii,iiii,jjj;
 int ie,nfreq,from[300],to[300],nf,ntable,kkkk,tabn;//,progressmax;
-float Pi=float(4*atan(1.0)),table[61][21][4],cvrf,crfm,attt,alfax,bx,d;
+float Pi=float(4*atan(1.0)),table[61][21][4],cvrf,crfm,attt,alfax,bx,aaa;
 float omega,freq[4],inc,val[300],vel[300],feet[300];
-Cmplx z[22501],cur[300],yy,y11,y12,imped;
+double a,b,c,d,e,rrr,xxx;
+Cmplx z[22501],cur[300],yy,y11,y12,imped[61];
 char inkey[30];
 Cmplx NodeVoltage[4][300];//modes,frequencies,nodes
 Cmplx TowerVoltage[4][4][9],gamma;
 int order[300];//modes and nodenumbers
 int no[300];
-int nodes[300][3];
+int nodes[300][3],ifcnt;
 
 //RECT rcClient; //client area of parent window
 //int cyVScroll; //height of scroll bar arrow
@@ -1487,8 +1488,38 @@ int nodes[300][3];
 				}
 				else if(WCAP[i][j][1]=='B')
 				{
+					ifcnt=0;
 					tabn=int(val[j]+.01);
-					yy=1/Cmplx(table[tabn][ii][1],table[tabn][ii][2]);
+G8002:				ifcnt++;
+					aaa=0.0;
+					if(ifcnt > 1)
+						aaa=(float)0.00001;
+					if(ifcnt > nf)
+						return; //frequency is greater than frequency in tables
+					if(freq[ii] < table[tabn][ifcnt][3]+aaa)
+					{
+						if(ifcnt != 1)
+						{
+							a = table[tabn][ifcnt-1][1];
+							b = table[tabn][ifcnt-1][3];
+							c = table[tabn][ifcnt][3];
+							d = table[tabn][ifcnt][1];
+							e = table[tabn][ifcnt-1][1];
+							rrr = a+(freq[ii]-b)/(c-b)*(d-e);
+							a = table[tabn][ifcnt-1][2];
+							d = table[tabn][ifcnt][2];
+							e = table[tabn][ifcnt-1][2];
+							xxx = a+(freq[ii]-b)/(c-b)*(d-e);
+							imped[tabn] = Cmplx(rrr,xxx);
+							yy = 1.0/imped[tabn];
+						}
+						else
+							return; //frequency is less than frequency in tables
+					}
+					else
+						goto G8002;
+
+//					yy=1/Cmplx(table[tabn][ii][1],table[tabn][ii][2]);
 					if(nodes[j][1]!=0 && nodes[j][2]!=0)
 					{
 						z[(nodes[j][1]-1)*node+nodes[j][1]]=z[(nodes[j][1]-1)*node+nodes[j][1]]+yy;
