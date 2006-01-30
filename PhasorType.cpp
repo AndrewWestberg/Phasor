@@ -833,6 +833,7 @@ double CPhasorType::getSafetyVoltage()
 void CPhasorType::FileBuild()
 {
 int i,j,k,l,m,n,f; //f is the file pointer
+double inc;
 Cmplx tempimp;
 	
 	for(i=0;i<=3;i++)
@@ -1215,6 +1216,14 @@ Cmplx tempimp;
 			{
 				for(m=-1;m<=1;m++)//frequency
 				{
+					//set increment to frequencies so we eliminate
+					//any divide by zero possibility during interpolation.
+					if(m < 0)
+						inc = -0.00000001;
+					else if (m > 0)
+						inc = 0.00000001;
+					else
+						inc = 0.0;
 					if(j==0)
 					{
 						tempimp.Setcomplex(0,0);
@@ -1223,12 +1232,12 @@ Cmplx tempimp;
 							tempimp=tempimp+YMatrix[m+2][k][n];
 						}
 						tempimp=Cmplx(1,0)/tempimp;
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.03);f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.03)+inc);f++;
 					}
 					else
 					{
 						tempimp=-1*Cmplx(1,0)/YMatrix[m+2][j][k];
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.3f",tempimp.getre()/2,tempimp.getim()/2,Frequency+m*0.03);f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.03)+inc);f++;
 					}
 				}
 			}
