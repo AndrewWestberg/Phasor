@@ -9,12 +9,16 @@
 #include "PhasorView.h"
 #include <math.h>
 #include "Splash.h"
+#include ".\phasor.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
 static char THIS_FILE[] = __FILE__;
 #endif
+
+//global vars
+BOOL b_IsImporting=FALSE;
 
 /////////////////////////////////////////////////////////////////////////////
 // CPhasorApp
@@ -30,6 +34,7 @@ BEGIN_MESSAGE_MAP(CPhasorApp, CWinApp)
 	ON_COMMAND(ID_FILE_OPEN, CWinApp::OnFileOpen)
 	// Standard print setup command
 	ON_COMMAND(ID_FILE_PRINT_SETUP, CWinApp::OnFilePrintSetup)
+	ON_COMMAND(ID_FILE_IMPORTPP2, OnFileImportpp2)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -65,7 +70,8 @@ BOOL CPhasorApp::InitInstance()
 \
 	}
 CString Key;
-	Key.LoadString(AFX_IDS_APP_TITLE);
+//	Key.LoadString(AFX_IDS_APP_TITLE);
+	Key.LoadString(IDS_REG_KEY);
 	SetRegistryKey(Key);
 	// Standard initialization
 	// If you are not using these features and wish to reduce the size
@@ -191,4 +197,11 @@ BOOL CPhasorApp::PreTranslateMessage(MSG* pMsg)
 		return TRUE;
 
 	return CWinApp::PreTranslateMessage(pMsg);
+}
+
+void CPhasorApp::OnFileImportpp2()
+{
+	b_IsImporting = TRUE;
+	CWinApp::OnFileOpen();
+	b_IsImporting = FALSE;
 }

@@ -25,6 +25,7 @@
 #define IDS_REG_SECTION                 124
 #define IDR_MAINFRAME                   128
 #define IDR_PHASORTYPE                  129
+#define IDS_REG_KEY                     129
 #define IDD_DIALOG_CALL                 130
 #define IDR_WIZARD                      131
 #define IDD_DIALOG_MMA                  132
@@ -438,7 +439,6 @@
 #define IDC_POWER2                      1347
 #define IDC_MODEA                       1348
 #define IDC_MODEB                       1349
-#define IDC_COMBO1                      1350
 #define IDC_EDIT_ANALYSIS_FREQ          1350
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
@@ -451,6 +451,7 @@
 #define ID_WCAP                         32784
 #define ID_PLIST                        32785
 #define ID_SAVE_METAFILE                32786
+#define ID_FILE_IMPORTPP2               32787
 
 // Next default values for new objects
 // 
@@ -458,7 +459,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        162
-#define _APS_NEXT_COMMAND_VALUE         32787
+#define _APS_NEXT_COMMAND_VALUE         32790
 #define _APS_NEXT_CONTROL_VALUE         1351
 #define _APS_NEXT_SYMED_VALUE           119
 #endif

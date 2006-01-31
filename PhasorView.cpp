@@ -6,6 +6,7 @@
 #include <afxdlgs.h>
 #include "PhasorDoc.h"
 #include "PhasorView.h"
+#include ".\phasorview.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -469,7 +470,7 @@ double Pi=4*atan(1.);
 				OutD(pDC,360,y,pDoc->m_Phasor.CPTeeCurrent[j][2]);
 				OutD(pDC,550,y,pDoc->m_Phasor.CPTeeCurrent[j][3]);
 				inc(pDC,20);
-				OutT(pDC,60,y,"Cap. Voltage(RMS Volt)");
+				OutT(pDC,60,y,"Cap. Volts(RMS)");
 				OutD(pDC,250,y,pDoc->m_Phasor.CPTeeVoltage[j][1]);
 				OutD(pDC,360,y,pDoc->m_Phasor.CPTeeVoltage[j][2]);
 				OutD(pDC,550,y,pDoc->m_Phasor.CPTeeVoltage[j][3]);
@@ -495,7 +496,7 @@ double Pi=4*atan(1.);
 							OutT(pDC,200,y,"Current(RMS Amps)");
 							OutD(pDC,500,y,pDoc->m_Phasor.PSCurrent[j][i][1]);
 							inc(pDC,20);
-							OutT(pDC,200,y,"Cap. Voltage(RMS Volt)");
+							OutT(pDC,200,y,"Cap. Volts(RMS)");
 							OutD(pDC,500,y,pDoc->m_Phasor.PSVoltage[j][i][1]);
 							inc(pDC,50);
 						}
@@ -528,7 +529,7 @@ double Pi=4*atan(1.);
 							OutD(pDC,360,y,pDoc->m_Phasor.PSCurrent[j][i][2]);
 							OutD(pDC,550,y,pDoc->m_Phasor.PSCurrent[j][i][3]);
 							inc(pDC,20);
-							OutT(pDC,60,y,"Cap. Voltage(RMS Volt)");
+							OutT(pDC,60,y,"Cap. Volts(RMS)");
 							OutD(pDC,250,y,pDoc->m_Phasor.PSVoltage[j][i][1]);
 							OutD(pDC,360,y,pDoc->m_Phasor.PSVoltage[j][i][2]);
 							OutD(pDC,550,y,pDoc->m_Phasor.PSVoltage[j][i][3]);
@@ -559,7 +560,7 @@ double Pi=4*atan(1.);
 						OutD(pDC,250,y,pDoc->m_Phasor.PDCurrent[j][i][1]);
 						OutD(pDC,550,y,pDoc->m_Phasor.PDCurrent[j][i][2]);
 						inc(pDC,20);
-						OutT(pDC,60,y,"Cap. Voltage(RMS Volt)");
+						OutT(pDC,60,y,"Cap. Volts(RMS)");
 						OutD(pDC,250,y,pDoc->m_Phasor.PDVoltage[j][i][1]);
 						OutD(pDC,550,y,pDoc->m_Phasor.PDVoltage[j][i][2]);
 						inc(pDC,50);
@@ -593,7 +594,7 @@ double Pi=4*atan(1.);
 						OutD(pDC,360,y,pDoc->m_Phasor.PDCurrent[j][i][2]);
 						OutD(pDC,550,y,pDoc->m_Phasor.PDCurrent[j][i][3]);
 						inc(pDC,20);
-						OutT(pDC,60,y,"Cap. Voltage(RMS Volt)");
+						OutT(pDC,60,y,"Cap. Volts(RMS)");
 						OutD(pDC,250,y,pDoc->m_Phasor.PDVoltage[j][i][1]);
 						OutD(pDC,360,y,pDoc->m_Phasor.PDVoltage[j][i][2]);
 						OutD(pDC,550,y,pDoc->m_Phasor.PDVoltage[j][i][3]);
@@ -629,7 +630,7 @@ double Pi=4*atan(1.);
 					OutD(pDC,360,y,pDoc->m_Phasor.ACUCurrent[j][i][2]);
 					OutD(pDC,550,y,pDoc->m_Phasor.ACUCurrent[j][i][3]);
 					inc(pDC,20);
-					OutT(pDC,60,y,"Cap. Voltage(RMS Volt)");
+					OutT(pDC,60,y,"Cap. Volts(RMS)");
 					OutD(pDC,250,y,pDoc->m_Phasor.ACUVoltage[j][i][1]);
 					OutD(pDC,360,y,pDoc->m_Phasor.ACUVoltage[j][i][2]);
 					OutD(pDC,550,y,pDoc->m_Phasor.ACUVoltage[j][i][3]);
@@ -4535,3 +4536,4 @@ void CPhasorView::OnSaveMetafile()
 		DeleteEnhMetaFile(hMeta);
 	}
 }
+

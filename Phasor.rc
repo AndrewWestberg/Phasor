@@ -119,6 +119,7 @@ BEGIN
     BEGIN
         MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
         MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "&Import PP 2.0...\tCtrl+I",   ID_FILE_IMPORTPP2
         MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
         MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
         MENUITEM "Save As &Metafile",           ID_SAVE_METAFILE
@@ -178,23 +179,24 @@ END
 
 IDR_MAINFRAME ACCELERATORS 
 BEGIN
+    VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
+    "W",            ID_DO_WIZARD,           VIRTKEY, CONTROL, NOINVERT
     "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
     "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
     "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
     "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
     "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
-    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
-    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
-    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
     VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
-    VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
     VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
     VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
-    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
-    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
-    "W",            ID_DO_WIZARD,           VIRTKEY, CONTROL, NOINVERT
-    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
-    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+    "I",            ID_FILE_IMPORTPP2,      VIRTKEY, CONTROL, NOINVERT
 END
 
 
@@ -1056,18 +1058,18 @@ BEGIN
     CTEXT           "",IDC_POWER,244,122,67,8
 END
 
-IDD_DIALOG_RUNONCE DIALOG  0, 0, 248, 122
+IDD_DIALOG_RUNONCE DIALOGEX 0, 0, 248, 122
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | 
     WS_SYSMENU
 CAPTION "Welcome to Phasor Professional 2.0"
-FONT 8, "MS Sans Serif"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,98,101,50,14
-    LTEXT           "Welcome to Phasor Professional 2.0, the complete solution to AM phasor design.",
+    LTEXT           "Welcome to Phasor Professional 2.1, the complete solution to AM phasor design.",
                     IDC_STATIC,47,19,179,23
     LTEXT           "Since this is the first time Phasor is being run, the properties sheet will be opened so you can customize Phasor Professional.  Most items have been preset to acceptible settings.",
                     IDC_STATIC,47,49,179,33
-    ICON            IDR_MAINFRAME,IDC_STATIC,20,19,21,20
+    ICON            IDR_MAINFRAME,IDC_STATIC,20,19,20,20
 END
 
 IDD_DIALOG_ANALYSISFREQ DIALOGEX 0, 0, 170, 71
@@ -1787,6 +1789,7 @@ END
 STRINGTABLE 
 BEGIN
     IDR_MAINFRAME           "Phasor\n\nPhasor\nPhasor Document (*.phs)\n.phs\nPhasor.Document\nPhasor Document"
+    IDS_REG_KEY             "Phasor21"
 END
 
 STRINGTABLE 
@@ -1918,7 +1921,7 @@ END
 
 STRINGTABLE 
 BEGIN
-    IDS_PROPSHT_CAPTION1    "Phasor Professional 2.0 Properties"
+    IDS_PROPSHT_CAPTION1    "Phasor Professional 2.1 Properties"
     IDS_REG_SIDEBAND        "SideBand"
     IDS_REG_CHOKE           "Choke"
     IDS_REG_COILDBASE       "CoilDBase"
@@ -1949,6 +1952,7 @@ STRINGTABLE
 BEGIN
     ID_WCAP                 "Save WCAP Analysis Files"
     ID_SAVE_METAFILE        "Save Current drawing to a windows Metafile"
+    ID_FILE_IMPORTPP2       "Import a Phasor saved with the previous version."
 END
 
 #endif    // English (U.S.) resources

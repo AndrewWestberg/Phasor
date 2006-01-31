@@ -11,6 +11,9 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+//global var link
+extern BOOL b_IsImporting;
+
 /////////////////////////////////////////////////////////////////////////////
 // CPhasorDoc
 
@@ -349,7 +352,14 @@ double re,im;
 			for(j=0;j<=349;j++)
 				for(k=0;k<=254;k++)
 					ar >> m_Phasor.WCAP[i][j][k];
-		ar >> m_Phasor.AnalysisFrequency;
+		if(b_IsImporting)
+		{
+			m_Phasor.AnalysisFrequency = 1;
+			if(position == 64)
+				position = 65;
+		}
+		else
+			ar >> m_Phasor.AnalysisFrequency;
 	}
 }
 
@@ -4044,8 +4054,11 @@ double omega;
 			position += i;
 			break;
 		case 66: //do system analysis
-			m_Phasor.FileBuild();
 			BeginWaitCursor();
+			m_Phasor.MmaDrive(pView->GetParentFrame()->m_hWnd);
+//			EndWaitCursor();	
+			m_Phasor.FileBuild();
+//			BeginWaitCursor();
 			m_Phasor.RunWCAP();
 			EndWaitCursor();
 			m_Phasor.CalcPlots();
