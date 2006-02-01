@@ -14,6 +14,8 @@ static char THIS_FILE[]=__FILE__;
 #endif
 
 using namespace std;
+
+long progresscount=0;
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
@@ -276,7 +278,10 @@ Cmplx stor,sto,st,s;
 		}//end loop 11
 		m1=m1+n;
 		if(progress)
+		{
+			progresscount++;
 			SendMessage(hwndPB, PBM_STEPIT, 0, 0);
+		}
 	}//end for loop 18
 	j1=0;
 	for (j=1;j<=n;j++)//begin loop 9
@@ -311,8 +316,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
 		n,ifp[11],m,tri[9],mm,reftower[4], progressmax;
-	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9][9],
-		field[4][9],t1[4][9][9],yy[2001],TowerCurrent[4][151];
+	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[14][9][9],l1[14][9][9],t[14][9][9],
+		field[4][9],t1[14][9][9],yy[2001],TowerCurrent[4][151];
 
 	InitCommonControls();
 	GetClientRect(hwndParent, &rcClient);
@@ -353,7 +358,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		}//end 1005
 	}//end loop 10022
 
-	progressmax=6*tntri+nw*9;
+	progresscount=0;
+	progressmax=6*tntri+nw*379;
 	// set range and increment of the progress bar. 
 	SendMessage(hwndPB, PBM_SETRANGE, 0, MAKELPARAM(0,progressmax));
 	SendMessage(hwndPB, PBM_SETSTEP, (WPARAM) 1, 0);
@@ -370,10 +376,10 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	}
 
 	//this is where we will loop through three times
-	for(int p=1;p<4;p++)
+	for(int p=1;p<14;p++)
 	{
 		//evaluate at +-30kHz
-		bk=pi*(Frequency+((p-2)*0.03))/150;
+		bk=pi*(Frequency+((p-7)*0.005))/150;
 		lr[nr+1]=2000;
 		ll[nw+1]=2000;
 		for(i=1;i<=nr;i++)//loop 46       ---p*nr---
@@ -418,7 +424,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			for(j=1;j<=nw;j++)
 				YMatrix[p][i][j]=z[tntri*(loadpt[i]-1)+loadpt[j]];
 		//end function extmat
-		if(p==2)
+		if(p==7) //if carrier frequency
 		{
 			for(i=1;i<=nw;i++)
 				for(j=1;j<=n;j++)
@@ -510,8 +516,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 
 		/***************************************************************
 
-		This is the end of the low middle high loop. Must make the matrices
-		of demension 3
+		This is the end of the 6-low, middle 6-high loop. Must make the matrices
+		of demension 13 freqs x 4 tables
 		*************************************************************/
 
 	}
@@ -765,6 +771,7 @@ void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
 			z[n9]=u5*u3+u6*u4;
 			j7=j7+2;
 		}//end loop 25
+		progresscount++;
 		SendMessage(hwndPB, PBM_STEPIT, 0, 0);
 	}//end loop 10
 }//end calz
@@ -1208,18 +1215,18 @@ Cmplx tempimp;
 			}
 		}
 		sprintf(WCAP[i][f],"EX");f++;
-		sprintf(WCAP[i][f],"3 %d",l);f++;
+		sprintf(WCAP[i][f],"13 %d",l);f++;
 		for(j=0;j<Towers;j++)
 		{
 			for(k=j+1;k<=Towers;k++)
 			{
-				for(m=-1;m<=1;m++)//frequency
+				for(m=-6;m<=6;m++)//frequency
 				{
 					//set increment to frequencies so we eliminate
 					//any divide by zero possibility during interpolation.
-					if(m < 0)
+					if(m == -6)
 						inc = -0.00000001;
-					else if (m > 0)
+					else if (m == 6)
 						inc = 0.00000001;
 					else
 						inc = 0.0;
@@ -1228,15 +1235,15 @@ Cmplx tempimp;
 						tempimp.Setcomplex(0,0);
 						for(n=1;n<=Towers;n++)
 						{
-							tempimp=tempimp+YMatrix[m+2][k][n];
+							tempimp=tempimp+YMatrix[m+7][k][n];
 						}
 						tempimp=Cmplx(1,0)/tempimp;
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.03)+inc);f++;
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
 					}
 					else
 					{
-						tempimp=-1*Cmplx(1,0)/YMatrix[m+2][j][k];
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.03)+inc);f++;
+						tempimp=-1*Cmplx(1,0)/YMatrix[m+7][j][k];
+						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
 					}
 				}
 			}

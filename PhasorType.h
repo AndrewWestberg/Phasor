@@ -76,7 +76,7 @@ public:
 	double TowerPower[4][9];    //first is for each mode
 	Cmplx DriveCurrent[4][9];   //first subscript is for each mode
 	Cmplx DriveImpedance[4][9]; //first subscript is for each mode
-	Cmplx YMatrix[4][9][9];//first is for three frequencies.
+	Cmplx YMatrix[14][9][9];//first is for thirteen frequencies.
 	Cmplx DriveVoltage[4][9];
 	CString PDType[4][9];
 	double ACU[4][9];
@@ -106,7 +106,7 @@ public:
 	double ACUCurrent[4][9][4];
 	double ACUVoltage[4][9][4];
 	double ACUReactance[4][9][4];
-	char WCAP[4][350][255]; //three files 350 lines each.  Each line is 255 characters.
+	char WCAP[4][650][255]; //three files 350 lines each.  Each line is 255 characters.
 	int hipower[4];
 	int xval[4][4][361];
 	int yval[4][4][361];
@@ -114,7 +114,7 @@ public:
 	double uhbottom[4][9];
 	double uhmutual[4][9];
 	Cmplx PDImped[4][9];
-	Cmplx lambda[4][9][9]; //freq towers towers
+	Cmplx lambda[14][9][9]; //freq towers towers
 	Cmplx FreqFieldRatio[4][4][9];//modes freq towers
 	double vswr[4][4];//modes freq
 	BOOL SingleTower[4];

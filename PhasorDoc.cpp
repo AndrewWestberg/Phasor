@@ -164,13 +164,6 @@ double re,im;
 				ar << m_Phasor.uhtop[i][j];
 				ar << m_Phasor.uhbottom[i][j];
 				ar << m_Phasor.uhmutual[i][j];
-				for(k=1;k<=8;k++)
-				{
-					ar << m_Phasor.YMatrix[i][j][k].getre();//these are [4][9][9] items
-					ar << m_Phasor.YMatrix[i][j][k].getim();
-					ar << m_Phasor.lambda[i][j][k].getre();
-					ar << m_Phasor.lambda[i][j][k].getim();
-				}
 				for(k=1;k<=3;k++)
 				{
 					ar << m_Phasor.PDCap[i][j][k];//these are [4][9][4]
@@ -212,6 +205,19 @@ double re,im;
 				}
 			}
 		}
+		for(i=1;i<=13;i++)
+		{
+			for(j=1;j<=8;j++)
+			{
+				for(k=1;k<=8;k++)
+				{
+					ar << m_Phasor.YMatrix[i][j][k].getre();//these are [14][9][9] items
+					ar << m_Phasor.YMatrix[i][j][k].getim();
+					ar << m_Phasor.lambda[i][j][k].getre();
+					ar << m_Phasor.lambda[i][j][k].getim();
+				}
+			}
+		}
 		for(i=0;i<=499;i++)
         {
 			ar << m_Phasor.PartsList[i];
@@ -223,7 +229,7 @@ double re,im;
 			ar << m_Phasor.ExcludePart[i];
         }
 		for(i=0;i<=3;i++)
-			for(j=0;j<=349;j++)
+			for(j=0;j<=649;j++)
 				for(k=0;k<=254;k++)
 					ar << m_Phasor.WCAP[i][j][k];
 		ar << m_Phasor.AnalysisFrequency;
@@ -286,14 +292,17 @@ double re,im;
 				ar >> m_Phasor.uhtop[i][j];
 				ar >> m_Phasor.uhbottom[i][j];
 				ar >> m_Phasor.uhmutual[i][j];
-				for(k=1;k<=8;k++)
+				if(b_IsImporting)
 				{
-					ar >> re;
-					ar >> im;
-					m_Phasor.YMatrix[i][j][k].Setcomplex(re,im);//these are [4][9][9] items
-					ar >> re;
-					ar >> im;
-					m_Phasor.lambda[i][j][k].Setcomplex(re,im);
+					for(k=1;k<=8;k++)
+					{
+						ar >> re;
+						ar >> im;
+						m_Phasor.YMatrix[i][j][k].Setcomplex(re,im);//these are [4][9][9] items
+						ar >> re;
+						ar >> im;
+						m_Phasor.lambda[i][j][k].Setcomplex(re,im);
+					}
 				}
 				for(k=1;k<=3;k++)
 				{
@@ -338,6 +347,24 @@ double re,im;
 				}
 			}
 		}
+		if(!b_IsImporting)
+		{
+			for(i=1;i<=13;i++)
+			{
+				for(j=1;j<=8;j++)
+				{
+					for(k=1;k<=8;k++)
+					{
+						ar >> re;
+						ar >> im;
+						m_Phasor.YMatrix[i][j][k].Setcomplex(re,im);//these are [14][9][9] items
+						ar >> re;
+						ar >> im;
+						m_Phasor.lambda[i][j][k].Setcomplex(re,im);
+					}
+				}
+			}
+		}
 		for(i=0;i<=499;i++)
         {
 			ar >> m_Phasor.PartsList[i];
@@ -348,18 +375,24 @@ double re,im;
             ar >> m_Phasor.UnrealizedParts[i].voltage;
 			ar >> m_Phasor.ExcludePart[i];
         }
-		for(i=0;i<=3;i++)
-			for(j=0;j<=349;j++)
-				for(k=0;k<=254;k++)
-					ar >> m_Phasor.WCAP[i][j][k];
 		if(b_IsImporting)
 		{
+			for(i=0;i<=3;i++)
+				for(j=0;j<=349;j++)
+					for(k=0;k<=254;k++)
+						ar >> m_Phasor.WCAP[i][j][k];
 			m_Phasor.AnalysisFrequency = 1;
 			if(position == 64)
 				position = 65;
 		}
 		else
+		{
+			for(i=0;i<=3;i++)
+				for(j=0;j<=649;j++)
+					for(k=0;k<=254;k++)
+						ar >> m_Phasor.WCAP[i][j][k];
 			ar >> m_Phasor.AnalysisFrequency;
+		}
 	}
 }
 

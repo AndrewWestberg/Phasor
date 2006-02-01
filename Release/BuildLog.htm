@@ -11,20 +11,29 @@ Build Log
 </h3>
 </pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
 Command Lines
-</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000022.rsp" with contents
+</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000017.rsp" with contents
 [
 /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /FD /EHsc /MT /GR /Yu"stdafx.h" /Fp".\Release/Phasor.pch" /Fo".\Release/" /Fd".\Release/" /FR".\Release/" /W3 /c /Gr /TP
 .\DialogAnalysisFreq.cpp
 ]
-Creating command line "cl.exe @c:\Development\PhasorWork\Phasor\Release\RSP000022.rsp /nologo"
-Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000023.rsp" with contents
+Creating command line "cl.exe @c:\Development\PhasorWork\Phasor\Release\RSP000017.rsp /nologo"
+Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000018.rsp" with contents
+[
+/O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /FD /EHsc /MT /GR /Yc"stdafx.h" /Fp".\Release/Phasor.pch" /Fo".\Release/" /Fd".\Release/" /FR".\Release/" /W3 /c /Gr /TP
+.\StdAfx.cpp
+]
+Creating command line "cl.exe @c:\Development\PhasorWork\Phasor\Release\RSP000018.rsp /nologo"
+Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000019.rsp" with contents
 [
 /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /FD /EHsc /MT /GR /Yu"stdafx.h" /Fp".\Release/Phasor.pch" /Fo".\Release/" /Fd".\Release/" /FR".\Release/" /W3 /c /Gr /TP
+.\Splash.cpp
+.\Properties.cpp
 .\PhasorView.cpp
 .\PhasorType.cpp
 .\PhasorDoc.cpp
 .\PhasorComponent.cpp
 .\Phasor.cpp
+.\Pages.cpp
 .\MainFrm.cpp
 .\DialogZeroDegPhaseDesign.cpp
 .\DialogTline.cpp
@@ -39,9 +48,9 @@ Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000023.rsp"
 .\DialogCommon.cpp
 .\DialogCall.cpp
 ]
-Creating command line "cl.exe @c:\Development\PhasorWork\Phasor\Release\RSP000023.rsp /nologo"
+Creating command line "cl.exe @c:\Development\PhasorWork\Phasor\Release\RSP000019.rsp /nologo"
 Creating command line "rc.exe /d "NDEBUG" /l 0x409 /fo".\Release/Phasor.res" .\Phasor.rc"
-Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000024.rsp" with contents
+Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP00001A.rsp" with contents
 [
 /OUT:".\Release/Phasor.exe" /INCREMENTAL:NO /NOLOGO /DELAYLOAD:"OleAcc.dll" /PDB:".\Release/Phasor.pdb" /SUBSYSTEM:WINDOWS /MACHINE:X86  DelayImp.lib DelayImp.lib
 .\Release\DialogAnalysisFreq.obj
@@ -69,17 +78,23 @@ Creating temporary file "c:\Development\PhasorWork\Phasor\Release\RSP000024.rsp"
 .\Release\Splash.obj
 .\Release\StdAfx.obj
 ]
-Creating command line "link.exe @c:\Development\PhasorWork\Phasor\Release\RSP000024.rsp"
+Creating command line "link.exe @c:\Development\PhasorWork\Phasor\Release\RSP00001A.rsp"
 </pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
 Output Window
 </font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Compiling...
+StdAfx.cpp
+ WINVER not defined. Defaulting to 0x0501 (Windows XP and Windows .NET Server)
+Compiling...
 DialogAnalysisFreq.cpp
 Compiling...
+Splash.cpp
+Properties.cpp
 PhasorView.cpp
 PhasorType.cpp
 PhasorDoc.cpp
 PhasorComponent.cpp
 Phasor.cpp
+Pages.cpp
 MainFrm.cpp
 DialogZeroDegPhaseDesign.cpp
 DialogTline.cpp
@@ -92,6 +107,8 @@ DialogMMA.cpp
 DialogFields.cpp
 DialogCommonTeeDesign.cpp
 DialogCommon.cpp
+Generating Code...
+Compiling...
 DialogCall.cpp
 Generating Code...
 Compiling resources...
