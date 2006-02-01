@@ -302,17 +302,17 @@ Cmplx stor,sto,st,s;
 
 void CPhasorType::MmaDrive(HWND hwndParent)
 {
-RECT rcClient; //client area of parent window
-int cyVScroll; //height of scroll bar arrow
-HWND hwndPB;   //handle of progress bar
+	RECT rcClient; //client area of parent window
+	int cyVScroll; //height of scroll bar arrow
+	HWND hwndPB;   //handle of progress bar
 
-double pi,bk,rad[10],tht=0,scale=1.1,htmtr,xincr,rad2[10],xx[301],xy[301],xz[301],
-	tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
-	wt[9],highmag,pt,pr[4],drivecurrent[4][9];
-int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
-	n,ifp[11],m,tri[9],mm,reftower[4], progressmax;
-Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9][9],
-	field[4][9],t1[4][9][9],yy[2001],TowerCurrent[4][151];
+	double pi,bk,rad[10],tht=0,scale=1.1,htmtr,xincr,rad2[10],xx[301],xy[301],xz[301],
+		tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
+		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
+	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
+		n,ifp[11],m,tri[9],mm,reftower[4], progressmax;
+	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9][9],
+		field[4][9],t1[4][9][9],yy[2001],TowerCurrent[4][151];
 
 	InitCommonControls();
 	GetClientRect(hwndParent, &rcClient);
@@ -322,7 +322,7 @@ Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9
 		rcClient.bottom - cyVScroll,
 		rcClient.right, cyVScroll,
 		hwndParent, (HMENU) 0, AfxGetInstanceHandle(), NULL);
-	
+
 	pi=4*atan(1.);
 	nr=nw=Towers;
 	ll[1]=lr[1]=1;
@@ -331,7 +331,7 @@ Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9
 		rad[i]=FaceWidth[i]*0.01173476;
 		tht=tht+Height[i];
 	}//end loop 1002
-	
+
 	if(tht>700)
 		scale=tht/700*scale;
 	for(i=1;i<=nw;i++)//begin loop 10022   ***8***
@@ -357,7 +357,7 @@ Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9
 	// set range and increment of the progress bar. 
 	SendMessage(hwndPB, PBM_SETRANGE, 0, MAKELPARAM(0,progressmax));
 	SendMessage(hwndPB, PBM_SETSTEP, (WPARAM) 1, 0);
-	
+
 	nf=nw;
 	for (i=1;i<=nw;i++)		//***8***
 		volt[i]=Cmplx(100.);
@@ -373,148 +373,148 @@ Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[4][9][9],l1[4][9][9],t[4][9
 	for(int p=1;p<4;p++)
 	{
 		//evaluate at +-30kHz
-    bk=pi*(Frequency+((p-2)*0.03))/150;
-	lr[nr+1]=2000;
-	ll[nw+1]=2000;
-	for(i=1;i<=nr;i++)//loop 46       ---p*nr---
-		rad2[i]=rad[i]*rad[i];
-	j1=1;
-	j2=2;
-	n1=0;
-	for(j=1;j<=np;j++)//loop 2
-	{
-		if(ll[j1]==j)
+		bk=pi*(Frequency+((p-2)*0.03))/150;
+		lr[nr+1]=2000;
+		ll[nw+1]=2000;
+		for(i=1;i<=nr;i++)//loop 46       ---p*nr---
+			rad2[i]=rad[i]*rad[i];
+		j1=1;
+		j2=2;
+		n1=0;
+		for(j=1;j<=np;j++)//loop 2
 		{
-			j2--;
-			l[j1]=j2;
-			j1++;
-		}
-		else
-		{
-			n1++;
-			j3=j-1;
-			if(n1/2*2==n1)
-				j2++;
-			xx[n1]=.5*(px[j]+px[j3]);
-			xy[n1]=.5*(py[j]+py[j3]);
-			xz[n1]=.5*(pz[j]+pz[j3]);
-			s1=px[j]-px[j3];
-			s2=py[j]-py[j3];
-			s3=pz[j]-pz[j3];
-			s4=sqrt(s1*s1+s2*s2+s3*s3);
-			tx[n1]=s1/s4;
-			ty[n1]=s2/s4;
-			tz[n1]=s3/s4;
-			al[n1]=s4;
-		}
-	}//end loop 2
-	l[j1]=j2;
-	n=j2-2;
+			if(ll[j1]==j)
+			{
+				j2--;
+				l[j1]=j2;
+				j1++;
+			}
+			else
+			{
+				n1++;
+				j3=j-1;
+				if(n1/2*2==n1)
+					j2++;
+				xx[n1]=.5*(px[j]+px[j3]);
+				xy[n1]=.5*(py[j]+py[j3]);
+				xz[n1]=.5*(pz[j]+pz[j3]);
+				s1=px[j]-px[j3];
+				s2=py[j]-py[j3];
+				s3=pz[j]-pz[j3];
+				s4=sqrt(s1*s1+s2*s2+s3*s3);
+				tx[n1]=s1/s4;
+				ty[n1]=s2/s4;
+				tz[n1]=s3/s4;
+				al[n1]=s4;
+			}
+		}//end loop 2
+		l[j1]=j2;
+		n=j2-2;
 
-	Calz(n,n1,l,al,bk,lr,rad2,xx,xy,xz,tx,ty,tz,z, hwndPB);
-	Lineq(n,z,hwndPB);
-	//function extmat
-	for (i=1;i<=nw;i++)
-		for(j=1;j<=nw;j++)
-			YMatrix[p][i][j]=z[tntri*(loadpt[i]-1)+loadpt[j]];
-	//end function extmat
-	if(p==2)
-	{
-		for(i=1;i<=nw;i++)
-			for(j=1;j<=n;j++)
-				yy[(i-1)*n+j]=z[(loadpt[i]-1)*n+j];
-	}
-	for (i=1;i<=nf;i++)
-		for(j=1;j<=nf;j++)
-			hold[(i-1)*nf+j]=YMatrix[p][i][j];
-	Lineq(nf,hold, hwndPB);
-	for (i=1;i<=nf;i++)
-		for(j=1;j<=nf;j++)
-			zm[p][i][j]=hold[(i-1)*nf+j];
-	for (i=1;i<=n;i++)
-		u[i]=0.;
-	for (i=1;i<=nf;i++)//begin loop 44
-	{
-		j1=loadpt[i];
-		/*v=volt[i];
-		u[j1]=v;*/
-		u[j1]=volt[i];
-		ifp[i]=j1;
-	}//end loop 44
-	j3=j1=0;
-	do
-	{
-		j1++;
-		u1=0;
-		j2=0;
+		Calz(n,n1,l,al,bk,lr,rad2,xx,xy,xz,tx,ty,tz,z, hwndPB);
+		Lineq(n,z,hwndPB);
+		//function extmat
+		for (i=1;i<=nw;i++)
+			for(j=1;j<=nw;j++)
+				YMatrix[p][i][j]=z[tntri*(loadpt[i]-1)+loadpt[j]];
+		//end function extmat
+		if(p==2)
+		{
+			for(i=1;i<=nw;i++)
+				for(j=1;j<=n;j++)
+					yy[(i-1)*n+j]=z[(loadpt[i]-1)*n+j];
+		}
+		for (i=1;i<=nf;i++)
+			for(j=1;j<=nf;j++)
+				hold[(i-1)*nf+j]=YMatrix[p][i][j];
+		Lineq(nf,hold, hwndPB);
+		for (i=1;i<=nf;i++)
+			for(j=1;j<=nf;j++)
+				zm[p][i][j]=hold[(i-1)*nf+j];
+		for (i=1;i<=n;i++)
+			u[i]=0.;
+		for (i=1;i<=nf;i++)//begin loop 44
+		{
+			j1=loadpt[i];
+			/*v=volt[i];
+			u[j1]=v;*/
+			u[j1]=volt[i];
+			ifp[i]=j1;
+		}//end loop 44
+		j3=j1=0;
 		do
 		{
-			j2++;
-			j3++;
-			u1=u1+z[j3]*u[j2];
-		}while(j2<n);
-		c[j1]=u1;
-	}while(j1<n);
-	for(i=1;i<=n;i++)//begin loop 9
-	{
-		u1=c[i];
-		cm=abs(u1);
-		cp=0;
-		if(cm!=0)
-			cp=atan2(u1.getim(),u1.getre())*180/pi;
-	}//end loop 9
-	
-	/******** DRIVE ******/
-//new definition of yy here!!!!!!!!!!!!!!!!
-	//Cmplx yy[
-	for(j=1;j<=nw;j++)
-	{
-		mm=0;
-		for (k=1;k<=nw;k++)
+			j1++;
+			u1=0;
+			j2=0;
+			do
+			{
+				j2++;
+				j3++;
+				u1=u1+z[j3]*u[j2];
+			}while(j2<n);
+			c[j1]=u1;
+		}while(j1<n);
+		for(i=1;i<=n;i++)//begin loop 9
 		{
-			lambda[p][k][j]=0.;
-			for(lcv=1;lcv<=tri[k];lcv++)
-				lambda[p][k][j]=lambda[p][k][j]+z[(loadpt[j]-1)*n+mm+lcv]*wt[k];
-			mm=mm+tri[k];
-		}	
-	}
-	/*m=0;
-	for(j=1;j<=nw;j++)
+			u1=c[i];
+			cm=abs(u1);
+			cp=0;
+			if(cm!=0)
+				cp=atan2(u1.getim(),u1.getre())*180/pi;
+		}//end loop 9
+
+		/******** DRIVE ******/
+		//new definition of yy here!!!!!!!!!!!!!!!!
+		//Cmplx yy[
+		for(j=1;j<=nw;j++)
+		{
+			mm=0;
+			for (k=1;k<=nw;k++)
+			{
+				lambda[p][k][j]=0.;
+				for(lcv=1;lcv<=tri[k];lcv++)
+					lambda[p][k][j]=lambda[p][k][j]+z[(loadpt[j]-1)*n+mm+lcv]*wt[k];
+				mm=mm+tri[k];
+			}	
+		}
+		/*m=0;
+		for(j=1;j<=nw;j++)
 		for(k=1;k<=tri[j];k++)
 		{
-			m++;
-			FieldRatio[j]=FieldRatio[j]+c[m]*wt[j]
+		m++;
+		FieldRatio[j]=FieldRatio[j]+c[m]*wt[j]
 		}*/
-	for(j=1;j<=nw;j++)
-		for(k=1;k<=nw;k++)
-			hold[(j-1)*nw+k]=lambda[p][j][k];
-	Lineq(nw,hold, hwndPB);
-	for(j=1;j<=nw;j++)
-		for (k=1;k<=nw;k++)
-			l1[p][j][k]=hold[(j-1)*nw+k];
-	for(j=1;j<=nw;j++)
-		for(k=1;k<=nw;k++)
-			t[p][j][k]=0;
-	for(j=1;j<=nw;j++)
-		for(k=1;k<=nw;k++)
-			for(lcv=1;lcv<=nw;lcv++)
-				t[p][k][j]=t[p][k][j]+lambda[p][k][lcv]*zm[p][lcv][j];
-	for(j=1;j<=nw;j++)
-		for(k=1;k<=nw;k++)
-			hold[(j-1)*nw+k]=t[p][j][k];
-	Lineq(nw,hold, hwndPB);
-	for(j=1;j<=nw;j++)
-		for(k=1;k<=nw;k++)
-			t1[p][j][k]=hold[(j-1)*nw+k];
+		for(j=1;j<=nw;j++)
+			for(k=1;k<=nw;k++)
+				hold[(j-1)*nw+k]=lambda[p][j][k];
+		Lineq(nw,hold, hwndPB);
+		for(j=1;j<=nw;j++)
+			for (k=1;k<=nw;k++)
+				l1[p][j][k]=hold[(j-1)*nw+k];
+		for(j=1;j<=nw;j++)
+			for(k=1;k<=nw;k++)
+				t[p][j][k]=0;
+		for(j=1;j<=nw;j++)
+			for(k=1;k<=nw;k++)
+				for(lcv=1;lcv<=nw;lcv++)
+					t[p][k][j]=t[p][k][j]+lambda[p][k][lcv]*zm[p][lcv][j];
+		for(j=1;j<=nw;j++)
+			for(k=1;k<=nw;k++)
+				hold[(j-1)*nw+k]=t[p][j][k];
+		Lineq(nw,hold, hwndPB);
+		for(j=1;j<=nw;j++)
+			for(k=1;k<=nw;k++)
+				t1[p][j][k]=hold[(j-1)*nw+k];
 
 
-/***************************************************************
+		/***************************************************************
 
-This is the end of the low middle high loop. Must make the matrices
-of demension 3
-  *************************************************************/
+		This is the end of the low middle high loop. Must make the matrices
+		of demension 3
+		*************************************************************/
 
-		}
+	}
 	/* This will calculate the field in rectangular form from the field 
 	ratios entered in polar form. The entered values for field ratios are
 	FieldRatio[Modes][Tower] and FieldPhase[Modes][Tower]. This section will
@@ -531,7 +531,7 @@ of demension 3
 		for(k=1;k<=nw;k++)
 		{
 			field[j][k]=Cmplx(FieldRatio[j][k]*cos(FieldPhase[j][k]*pi/180),
-							  FieldRatio[j][k]*sin(FieldPhase[j][k]*pi/180));
+				FieldRatio[j][k]*sin(FieldPhase[j][k]*pi/180));
 			if((FieldRatio[j][k]>highmag)&&(!done))
 			{
 				highmag=FieldRatio[j][k];
@@ -566,7 +566,7 @@ of demension 3
 			DriveImpedance[p][j]=0.;
 			for(k=1;k<=nw;k++)
 				DriveImpedance[p][j]=DriveImpedance[p][j]+DriveCurrent[p][k]/
-					DriveCurrent[p][j]*zm[2][j][k]/2;
+				DriveCurrent[p][j]*zm[2][j][k]/2;
 			TowerPower[p][j]=DriveImpedance[p][j].getre()*pow(abs(DriveCurrent[p][j]),2);
 			pt=pt+TowerPower[p][j];
 		}//end loop 45
@@ -590,8 +590,7 @@ of demension 3
 			for(k=1;k<=nw;k++)
 			{
 				for(lcv=1;lcv<=tri[k];lcv++)
-					TowerCurrent[p][lcv+mm]=TowerCurrent[p][lcv+mm]+yy[(j-1)*n+mm+lcv]
-						*DriveVoltage[p][j]*2;
+					TowerCurrent[p][lcv+mm]=TowerCurrent[p][lcv+mm]+yy[(j-1)*n+mm+lcv]*DriveVoltage[p][j]*2;
 				mm=mm+tri[k];
 			}
 		}
