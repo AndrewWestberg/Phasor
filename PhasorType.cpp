@@ -558,7 +558,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		{
 			DriveCurrent[p][j]=0.;
 			for(k=1;k<=nw;k++)
-				DriveCurrent[p][j]=DriveCurrent[p][j]+t1[2][j][k]*field[p][k];
+				DriveCurrent[p][j]=DriveCurrent[p][j]+t1[7][j][k]*field[p][k];
 		}
 	}
 	for(p=1;p<=Modes;p++)
@@ -572,7 +572,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			DriveImpedance[p][j]=0.;
 			for(k=1;k<=nw;k++)
 				DriveImpedance[p][j]=DriveImpedance[p][j]+DriveCurrent[p][k]/
-				DriveCurrent[p][j]*zm[2][j][k]/2;
+				DriveCurrent[p][j]*zm[7][j][k]/2;
 			TowerPower[p][j]=DriveImpedance[p][j].getre()*pow(abs(DriveCurrent[p][j]),2);
 			pt=pt+TowerPower[p][j];
 		}//end loop 45
@@ -1584,7 +1584,10 @@ G8002:				ifcnt++;
 			{
 				FreqFieldRatio[i][ii][j]=0;
 				for(k=1;k<=Towers;k++)
-					FreqFieldRatio[i][ii][j]=FreqFieldRatio[i][ii][j]+lambda[ii][j][k]*TowerVoltage[i][ii][k];
+				{
+					int sub = Round(((ii-2)*(inc*200))+7);
+					FreqFieldRatio[i][ii][j]=FreqFieldRatio[i][ii][j]+lambda[sub][j][k]*TowerVoltage[i][ii][k];
+				}
 			}
 			for(j=1;j<=Towers;j++)
 			{
