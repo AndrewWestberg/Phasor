@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogCall.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogCall dialog
 
@@ -15,6 +15,7 @@ class CDialogCall : public CDialog
 // Construction
 public:
 	CDialogCall(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 
 // Dialog Data
 	//{{AFX_DATA(CDialogCall)
@@ -40,6 +41,8 @@ protected:
 	afx_msg void OnHelp();
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
+public:
+	virtual BOOL OnInitDialog();
 };
 
 //{{AFX_INSERT_LOCATION}}

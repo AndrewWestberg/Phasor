@@ -97,7 +97,7 @@ void CDialogFields::DoDataExchange(CDataExchange* pDX)
            m_Ratio7==0 && 
            m_Ratio8==0)
         {
-            sprintf(str,"ERROR: At least one Tower\nmust be defined for this mode.");
+            sprintf_s(str,"ERROR: At least one Tower\nmust be defined for this mode.");
 		    AfxMessageBox(str);
 		    DDX_Text(pDX, IDC_EDIT_RATIO1, m_Ratio1);
 		    pDX->Fail();
@@ -266,4 +266,15 @@ void CDialogFields::OnOK()
 void CDialogFields::OnHelp() 
 {
 	CDialog::WinHelp(4);
+}
+
+BOOL CDialogFields::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
 }

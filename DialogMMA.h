@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogMMA.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogMMA dialog
 
@@ -15,6 +15,7 @@ class CDialogMMA : public CDialog
 // Construction
 public:
 	CDialogMMA(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 
 // Dialog Data
 	//{{AFX_DATA(CDialogMMA)
@@ -77,6 +78,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 private:
 	int action;
+public:
+	virtual BOOL OnInitDialog();
 };
 
 //{{AFX_INSERT_LOCATION}}

@@ -9,11 +9,13 @@
 /////////////////////////////////////////////////////////////////////////////
 // CDialogTeeDesign dialog
 #include "PhasorType.h"
+#include "setdpi.h"
 
 class CDialogTeeDesign : public CDialog
 {
 // Construction
 public:
+	CSetDPI dpi;
 	CString title;
 	double Frequency;
 	double Power;

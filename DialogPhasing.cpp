@@ -113,7 +113,7 @@ char str[60];
 	if((pDX->m_bSaveAndValidate) && (action==1))
 		if(m_CPTee>-30 && m_CPTee<30 && !singletower)
 		{	
-			sprintf(str,"ERROR: Common Point Tee Phase must be greater than 30°");
+			sprintf_s(str,"ERROR: Common Point Tee Phase must be greater than 30°");
 			AfxMessageBox(str);
 			DDX_Text(pDX, IDC_EDIT_CPTEE, m_CPTee);
 			pDX->Fail();
@@ -356,14 +356,14 @@ void CDialogPhasing::OnOK()
 
 void CDialogPhasing::CalcInitialValues()
 {
-int type,twrtyp[9],divphs,ihold;
+int type,twrtyp[9],divphs,ihold, l, i, phs;
 double pi=4*atan(1.),twrphs[9],busres;
 double shuntphase[9], phsscr,totscr,twrscr,subscr;
 double pwdphs[9],atu,phshft[9],atuphs[9];
 Cmplx PDImped[9],zsub[9],z1,ztotal;
 
 	BusImped.Setcomplex(50,0);
-	for(int i=1;i<=8;i++)
+	for(i=1;i<=8;i++)
 	{
 		pwdphs[i]=0;
 		phshft[i]=0;
@@ -396,7 +396,7 @@ Cmplx PDImped[9],zsub[9],z1,ztotal;
 				continue;
 			twrscr=-999;
 			type=0;
-			for(int phs=0;phs<121;phs+=5)
+			for(phs=0;phs<121;phs+=5)
 			{
 				if(phs>=50 || phs==0.)
 				{
@@ -603,7 +603,7 @@ Cmplx PDImped[9],zsub[9],z1,ztotal;
 			}//end if statement to goto 97	
 			totscr+=twrscr;
 		}//end loop 3
-		for (int l=1;l<=towers;l++)
+		for (l=1;l<=towers;l++)
 			if(FieldRatio[l]!=0)
 			{
 				ztotal=zsub[l];
@@ -754,6 +754,8 @@ BOOL CDialogPhasing::OnInitDialog()
 int t=0;
 	CDialog::OnInitDialog();
 
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
 	
 	for(int i=1;i<=towers;i++)
 	{
@@ -789,7 +791,7 @@ int t=0;
 		m_uh.AddString("50");
 	}
 	char s[5];
-	sprintf(s,"%d",uh);
+	sprintf_s(s,"%d",uh);
 	if(BeenCalculated==FALSE || m_uh.FindString(-1,s)==CB_ERR)
 	{
 		uh=35;
@@ -823,9 +825,9 @@ char str[50];
 	if(m_PDPhase8>-.0000001 && m_PDPhase8<.0000001)
 		m_PDPhase8=0;
 
-	sprintf(str,"%1.2f",m_CPTee);
+	sprintf_s(str,"%1.2f",m_CPTee);
 	SetDlgItemText(IDC_EDIT_CPTEE, str);
-	SetDlgItemText(IDC_STATIC_BUSIMPED, BusImped.getstring(str));
+	SetDlgItemText(IDC_STATIC_BUSIMPED, BusImped.getstring(str, 50));
 	SetDlgItemInt(IDC_EDIT_BUSPHASE, m_BusPhase);
 	if(CoilDBase==1)//lba
 	{
@@ -892,19 +894,19 @@ char str[50];
 		m_PDControl1.SetCurSel(1);
 	else
 		m_PDControl1.SetCurSel(2);
-	sprintf(str,"%1.2f",m_PDPhase1);
+	sprintf_s(str,"%1.2f",m_PDPhase1);
 	SetDlgItemText(IDC_EDIT_PDPHASE1, str);
-	sprintf(str,"%1.2f",m_PShifter1);
+	sprintf_s(str,"%1.2f",m_PShifter1);
 	SetDlgItemText(IDC_EDIT_PSHIFTER1, str);
-	sprintf(str,"%1.2f",TlinePhase[1]);
+	sprintf_s(str,"%1.2f",TlinePhase[1]);
 	SetDlgItemText(IDC_STATIC_TLINEPHASE1, str);
 	SetDlgItemText(IDC_STATIC_Z1, "50.000");
-	sprintf(str,"%1.2f",m_ACU1);
+	sprintf_s(str,"%1.2f",m_ACU1);
 	SetDlgItemText(IDC_EDIT_ACU1, str);
-	SetDlgItemText(IDC_STATIC_IMPED1, DriveImpedance[1].getstring(str));
-	sprintf(str,"%1.1f",TowerPower[1]);
+	SetDlgItemText(IDC_STATIC_IMPED1, DriveImpedance[1].getstring(str, 50));
+	sprintf_s(str,"%1.1f",TowerPower[1]);
 	SetDlgItemText(IDC_STATIC_POWER1, str);
-	sprintf(str,"%1.1f",atan2(DriveCurrent[1].getim(),DriveCurrent[1].getre())*180/pi);
+	sprintf_s(str,"%1.1f",atan2(DriveCurrent[1].getim(),DriveCurrent[1].getre())*180/pi);
 	SetDlgItemText(IDC_STATIC_PHASE1, str);
 	if(m_PDType1=="Shunt")
 	{
@@ -945,19 +947,19 @@ char str[50];
 			m_PDControl2.SetCurSel(1);
 		else
 			m_PDControl2.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase2);
+		sprintf_s(str,"%1.2f",m_PDPhase2);
 		SetDlgItemText(IDC_EDIT_PDPHASE2, str);
-		sprintf(str,"%1.2f",m_PShifter2);
+		sprintf_s(str,"%1.2f",m_PShifter2);
 		SetDlgItemText(IDC_EDIT_PSHIFTER2, str);
-		sprintf(str,"%1.2f",TlinePhase[2]);
+		sprintf_s(str,"%1.2f",TlinePhase[2]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE2, str);
 		SetDlgItemText(IDC_STATIC_Z2, "50.000");
-		sprintf(str,"%1.2f",m_ACU2);
+		sprintf_s(str,"%1.2f",m_ACU2);
 		SetDlgItemText(IDC_EDIT_ACU2, str);
-		SetDlgItemText(IDC_STATIC_IMPED2, DriveImpedance[2].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[2]);
+		SetDlgItemText(IDC_STATIC_IMPED2, DriveImpedance[2].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[2]);
 		SetDlgItemText(IDC_STATIC_POWER2, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[2].getim(),DriveCurrent[2].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[2].getim(),DriveCurrent[2].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE2, str);
 		if(m_PDType2=="Shunt")
 		{
@@ -998,19 +1000,19 @@ char str[50];
 			m_PDControl3.SetCurSel(1);
 		else
 			m_PDControl3.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase3);
+		sprintf_s(str,"%1.2f",m_PDPhase3);
 		SetDlgItemText(IDC_EDIT_PDPHASE3, str);
-		sprintf(str,"%1.2f",m_PShifter3);
+		sprintf_s(str,"%1.2f",m_PShifter3);
 		SetDlgItemText(IDC_EDIT_PSHIFTER3, str);
-		sprintf(str,"%1.2f",TlinePhase[3]);
+		sprintf_s(str,"%1.2f",TlinePhase[3]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE3, str);
 		SetDlgItemText(IDC_STATIC_Z3, "50.000");
-		sprintf(str,"%1.2f",m_ACU3);
+		sprintf_s(str,"%1.2f",m_ACU3);
 		SetDlgItemText(IDC_EDIT_ACU3, str);
-		SetDlgItemText(IDC_STATIC_IMPED3, DriveImpedance[3].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[3]);
+		SetDlgItemText(IDC_STATIC_IMPED3, DriveImpedance[3].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[3]);
 		SetDlgItemText(IDC_STATIC_POWER3, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[3].getim(),DriveCurrent[3].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[3].getim(),DriveCurrent[3].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE3, str);
 		if(m_PDType3=="Shunt")
 		{
@@ -1051,19 +1053,19 @@ char str[50];
 			m_PDControl4.SetCurSel(1);
 		else
 			m_PDControl4.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase4);
+		sprintf_s(str,"%1.2f",m_PDPhase4);
 		SetDlgItemText(IDC_EDIT_PDPHASE4, str);
-		sprintf(str,"%1.2f",m_PShifter4);
+		sprintf_s(str,"%1.2f",m_PShifter4);
 		SetDlgItemText(IDC_EDIT_PSHIFTER4, str);
-		sprintf(str,"%1.2f",TlinePhase[4]);
+		sprintf_s(str,"%1.2f",TlinePhase[4]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE4, str);
 		SetDlgItemText(IDC_STATIC_Z4, "50.000");
-		sprintf(str,"%1.2f",m_ACU4);
+		sprintf_s(str,"%1.2f",m_ACU4);
 		SetDlgItemText(IDC_EDIT_ACU4, str);
-		SetDlgItemText(IDC_STATIC_IMPED4, DriveImpedance[4].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[4]);
+		SetDlgItemText(IDC_STATIC_IMPED4, DriveImpedance[4].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[4]);
 		SetDlgItemText(IDC_STATIC_POWER4, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[4].getim(),DriveCurrent[4].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[4].getim(),DriveCurrent[4].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE4, str);
 		if(m_PDType4=="Shunt")
 		{
@@ -1104,19 +1106,19 @@ char str[50];
 			m_PDControl5.SetCurSel(1);
 		else
 			m_PDControl5.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase5);
+		sprintf_s(str,"%1.2f",m_PDPhase5);
 		SetDlgItemText(IDC_EDIT_PDPHASE5, str);
-		sprintf(str,"%1.2f",m_PShifter5);
+		sprintf_s(str,"%1.2f",m_PShifter5);
 		SetDlgItemText(IDC_EDIT_PSHIFTER5, str);
-		sprintf(str,"%1.2f",TlinePhase[5]);
+		sprintf_s(str,"%1.2f",TlinePhase[5]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE5, str);
 		SetDlgItemText(IDC_STATIC_Z5, "50.000");
-		sprintf(str,"%1.2f",m_ACU5);
+		sprintf_s(str,"%1.2f",m_ACU5);
 		SetDlgItemText(IDC_EDIT_ACU5, str);
-		SetDlgItemText(IDC_STATIC_IMPED5, DriveImpedance[5].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[5]);
+		SetDlgItemText(IDC_STATIC_IMPED5, DriveImpedance[5].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[5]);
 		SetDlgItemText(IDC_STATIC_POWER5, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[5].getim(),DriveCurrent[5].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[5].getim(),DriveCurrent[5].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE5, str);
 		if(m_PDType5=="Shunt")
 		{
@@ -1157,19 +1159,19 @@ char str[50];
 			m_PDControl6.SetCurSel(1);
 		else
 			m_PDControl6.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase6);
+		sprintf_s(str,"%1.2f",m_PDPhase6);
 		SetDlgItemText(IDC_EDIT_PDPHASE6, str);
-		sprintf(str,"%1.2f",m_PShifter6);
+		sprintf_s(str,"%1.2f",m_PShifter6);
 		SetDlgItemText(IDC_EDIT_PSHIFTER6, str);
-		sprintf(str,"%1.2f",TlinePhase[6]);
+		sprintf_s(str,"%1.2f",TlinePhase[6]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE6, str);
 		SetDlgItemText(IDC_STATIC_Z6, "50.000");
-		sprintf(str,"%1.2f",m_ACU6);
+		sprintf_s(str,"%1.2f",m_ACU6);
 		SetDlgItemText(IDC_EDIT_ACU6, str);
-		SetDlgItemText(IDC_STATIC_IMPED6, DriveImpedance[6].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[6]);
+		SetDlgItemText(IDC_STATIC_IMPED6, DriveImpedance[6].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[6]);
 		SetDlgItemText(IDC_STATIC_POWER6, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[6].getim(),DriveCurrent[6].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[6].getim(),DriveCurrent[6].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE6, str);
 		if(m_PDType6=="Shunt")
 		{
@@ -1210,19 +1212,19 @@ char str[50];
 			m_PDControl7.SetCurSel(1);
 		else
 			m_PDControl7.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase7);
+		sprintf_s(str,"%1.2f",m_PDPhase7);
 		SetDlgItemText(IDC_EDIT_PDPHASE7, str);
-		sprintf(str,"%1.2f",m_PShifter7);
+		sprintf_s(str,"%1.2f",m_PShifter7);
 		SetDlgItemText(IDC_EDIT_PSHIFTER7, str);
-		sprintf(str,"%1.2f",TlinePhase[7]);
+		sprintf_s(str,"%1.2f",TlinePhase[7]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE7, str);
 		SetDlgItemText(IDC_STATIC_Z7, "50.000");
-		sprintf(str,"%1.2f",m_ACU7);
+		sprintf_s(str,"%1.2f",m_ACU7);
 		SetDlgItemText(IDC_EDIT_ACU7, str);
-		SetDlgItemText(IDC_STATIC_IMPED7, DriveImpedance[7].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[7]);
+		SetDlgItemText(IDC_STATIC_IMPED7, DriveImpedance[7].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[7]);
 		SetDlgItemText(IDC_STATIC_POWER7, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[7].getim(),DriveCurrent[7].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[7].getim(),DriveCurrent[7].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE7, str);
 		if(m_PDType7=="Shunt")
 		{
@@ -1263,19 +1265,19 @@ char str[50];
 			m_PDControl8.SetCurSel(1);
 		else
 			m_PDControl8.SetCurSel(2);
-		sprintf(str,"%1.2f",m_PDPhase8);
+		sprintf_s(str,"%1.2f",m_PDPhase8);
 		SetDlgItemText(IDC_EDIT_PDPHASE8, str);
-		sprintf(str,"%1.2f",m_PShifter8);
+		sprintf_s(str,"%1.2f",m_PShifter8);
 		SetDlgItemText(IDC_EDIT_PSHIFTER8, str);
-		sprintf(str,"%1.2f",TlinePhase[8]);
+		sprintf_s(str,"%1.2f",TlinePhase[8]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE8, str);
 		SetDlgItemText(IDC_STATIC_Z8, "50.000");
-		sprintf(str,"%1.2f",m_ACU8);
+		sprintf_s(str,"%1.2f",m_ACU8);
 		SetDlgItemText(IDC_EDIT_ACU8, str);
-		SetDlgItemText(IDC_STATIC_IMPED8, DriveImpedance[8].getstring(str));
-		sprintf(str,"%1.1f",TowerPower[8]);
+		SetDlgItemText(IDC_STATIC_IMPED8, DriveImpedance[8].getstring(str, 50));
+		sprintf_s(str,"%1.1f",TowerPower[8]);
 		SetDlgItemText(IDC_STATIC_POWER8, str);
-		sprintf(str,"%1.1f",atan2(DriveCurrent[8].getim(),DriveCurrent[8].getre())*180/pi);
+		sprintf_s(str,"%1.1f",atan2(DriveCurrent[8].getim(),DriveCurrent[8].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE8, str);
 		if(m_PDType8=="Shunt")
 		{
@@ -1360,8 +1362,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter1*100)!=int(f*100))
 {
@@ -1383,8 +1385,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter2*100)!=int(f*100))
 {
@@ -1406,8 +1408,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER3,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter3*100)!=int(f*100))
 {
@@ -1429,8 +1431,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER4,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter4*100)!=int(f*100))
 {
@@ -1452,8 +1454,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER5,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter5*100)!=int(f*100))
 {
@@ -1475,8 +1477,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER6,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter6*100)!=int(f*100))
 {
@@ -1498,8 +1500,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER7,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter7*100)!=int(f*100))
 {
@@ -1521,8 +1523,8 @@ float f;
 
 	GetDlgItemText(IDC_EDIT_PSHIFTER8,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PShifter8*100)!=int(f*100))
 {
@@ -1543,8 +1545,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU1*100)!=int(f*100))
 {
@@ -1570,8 +1572,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU2*100)!=int(f*100))
 {
@@ -1597,8 +1599,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU3,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU3*100)!=int(f*100))
 {
@@ -1624,8 +1626,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU4,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU4*100)!=int(f*100))
 {
@@ -1651,8 +1653,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU5,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU5*100)!=int(f*100))
 {
@@ -1678,8 +1680,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU6,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU6*100)!=int(f*100))
 {
@@ -1705,8 +1707,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU7,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU7*100)!=int(f*100))
 {
@@ -1732,8 +1734,8 @@ CString str;
 float f;
 	GetDlgItemText(IDC_EDIT_ACU8,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_ACU8*100)!=int(f*100))
 {
@@ -1759,8 +1761,8 @@ CString str;
 int f;
 	GetDlgItemText(IDC_EDIT_BUSPHASE,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%d",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%d",&f);
 	delete(lpsz);
 	if(int(m_BusPhase*100)!=int(f*100))
 	{
@@ -1845,6 +1847,7 @@ int f;
 
 void CDialogPhasing::OnKillfocusEditPdphase1() 
 {
+int l;
 double prevpd=m_PDPhase1;
 CString str;
 float f;
@@ -1853,8 +1856,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase1*100)!=int(f*100))
 {
@@ -1876,7 +1879,7 @@ if(m_PDPhase1!=0 || hipower==1)
 			finpdz[1]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -1899,6 +1902,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase2() 
 {
+int l;
 double prevpd=m_PDPhase2;
 CString str;
 float f;
@@ -1907,8 +1911,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase2*100)!=int(f*100))
 {
@@ -1930,7 +1934,7 @@ if(m_PDPhase2!=0 || hipower==2)
 			finpdz[2]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -1953,6 +1957,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase3() 
 {
+int l;
 double prevpd=m_PDPhase3;
 CString str;
 float f;
@@ -1961,8 +1966,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE3,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase3*100)!=int(f*100))
 {
@@ -1984,7 +1989,7 @@ if(m_PDPhase3!=0 || hipower==3)
 			finpdz[3]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2007,6 +2012,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase4() 
 {
+int l;
 double prevpd=m_PDPhase4;
 CString str;
 float f;
@@ -2015,8 +2021,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE4,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase4*100)!=int(f*100))
 {
@@ -2038,7 +2044,7 @@ if(m_PDPhase4!=0 || hipower==4)
 			finpdz[4]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2061,6 +2067,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase5() 
 {
+int l;
 double prevpd=m_PDPhase5;
 CString str;
 float f;
@@ -2069,8 +2076,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE5,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase5*100)!=int(f*100))
 {
@@ -2092,7 +2099,7 @@ if(m_PDPhase5!=0 || hipower==5)
 			finpdz[5]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2115,6 +2122,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase6() 
 {
+int l;
 double prevpd=m_PDPhase6;
 CString str;
 float f;
@@ -2123,8 +2131,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE6,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase6*100)!=int(f*100))
 {
@@ -2146,7 +2154,7 @@ if(m_PDPhase6!=0 || hipower==6)
 			finpdz[6]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2169,6 +2177,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase7() 
 {
+int l;
 double prevpd=m_PDPhase7;
 CString str;
 float f;
@@ -2177,8 +2186,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE7,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase7*100)!=int(f*100))
 {
@@ -2200,7 +2209,7 @@ if(m_PDPhase7!=0 || hipower==7)
 			finpdz[7]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2223,6 +2232,7 @@ Display();
 
 void CDialogPhasing::OnKillfocusEditPdphase8() 
 {
+int l;
 double prevpd=m_PDPhase8;
 CString str;
 float f;
@@ -2231,8 +2241,8 @@ double busres;
 double pi=4*atan(1.);
 	GetDlgItemText(IDC_EDIT_PDPHASE8,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 if(int(m_PDPhase8*100)!=int(f*100))
 {
@@ -2254,7 +2264,7 @@ if(m_PDPhase8!=0 || hipower==8)
 			finpdz[8]=busres*z1/(busres+z1);
 		}
 	}
-	for (int l=1;l<=towers;l++)
+	for (l=1;l<=towers;l++)
 		if(FieldRatio[l]!=0)
 		{
 			BusImped=finpdz[l];
@@ -2296,8 +2306,8 @@ float f;
 	
 	GetDlgItemText(IDC_EDIT_CPTEE,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	delete(lpsz);
 	if(int(m_CPTee*100)!=int(f*100))
 	{
@@ -2307,6 +2317,7 @@ float f;
 
 void CDialogPhasing::OnCloseupPdtype2() 
 {
+int i;
 CString str, prevtype=m_PDType2;
 double prevphase=m_PDPhase2,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE2, str);
@@ -2356,7 +2367,7 @@ double prevphase=m_PDPhase2,hold,Pi=4*atan(1.0);
 		}
 		finpdz[2]=TowerPower[hipower]*50/TowerPower[2];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2376,6 +2387,7 @@ double prevphase=m_PDPhase2,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype1() 
 {
+int i;
 CString str, prevtype=m_PDType1;
 double prevphase=m_PDPhase1,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE1, str);
@@ -2425,7 +2437,7 @@ double prevphase=m_PDPhase1,hold,Pi=4*atan(1.0);
 		}
 		finpdz[1]=TowerPower[hipower]*50/TowerPower[1];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2445,6 +2457,7 @@ double prevphase=m_PDPhase1,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype3() 
 {
+int i;
 CString str, prevtype=m_PDType3;
 double prevphase=m_PDPhase3,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE3, str);
@@ -2494,7 +2507,7 @@ double prevphase=m_PDPhase3,hold,Pi=4*atan(1.0);
 		}
 		finpdz[3]=TowerPower[hipower]*50/TowerPower[3];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2514,6 +2527,7 @@ double prevphase=m_PDPhase3,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype4() 
 {
+int i;
 CString str, prevtype=m_PDType4;
 double prevphase=m_PDPhase4,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE4, str);
@@ -2563,7 +2577,7 @@ double prevphase=m_PDPhase4,hold,Pi=4*atan(1.0);
 		}
 		finpdz[4]=TowerPower[hipower]*50/TowerPower[4];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2583,6 +2597,7 @@ double prevphase=m_PDPhase4,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype5() 
 {
+int i;
 CString str, prevtype=m_PDType5;
 double prevphase=m_PDPhase5,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE5, str);
@@ -2632,7 +2647,7 @@ double prevphase=m_PDPhase5,hold,Pi=4*atan(1.0);
 		}
 		finpdz[5]=TowerPower[hipower]*50/TowerPower[5];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2652,6 +2667,7 @@ double prevphase=m_PDPhase5,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype6() 
 {
+int i;
 CString str, prevtype=m_PDType6;
 double prevphase=m_PDPhase6,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE6, str);
@@ -2701,7 +2717,7 @@ double prevphase=m_PDPhase6,hold,Pi=4*atan(1.0);
 		}
 		finpdz[6]=TowerPower[hipower]*50/TowerPower[6];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2721,6 +2737,7 @@ double prevphase=m_PDPhase6,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype7() 
 {
+int i;
 CString str, prevtype=m_PDType7;
 double prevphase=m_PDPhase7,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE7, str);
@@ -2770,7 +2787,7 @@ double prevphase=m_PDPhase7,hold,Pi=4*atan(1.0);
 		}
 		finpdz[7]=TowerPower[hipower]*50/TowerPower[7];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{
@@ -2790,6 +2807,7 @@ double prevphase=m_PDPhase7,hold,Pi=4*atan(1.0);
 
 void CDialogPhasing::OnCloseupPdtype8() 
 {
+int i;
 CString str, prevtype=m_PDType8;
 double prevphase=m_PDPhase8,hold,Pi=4*atan(1.0);
 	GetDlgItemText(IDC_PDTYPE8, str);
@@ -2839,7 +2857,7 @@ double prevphase=m_PDPhase8,hold,Pi=4*atan(1.0);
 		}
 		finpdz[8]=TowerPower[hipower]*50/TowerPower[8];
 	}//end tee
-	for (int i=1;i<=towers;i++)
+	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
 		{

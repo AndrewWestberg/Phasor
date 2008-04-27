@@ -1,5 +1,6 @@
 #pragma once
 
+#include "setdpi.h"
 
 // CDialogAnalysisFreq dialog
 
@@ -10,6 +11,7 @@ class CDialogAnalysisFreq : public CDialog
 public:
 	CDialogAnalysisFreq(CWnd* pParent = NULL);   // standard constructor
 	virtual ~CDialogAnalysisFreq();
+	CSetDPI dpi;
 
 // Dialog Data
 	enum { IDD = IDD_DIALOG_ANALYSISFREQ };
@@ -21,4 +23,5 @@ protected:
 public:
 	int m_AnalysisFrequency;
 	afx_msg void OnBnClickedPrev();
+	virtual BOOL OnInitDialog();
 };

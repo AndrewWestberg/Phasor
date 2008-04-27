@@ -8,11 +8,12 @@
 //
 /////////////////////////////////////////////////////////////////////////////
 // CDialogPhasing dialog
-
+#include "setdpi.h"
 class CDialogPhasing : public CDialog
 {
 // Construction
 public:
+	CSetDPI dpi;
 	CString title;
 	Cmplx BusImped;
 	double uhmutual[9];

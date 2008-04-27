@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogFields.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogFields dialog
 
@@ -15,6 +15,7 @@ class CDialogFields : public CDialog
 // Construction
 public:
 	CDialogFields(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 
 // Dialog Data
 	//{{AFX_DATA(CDialogFields)
@@ -69,6 +70,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 private:
 	int action;
+public:
+	virtual BOOL OnInitDialog();
 };
 
 //{{AFX_INSERT_LOCATION}}

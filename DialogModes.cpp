@@ -165,3 +165,14 @@ void CDialogModes::OnHelp()
 {
 	CDialog::WinHelp(3);
 }
+
+BOOL CDialogModes::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
+}

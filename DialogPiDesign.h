@@ -9,12 +9,13 @@
 /////////////////////////////////////////////////////////////////////////////
 // CDialogPiDesign dialog
 #include "PhasorType.h"
-
+#include "setdpi.h"
 class CDialogPiDesign : public CDialog
 {
 // Construction
 public:
 	CDialogPiDesign(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 	double Power;
 	Cmplx BusImped;
 	double PiReactance[4];

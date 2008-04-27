@@ -35,12 +35,12 @@ public:
 	{
 		im=i;
 	}
-	char* getstring(char *str)
+	char* getstring(char *str, size_t dstSize)
 	{
 		if(im<0.0)
-			sprintf(str,"%1.2f - j%1.2f",re,-im);
+			sprintf_s(str, dstSize, "%1.2f - j%1.2f",re,-im);
 		else
-			sprintf(str,"%1.2f + j%1.2f",re,im);
+			sprintf_s(str, dstSize, "%1.2f + j%1.2f",re,im);
 		return(str);
 	}
 	friend Cmplx operator+(const Cmplx &l, const Cmplx &r)

@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogModes.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogModes dialog
 
@@ -14,6 +14,7 @@ class CDialogModes : public CDialog
 {
 // Construction
 public:
+	CSetDPI dpi;
 	int m_Modes;
 	CDialogModes(CWnd* pParent = NULL);   // standard constructor
 
@@ -52,6 +53,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 private:
 	int action;
+public:
+	virtual BOOL OnInitDialog();
 };
 
 //{{AFX_INSERT_LOCATION}}

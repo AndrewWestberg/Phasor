@@ -101,29 +101,29 @@ void CDialogZeroDegPhaseDesign::display()
 char buf[50];
 	SetWindowText(title);
 	//display Inductances
-	sprintf(buf,"%1.2f",Ind);
+	sprintf_s(buf,"%1.2f",Ind);
 	SetDlgItemText(IDC_IN_INDUCTANCE,buf);
 
 	//display Currents
-	sprintf(buf,"%1.2f",Current);
+	sprintf_s(buf,"%1.2f",Current);
 	SetDlgItemText(IDC_IN_CURRENT,buf);
 
 	//display Voltages
-	sprintf(buf,"%1.2f",Voltage);
+	sprintf_s(buf,"%1.2f",Voltage);
 	SetDlgItemText(IDC_IN_VOLTAGE,buf);
 	
 	//display Capacitances
-	sprintf(buf,"%1.6f",Cap);
+	sprintf_s(buf,"%1.6f",Cap);
 	SetDlgItemText(IDC_IN_CAP_R,buf);
 
 	//display static properties
-	sprintf(buf,"50.0 Ohms");
+	sprintf_s(buf,"50.0 Ohms");
 	SetDlgItemText(IDC_RIN,buf);
-	sprintf(buf,"0.0°");
+	sprintf_s(buf,"0.0°");
 	SetDlgItemText(IDC_PHASE,buf);
-	sprintf(buf,"50.0 + j0.0 Ohms");
+	sprintf_s(buf,"50.0 + j0.0 Ohms");
 	SetDlgItemText(IDC_ZOUT,buf);
-	sprintf(buf,"%1.1f W",TowerPower);
+	sprintf_s(buf,"%1.1f W",TowerPower);
 	SetDlgItemText(IDC_POWER,buf);
 
 	m_Cap.SetCurSel(index);
@@ -165,6 +165,10 @@ void CDialogZeroDegPhaseDesign::OnPrev()
 BOOL CDialogZeroDegPhaseDesign::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 double test[] = {.01, .005, .004, .003, .0025, .002, .0015, .00125, .001, .0008, .00065, .0005, .0004, .0003, .0002};
 int j;	
 	// TODO: Add extra initialization here
@@ -296,7 +300,7 @@ double Pi = 4*atan(1.);
 
 	GetDlgItemText(IDC_IN_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str == "NO Cap")
 	{
 		Cap=0;
@@ -305,7 +309,7 @@ double Pi = 4*atan(1.);
 	}
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		Cap = f;
 		Ind = 1/(pow(2*Pi*Frequency,2) * Cap);
 		Current = sqrt(TowerPower/50);

@@ -201,6 +201,10 @@ void CDialogPiDesign::OnPrev()
 BOOL CDialogPiDesign::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 	double test[] = {.01, .005, .004, .003, .0025, .002, .0015, .00125, .001, .0008, .00065, .0005, .0004, .0003, .0002};
 	double c;
 	double Pi = 4*atan(1.);
@@ -230,7 +234,7 @@ BOOL CDialogPiDesign::OnInitDialog()
 		for(i=2;i!=0;i--)
 		{
 			c = -1/(omega*PiReactance[i]);
-			sprintf(str,"%1.6f",c);
+			sprintf_s(str,"%1.6f",c);
 			switch(i)
 			{
 			case 1:
@@ -404,7 +408,7 @@ Cmplx imp=50*Cmplx(0,PiReactance[2])/Cmplx(50,PiReactance[2])+Cmplx(0,PiReactanc
 	if(PiReactance[1]<0)
 	{
 		c = -1/(omega*PiReactance[1]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_PiCap1.GetCount()==16) m_PiCap1.AddString(str);
 		if(index[1]==16) PiCap[1]=c;
 	}
@@ -412,7 +416,7 @@ if(m_RadioSeries.GetCheck())
 	if(PiReactance[2]<0)
 	{
 		c = -1/(omega*PiReactance[2]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_PiCap2.GetCount()==16) m_PiCap2.AddString(str);
 		if(index[2]==16) PiCap[2]=c;
 	}
@@ -427,21 +431,21 @@ void CDialogPiDesign::display()
 char buf[50];
 	SetWindowText(title);
 	//display Reactances
-	sprintf(buf,"%1.2f",PiReactance[1]);
+	sprintf_s(buf,"%1.2f",PiReactance[1]);
 	SetDlgItemText(IDC_IN_REACTANCE,buf);
-	sprintf(buf,"%1.2f",PiReactance[2]);
+	sprintf_s(buf,"%1.2f",PiReactance[2]);
 	SetDlgItemText(IDC_OUT_REACTANCE,buf);
 
 	//display Inductances
-	sprintf(buf,"%1.2f",PiInd[1]);
+	sprintf_s(buf,"%1.2f",PiInd[1]);
 	SetDlgItemText(IDC_IN_INDUCTANCE,buf);
-	sprintf(buf,"%1.2f",PiInd[2]);
+	sprintf_s(buf,"%1.2f",PiInd[2]);
 	SetDlgItemText(IDC_OUT_INDUCTANCE,buf);
 
 	//display Currents
-	sprintf(buf,"%1.2f",PiCurrent[1]);
+	sprintf_s(buf,"%1.2f",PiCurrent[1]);
 	SetDlgItemText(IDC_IN_CURRENT,buf);
-	sprintf(buf,"%1.2f",PiCurrent[2]);
+	sprintf_s(buf,"%1.2f",PiCurrent[2]);
 	SetDlgItemText(IDC_OUT_CURRENT,buf);
 	
 	if(m_RadioSeries.GetCheck()) //series case
@@ -454,30 +458,30 @@ char buf[50];
 	{
 		SetDlgItemText(IDC_STATIC_CAP,"Capacitor Current (Amps):");
 		SetDlgItemText(IDC_STATIC_IND,"Inductor Current (Amps):");
-		sprintf(buf,"%1.2f",PiCurrent[3]);
+		sprintf_s(buf,"%1.2f",PiCurrent[3]);
 		SetDlgItemText(IDC_OUT_ICURRENT,buf);
 	}
 
 	//display Voltages
-	sprintf(buf,"%1.2f",PiVoltage[1]);
+	sprintf_s(buf,"%1.2f",PiVoltage[1]);
 	SetDlgItemText(IDC_IN_VOLTAGE,buf);
-	sprintf(buf,"%1.2f",PiVoltage[2]);
+	sprintf_s(buf,"%1.2f",PiVoltage[2]);
 	SetDlgItemText(IDC_OUT_VOLTAGE,buf);
 	
 	//display Capacitances
-	sprintf(buf,"%1.6f",PiCap[1]);
+	sprintf_s(buf,"%1.6f",PiCap[1]);
 	SetDlgItemText(IDC_IN_CAP_R,buf);
-	sprintf(buf,"%1.6f",PiCap[2]);
+	sprintf_s(buf,"%1.6f",PiCap[2]);
 	SetDlgItemText(IDC_OUT_CAP_R,buf);
 
 	//display static properties
-	sprintf(buf,"%1.1f Ohms",fabs(rin));
+	sprintf_s(buf,"%1.1f Ohms",fabs(rin));
 	SetDlgItemText(IDC_RIN,buf);
-	sprintf(buf,"%1.1f°",PiPhase);
+	sprintf_s(buf,"%1.1f°",PiPhase);
 	SetDlgItemText(IDC_PHASE,buf);
-	sprintf(buf,"50.0 + j0.0 Ohms");
+	sprintf_s(buf,"50.0 + j0.0 Ohms");
 	SetDlgItemText(IDC_ZOUT,buf);
-	sprintf(buf,"%1.1f W",Power);
+	sprintf_s(buf,"%1.1f W",Power);
 	SetDlgItemText(IDC_POWER,buf);
 
 	//set up list boxes
@@ -504,8 +508,8 @@ double omega = 8*atan(1.)*Frequency;
 	
 	GetDlgItemText(IDC_IN_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	PiCap[1] = f;
 	delete(lpsz);
 
@@ -550,8 +554,8 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_OUT_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	PiCap[2] = f;
 	delete(lpsz);
 

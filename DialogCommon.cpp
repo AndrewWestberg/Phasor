@@ -226,6 +226,10 @@ void CDialogCommon::OnCheck14()
 BOOL CDialogCommon::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 	CString str1, str2, str3;
 	str1=ModeName[1] + "-" + ModeName[2];
 	str2=ModeName[1] + "-" + ModeName[3];

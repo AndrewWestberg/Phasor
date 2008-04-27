@@ -4,6 +4,7 @@
 #ifndef __PAGES_H__
 #define __PAGES_H__
 
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CPropAccessories dialog
 
@@ -13,6 +14,7 @@ class CPropAccessories : public CPropertyPage
 
 // Construction
 public:
+	CSetDPI dpi;
 	int Choke;
 	int Metering;
 	int Sampling;
@@ -69,6 +71,7 @@ class CPropDesign : public CPropertyPage
 
 // Construction
 public:
+	CSetDPI dpi;
 	int mod;
 	int var;
 	int saf;
@@ -121,6 +124,7 @@ class CPropPwrDivTypes : public CPropertyPage
 
 // Construction
 public:
+	CSetDPI dpi;
 	CPropPwrDivTypes();
 	~CPropPwrDivTypes();
 

@@ -10,11 +10,13 @@
 /////////////////////////////////////////////////////////////////////////////
 // CDialogZeroDegPhaseDesign dialog
 #include "PhasorType.h"
+#include "setdpi.h"
 
 class CDialogZeroDegPhaseDesign : public CDialog
 {
 // Construction
 public:
+	CSetDPI dpi;
 	double Frequency;
 	double Cap;
 	double Ind;

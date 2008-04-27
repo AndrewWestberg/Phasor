@@ -54,6 +54,7 @@ END_MESSAGE_MAP()
 void CDialogTeeDesign::OnPaint() 
 {
 CPaintDC dc(this); // device context for painting
+
 //LPRECT lpRect;
 int MidX, MidY;
 	//this->GetClientRect(lpRect);
@@ -188,6 +189,10 @@ void CDialogTeeDesign::OnPrev()
 BOOL CDialogTeeDesign::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 int j;
 double test[] = {.01, .005, .004, .003, .0025, .002, .0015, .00125, .001, .0008, .00065, .0005, .0004, .0003, .0002};
 double Pi = 4*atan(1.),c;
@@ -201,7 +206,7 @@ char str[20];
 		for(int i=3;i!=0;i--)
 		{
 			c = -1/(omega*TeeReactance[i]);
-			sprintf(str,"%1.6f",c);
+			sprintf_s(str,"%1.6f",c);
 			switch(i)
 			{
 			case 1:
@@ -245,6 +250,7 @@ char str[20];
 
 void CDialogTeeDesign::CalcInitialValues()
 {
+int i;
 double rin = fabs(rrin);
 double rout = fabs(LoadImpedance.getre());
 double xout = LoadImpedance.getim();
@@ -271,7 +277,7 @@ char str[20];
 	}
 
 	//Calculate Capacitance
-	for(int i=1;i<=3;i++)
+	for(i=1;i<=3;i++)
 	{
 		if(TeeReactance[i]>=0)
 			TeeCap[i]=0;
@@ -336,21 +342,21 @@ char str[20];
 	if(TeeReactance[1]<0)
 	{
 		c = -1/(omega*TeeReactance[1]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_TeeCap1.GetCount()==16) m_TeeCap1.AddString(str);
 		if(index[1]==16) TeeCap[1]=c;
 	}
 	if(TeeReactance[2]<0)
 	{
 		c = -1/(omega*TeeReactance[2]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_TeeCap2.GetCount()==16) m_TeeCap2.AddString(str);
 		if(index[2]==16) TeeCap[2]=c;
 	}
 	if(TeeReactance[3]<0)
 	{
 		c = -1/(omega*TeeReactance[3]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_TeeCap3.GetCount()==16) m_TeeCap3.AddString(str);
 		if(index[3]==16) TeeCap[3]=c;
 	}
@@ -364,43 +370,43 @@ void CDialogTeeDesign::display()
 char buf[50];
 	SetWindowText(title);
 	//display Reactances
-	sprintf(buf,"%1.2f",TeeReactance[1]);
+	sprintf_s(buf,"%1.2f",TeeReactance[1]);
 	SetDlgItemText(IDC_IN_REACTANCE,buf);
-	sprintf(buf,"%1.2f",TeeReactance[2]);
+	sprintf_s(buf,"%1.2f",TeeReactance[2]);
 	SetDlgItemText(IDC_SHUNT_REACTANCE,buf);
-	sprintf(buf,"%1.2f",TeeReactance[3]);
+	sprintf_s(buf,"%1.2f",TeeReactance[3]);
 	SetDlgItemText(IDC_OUT_REACTANCE,buf);
 
 	//display Inductances
-	sprintf(buf,"%1.2f",TeeInd[1]);
+	sprintf_s(buf,"%1.2f",TeeInd[1]);
 	SetDlgItemText(IDC_IN_INDUCTANCE,buf);
-	sprintf(buf,"%1.2f",TeeInd[2]);
+	sprintf_s(buf,"%1.2f",TeeInd[2]);
 	SetDlgItemText(IDC_SHUNT_INDUCTANCE,buf);
-	sprintf(buf,"%1.2f",TeeInd[3]);
+	sprintf_s(buf,"%1.2f",TeeInd[3]);
 	SetDlgItemText(IDC_OUT_INDUCTANCE,buf);
 
 	//display Currents
-	sprintf(buf,"%1.2f",TeeCurrent[1]);
+	sprintf_s(buf,"%1.2f",TeeCurrent[1]);
 	SetDlgItemText(IDC_IN_CURRENT,buf);
-	sprintf(buf,"%1.2f",TeeCurrent[2]);
+	sprintf_s(buf,"%1.2f",TeeCurrent[2]);
 	SetDlgItemText(IDC_SHUNT_CURRENT,buf);
-	sprintf(buf,"%1.2f",TeeCurrent[3]);
+	sprintf_s(buf,"%1.2f",TeeCurrent[3]);
 	SetDlgItemText(IDC_OUT_CURRENT,buf);
 
 	//display Voltages
-	sprintf(buf,"%1.2f",TeeVoltage[1]);
+	sprintf_s(buf,"%1.2f",TeeVoltage[1]);
 	SetDlgItemText(IDC_IN_VOLTAGE,buf);
-	sprintf(buf,"%1.2f",TeeVoltage[2]);
+	sprintf_s(buf,"%1.2f",TeeVoltage[2]);
 	SetDlgItemText(IDC_SHUNT_VOLTAGE,buf);
-	sprintf(buf,"%1.2f",TeeVoltage[3]);
+	sprintf_s(buf,"%1.2f",TeeVoltage[3]);
 	SetDlgItemText(IDC_OUT_VOLTAGE,buf);
 	
 	//display Capacitances
-	sprintf(buf,"%1.6f",TeeCap[1]);
+	sprintf_s(buf,"%1.6f",TeeCap[1]);
 	SetDlgItemText(IDC_IN_CAP_R,buf);
-	sprintf(buf,"%1.6f",TeeCap[2]);
+	sprintf_s(buf,"%1.6f",TeeCap[2]);
 	SetDlgItemText(IDC_SHUNT_CAP_R,buf);
-	sprintf(buf,"%1.6f",TeeCap[3]);
+	sprintf_s(buf,"%1.6f",TeeCap[3]);
 	SetDlgItemText(IDC_OUT_CAP_R,buf);
 	
 	//display picklist item
@@ -409,13 +415,13 @@ char buf[50];
 	m_TeeCap3.SetCurSel(index[3]);
 
 	//display static properties
-	sprintf(buf,"%1.1f Ohms",fabs(rrin));
+	sprintf_s(buf,"%1.1f Ohms",fabs(rrin));
 	SetDlgItemText(IDC_RIN,buf);
-	sprintf(buf,"%1.1f°",TeePhase);
+	sprintf_s(buf,"%1.1f°",TeePhase);
 	SetDlgItemText(IDC_PHASE,buf);
-	sprintf(buf,"%s Ohms",LoadImpedance.getstring(buf));
+	sprintf_s(buf,"%s Ohms",LoadImpedance.getstring(buf, 50));
 	SetDlgItemText(IDC_ZOUT,buf);
-	sprintf(buf,"%1.1f W",Power);
+	sprintf_s(buf,"%1.1f W",Power);
 	SetDlgItemText(IDC_POWER,buf);
 
 	if(CapIndex[1]==999)
@@ -464,8 +470,8 @@ double omega = 8*atan(1.)*Frequency;
 	
 	GetDlgItemText(IDC_IN_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	TeeCap[1] = f;
 	delete(lpsz);
 	
@@ -512,8 +518,8 @@ double omega = 8*atan(1.)*Frequency;
 	
 	GetDlgItemText(IDC_SHUNT_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	TeeCap[2] = f;
 	delete(lpsz);
 	
@@ -560,8 +566,8 @@ double omega = 8*atan(1.)*Frequency;
 	
 	GetDlgItemText(IDC_OUT_CAP,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
-	sscanf(lpsz,"%f",&f);
+	strcpy_s(lpsz, str.GetLength()+1, str);
+	sscanf_s(lpsz,"%f",&f);
 	TeeCap[3] = f;
 	delete(lpsz);
 	

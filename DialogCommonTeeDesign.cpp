@@ -290,70 +290,70 @@ void CDialogCommonTeeDesign::display()
 {
 char buf[50];
 	
-	sprintf(buf,"Mode %c",title[46]);
+	sprintf_s(buf,50,"Mode %c",title[46]);
 	SetDlgItemText(IDC_M1,buf);
 	SetDlgItemText(IDC_M4,buf);
 	SetDlgItemText(IDC_M6,buf);
 	SetDlgItemText(IDC_MODEA,buf);
-	sprintf(buf,"Mode %c",title[52]);
+	sprintf_s(buf,50,"Mode %c",title[52]);
 	SetDlgItemText(IDC_M2,buf);
 	SetDlgItemText(IDC_M3,buf);
 	SetDlgItemText(IDC_M5,buf);
 	SetDlgItemText(IDC_MODEB,buf);
 	//display Reactances
-	sprintf(buf,"%1.2f Ohms",ACUReactance[1]); //ones are first
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[1]); //ones are first
 	SetDlgItemText(IDC_IN_REACTANCE1,buf);
-	sprintf(buf,"%1.2f Ohms",ACUReactance[2]);
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[2]);
 	SetDlgItemText(IDC_SHUNT_REACTANCE1,buf);
-	sprintf(buf,"%1.2f Ohms",ACUReactance[3]);
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[3]);
 	SetDlgItemText(IDC_OUT_REACTANCE1,buf);
-	sprintf(buf,"%1.2f Ohms",ACUReactance[4]);
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[4]);
 	SetDlgItemText(IDC_IN_REACTANCE2,buf);
-	sprintf(buf,"%1.2f Ohms",ACUReactance[5]);
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[5]);
 	SetDlgItemText(IDC_SHUNT_REACTANCE2,buf);
-	sprintf(buf,"%1.2f Ohms",ACUReactance[6]);
+	sprintf_s(buf,50,"%1.2f Ohms",ACUReactance[6]);
 	SetDlgItemText(IDC_OUT_REACTANCE2,buf);
 
 	//display Inductances
-	sprintf(buf,"%1.2f µH",ACUInd[1]); 
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[1]); 
 	SetDlgItemText(IDC_IN_INDUCTANCE1,buf);
-	sprintf(buf,"%1.2f µH",ACUInd[2]);
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[2]);
 	SetDlgItemText(IDC_SHUNT_INDUCTANCE1,buf);
-	sprintf(buf,"%1.2f µH",ACUInd[3]);
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[3]);
 	SetDlgItemText(IDC_OUT_INDUCTANCE1,buf);
-	sprintf(buf,"%1.2f µH",ACUInd[4]);
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[4]);
 	SetDlgItemText(IDC_IN_INDUCTANCE2,buf);
-	sprintf(buf,"%1.2f µH",ACUInd[5]);
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[5]);
 	SetDlgItemText(IDC_SHUNT_INDUCTANCE2,buf);
-	sprintf(buf,"%1.2f µH",ACUInd[6]);
+	sprintf_s(buf,50,"%1.2f µH",ACUInd[6]);
 	SetDlgItemText(IDC_OUT_INDUCTANCE2,buf);
 
 	//display Currents
-	sprintf(buf,"%1.2f Amps",ACUCurrent[1]); 
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[1]); 
 	SetDlgItemText(IDC_IN_CURRENT1,buf);
-	sprintf(buf,"%1.2f Amps",ACUCurrent[2]);
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[2]);
 	SetDlgItemText(IDC_SHUNT_CURRENT1,buf);
-	sprintf(buf,"%1.2f Amps",ACUCurrent[3]);
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[3]);
 	SetDlgItemText(IDC_OUT_CURRENT1,buf);
-	sprintf(buf,"%1.2f Amps",ACUCurrent[4]);
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[4]);
 	SetDlgItemText(IDC_IN_CURRENT2,buf);
-	sprintf(buf,"%1.2f Amps",ACUCurrent[5]);
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[5]);
 	SetDlgItemText(IDC_SHUNT_CURRENT2,buf);
-	sprintf(buf,"%1.2f Amps",ACUCurrent[6]);
+	sprintf_s(buf,50,"%1.2f Amps",ACUCurrent[6]);
 	SetDlgItemText(IDC_OUT_CURRENT2,buf);
 
 	//display Voltages
-	sprintf(buf,"%1.2f V",ACUVoltage[1]); 
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[1]); 
 	SetDlgItemText(IDC_IN_VOLTAGE1,buf);
-	sprintf(buf,"%1.2f V",ACUVoltage[2]);
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[2]);
 	SetDlgItemText(IDC_SHUNT_VOLTAGE1,buf);
-	sprintf(buf,"%1.2f V",ACUVoltage[3]);
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[3]);
 	SetDlgItemText(IDC_OUT_VOLTAGE1,buf);
-	sprintf(buf,"%1.2f V",ACUVoltage[4]);
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[4]);
 	SetDlgItemText(IDC_IN_VOLTAGE2,buf);
-	sprintf(buf,"%1.2f V",ACUVoltage[5]);
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[5]);
 	SetDlgItemText(IDC_SHUNT_VOLTAGE2,buf);
-	sprintf(buf,"%1.2f V",ACUVoltage[6]);
+	sprintf_s(buf,50,"%1.2f V",ACUVoltage[6]);
 	SetDlgItemText(IDC_OUT_VOLTAGE2,buf);
 	
 	//display Capacitances
@@ -365,34 +365,34 @@ char buf[50];
 	m_ACUCap6.SetCurSel(index[6]);
 
 	//display relized capacitances
-	sprintf(buf,"%1.6f µF",ACUCap[1]); 
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[1]); 
 	SetDlgItemText(IDC_IN_CAP_R1,buf);
-	sprintf(buf,"%1.6f µF",ACUCap[2]);
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[2]);
 	SetDlgItemText(IDC_SHUNT_CAP_R1,buf);
-	sprintf(buf,"%1.6f µF",ACUCap[3]);
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[3]);
 	SetDlgItemText(IDC_OUT_CAP_R1,buf);
-	sprintf(buf,"%1.6f µF",ACUCap[4]);
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[4]);
 	SetDlgItemText(IDC_IN_CAP_R2,buf);
-	sprintf(buf,"%1.6f µF",ACUCap[5]);
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[5]);
 	SetDlgItemText(IDC_SHUNT_CAP_R2,buf);
-	sprintf(buf,"%1.6f µF",ACUCap[6]);
+	sprintf_s(buf,50,"%1.6f µF",ACUCap[6]);
 	SetDlgItemText(IDC_OUT_CAP_R2,buf);
 
 	//display static properties
-	sprintf(buf,"50.0 Ohms");
+	sprintf_s(buf,50,"50.0 Ohms");
 	SetDlgItemText(IDC_RIN1,buf);
 	SetDlgItemText(IDC_RIN2,buf);
-	sprintf(buf,"%1.1f°",ACU[1]);
+	sprintf_s(buf,50,"%1.1f°",ACU[1]);
 	SetDlgItemText(IDC_PHASE1,buf);
-	sprintf(buf,"%1.1f°",ACU[2]);
+	sprintf_s(buf,50,"%1.1f°",ACU[2]);
 	SetDlgItemText(IDC_PHASE2,buf);
-	sprintf(buf,"%s Ohms",DriveImpedance[1].getstring(buf));
+	sprintf_s(buf,50,"%s Ohms",DriveImpedance[1].getstring(buf, 50));
 	SetDlgItemText(IDC_ZOUT1,buf);
-	sprintf(buf,"%s Ohms",DriveImpedance[2].getstring(buf));
+	sprintf_s(buf,50,"%s Ohms",DriveImpedance[2].getstring(buf, 50));
 	SetDlgItemText(IDC_ZOUT2,buf);
-	sprintf(buf,"%1.1f W",TowerPower[1]);
+	sprintf_s(buf,50,"%1.1f W",TowerPower[1]);
 	SetDlgItemText(IDC_POWER1,buf);
-	sprintf(buf,"%1.1f W",TowerPower[2]);
+	sprintf_s(buf,50,"%1.1f W",TowerPower[2]);
 	SetDlgItemText(IDC_POWER2,buf);
 
 	if(CapIndex[1]==999)
@@ -429,6 +429,10 @@ char buf[50];
 BOOL CDialogCommonTeeDesign::OnInitDialog() 
 {
 	CDialog::OnInitDialog();
+	
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 double test[] = {.01, .005, .004, .003, .0025, .002, .0015, .00125, .001, .0008, .00065, .0005, .0004, .0003, .0002};
 double omega = 8*atan(1.)*Frequency;
 //char str[20];
@@ -443,7 +447,7 @@ int j;
 		{
 			p_Phasor->Pop();//pop off inductor
 /*			c = -1/(omega*ACUReactance[i]);
-//			sprintf(str,"%1.6f",c);
+//			sprintf_s(str,"%1.6f",c);
 			switch(i)
 			{
 			case 2:
@@ -454,7 +458,7 @@ int j;
 				break;
 			}
 			c = -1/(omega*ACUReactance[i+3]);
-			sprintf(str,"%1.6f",c);
+			sprintf_s(str,"%1.6f",c);
 			switch(i+3)
 			{
 			case 5:
@@ -499,7 +503,7 @@ int j;
 		}
 		p_Phasor->Pop();//pop off inductor
 /*		c = -1/(omega*ACUReactance[4]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(ACUReactance[4]<0) m_ACUCap4.AddString(str);
 */		index[4]=p_Phasor->Top()-(int(p_Phasor->Top()/15)*15);
 		if(index[4]==0 && p_Phasor->Top()!=0)
@@ -518,7 +522,7 @@ int j;
 		}*/
 		p_Phasor->Pop();
 /*		c = -1/(omega*ACUReactance[1]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(ACUReactance[1]<0) m_ACUCap4.AddString(str);
 */		index[1]=p_Phasor->Top()-(int(p_Phasor->Top()/15)*15);
 		if(index[1]==0 && p_Phasor->Top()!=0)
@@ -556,6 +560,7 @@ double Pi = 4*atan(1.);
 double omega = 2*Pi*Frequency;
 double test[] = {.01, .005, .004, .003, .0025, .002, .0015, .00125, .001, .0008, .00065, .0005, .0004, .0003, .0002};
 double testcase;
+int i;
 
 	//Calculate the Reactance for each leg
 	ACUReactance[2] = sqrt(rin*rout)/sin(ACU[1]*Pi/180);
@@ -572,7 +577,7 @@ double testcase;
 	}
 
 	//Calculate Capacitance
-	for(int i=1;i<=3;i++)
+	for(i=1;i<=3;i++)
 		if(ACUReactance[i]>=0)
 			ACUCap[i]=0;
 		else
@@ -632,21 +637,21 @@ double testcase;
 /*	if(ACUReactance[1]<0)
 	{
 		c = -1/(omega*ACUReactance[1]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap1.GetCount()==16) m_ACUCap1.AddString(str);
 		if(index[1]==16) ACUCap[1]=c;
 	}
 	if(ACUReactance[2]<0)
 	{
 		c = -1/(omega*ACUReactance[2]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap2.GetCount()==16) m_ACUCap2.AddString(str);
 		if(index[2]==16) ACUCap[2]=c;
 	}
 	if(ACUReactance[3]<0)
 	{
 		c = -1/(omega*ACUReactance[3]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap3.GetCount()==16) m_ACUCap3.AddString(str);
 		if(index[3]==16) ACUCap[3]=c;
 	}*/
@@ -733,21 +738,21 @@ double testcase;
 /*	if(ACUReactance[4]<0)
 	{
 		c = -1/(omega*ACUReactance[4]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap4.GetCount()==16) m_ACUCap4.AddString(str);
 		if(index[4]==16) ACUCap[4]=c;
 	}
 	if(ACUReactance[5]<0)
 	{
 		c = -1/(omega*ACUReactance[5]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap5.GetCount()==16) m_ACUCap5.AddString(str);
 		if(index[5]==16) ACUCap[5]=c;
 	}
 	if(ACUReactance[6]<0)
 	{
 		c = -1/(omega*ACUReactance[6]);
-		sprintf(str,"%1.6f",c);
+		sprintf_s(str,"%1.6f",c);
 		if(m_ACUCap6.GetCount()==16) m_ACUCap6.AddString(str);
 		if(index[6]==16) ACUCap[6]=c;
 	}*/
@@ -765,12 +770,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_IN_CAP1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[1]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[1] = f;
 	}
 	delete(lpsz);
@@ -812,12 +817,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_SHUNT_CAP1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[2]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[2] = f;
 	}
 	delete(lpsz);
@@ -859,12 +864,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_OUT_CAP1,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[3]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[3] = f;
 	}
 	delete(lpsz);
@@ -906,12 +911,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_IN_CAP2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[4]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[4] = f;
 	}
 	delete(lpsz);
@@ -953,12 +958,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_SHUNT_CAP2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[5]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[5] = f;
 	}
 	delete(lpsz);
@@ -999,12 +1004,12 @@ double omega = 8*atan(1.)*Frequency;
 
 	GetDlgItemText(IDC_OUT_CAP2,str);
 	LPTSTR lpsz = new TCHAR[str.GetLength()+1];
-	_tcscpy(lpsz, str);
+	strcpy_s(lpsz, str.GetLength()+1, str);
 	if(str=="NO Cap")
 		ACUCap[6]=0;
 	else
 	{
-		sscanf(lpsz,"%f",&f);
+		sscanf_s(lpsz,"%f",&f);
 		ACUCap[6] = f;
 	}
 	delete(lpsz);

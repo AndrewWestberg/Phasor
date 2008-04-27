@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogCommon.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogCommon dialog
 
@@ -14,6 +14,7 @@ class CDialogCommon : public CDialog
 {
 // Construction
 public:
+	CSetDPI dpi;
 	double FieldRatio[4][9];
 	int Modes;
 	CString ModeName[4];

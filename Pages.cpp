@@ -165,11 +165,11 @@ char str[10];
 		dc=1./.6;
 		safety=1.+m_Safety/100.;
 		s2=sqrt(2.)*m*dc*safety;
-		sprintf(str,"%1.3f",m);
+		sprintf_s(str,"%1.3f",m);
 		SetDlgItemText(IDC_STATIC_MODULATION, str);
-		sprintf(str,"%1.3f",safety);
+		sprintf_s(str,"%1.3f",safety);
 		SetDlgItemText(IDC_STATIC_SAFETY, str);
-		sprintf(str,"%1.3f",s2);
+		sprintf_s(str,"%1.3f",s2);
 		SetDlgItemText(IDC_EDIT_SFACTOR2,str);
 	}
 }
@@ -188,9 +188,9 @@ char str[10];
 	{
 		v=sqrt(1./(1-m_Variation/100.));
 		s1 = sqrt(1.5)*v;
-		sprintf(str, "%1.3f",v);
+		sprintf_s(str, "%1.3f",v);
 		SetDlgItemText(IDC_STATIC_VARIATION, str);
-		sprintf(str, "%1.3f",s1);
+		sprintf_s(str, "%1.3f",s1);
 		SetDlgItemText(IDC_EDIT_SFACTOR1, str);
 	}
 }
@@ -198,6 +198,9 @@ char str[10];
 BOOL CPropDesign::OnInitDialog() 
 {
 CPropertyPage::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
 
 double s1,v,s2,m,safety,dc;
 char str[10];
@@ -213,9 +216,9 @@ char str[10];
 	m_Safety=saf;
 	v=sqrt(1./(1-m_Variation/100.));
 	s1 = sqrt(1.5)*v;
-	sprintf(str, "%1.3f",v);
+	sprintf_s(str, "%1.3f",v);
 	SetDlgItemText(IDC_STATIC_VARIATION, str);
-	sprintf(str, "%1.3f",s1);
+	sprintf_s(str, "%1.3f",s1);
 	SetDlgItemText(IDC_EDIT_SFACTOR1, str);
 	
 	m=1.+m_Modulation/100.;
@@ -223,11 +226,11 @@ char str[10];
 	safety=1.+m_Safety/100.;
 	dc=1./.6;
 	s2=sqrt(2.)*m*dc*safety;
-	sprintf(str,"%1.3f",m);
+	sprintf_s(str,"%1.3f",m);
 	SetDlgItemText(IDC_STATIC_MODULATION, str);
-	sprintf(str,"%1.3f",safety);
+	sprintf_s(str,"%1.3f",safety);
 	SetDlgItemText(IDC_STATIC_SAFETY, str);
-	sprintf(str,"%1.3f",s2);
+	sprintf_s(str,"%1.3f",s2);
 	SetDlgItemText(IDC_EDIT_SFACTOR2,str);
 	
 
@@ -258,6 +261,9 @@ BOOL CPropAccessories::OnInitDialog()
 {
 	CPropertyPage::OnInitDialog();
 	
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 	if (m_CoilDatabase=="1 :  LBA")
 		m_ComboCoilDBase.SetCurSel(0);
 	else if(m_CoilDatabase=="2 :  Kintronics")
@@ -301,9 +307,9 @@ char str[10];
 
 	v=sqrt(1./(1-m_Variation/100.));
 	s1 = sqrt(1.5)*v;
-	sprintf(str, "%1.3f",v);
+	sprintf_s(str, "%1.3f",v);
 	SetDlgItemText(IDC_STATIC_VARIATION, str);
-	sprintf(str, "%1.3f",s1);
+	sprintf_s(str, "%1.3f",s1);
 	SetDlgItemText(IDC_EDIT_SFACTOR1, str);
 	
 	m=1.+m_Modulation/100.;
@@ -311,11 +317,11 @@ char str[10];
 	safety=1.+m_Safety/100.;
 	dc=1./.6;
 	s2=sqrt(2.)*m*dc*safety;
-	sprintf(str,"%1.3f",m);
+	sprintf_s(str,"%1.3f",m);
 	SetDlgItemText(IDC_STATIC_MODULATION, str);
-	sprintf(str,"%1.3f",safety);
+	sprintf_s(str,"%1.3f",safety);
 	SetDlgItemText(IDC_STATIC_SAFETY, str);
-	sprintf(str,"%1.3f",s2);
+	sprintf_s(str,"%1.3f",s2);
 	SetDlgItemText(IDC_EDIT_SFACTOR2,str);
 	
 	SetDlgItemInt(IDC_EDIT_VARIATION, var);

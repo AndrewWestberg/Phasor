@@ -30,9 +30,9 @@ int i,j,k;
 ifstream infile;
 char str[300];
 
-	sprintf(str,"%s",AfxGetApp()->m_pszHelpFilePath);
+	sprintf_s(str,"%s",AfxGetApp()->m_pszHelpFilePath);
 	str[strlen(AfxGetApp()->m_pszHelpFilePath)-10]=0;
-	strcat(str,"parts.dat");
+	strcat_s(str,300,"parts.dat");
 	infile.open(str);
 	for(i=1;i<=210;i++)
 	{
@@ -315,7 +315,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
-		n,ifp[11],m,tri[9],mm,reftower[4], progressmax;
+		n,ifp[11],m,tri[9],mm,reftower[4], progressmax, p;
 	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[14][9][9],l1[14][9][9],t[14][9][9],
 		field[4][9],t1[14][9][9],yy[2001],TowerCurrent[4][151];
 
@@ -376,7 +376,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	}
 
 	//this is where we will loop through three times
-	for(int p=1;p<14;p++)
+	for(p=1;p<14;p++)
 	{
 		//evaluate at +-30kHz
 		bk=pi*(Frequency+((p-7)*0.005))/150;
@@ -851,13 +851,13 @@ Cmplx tempimp;
 		f=0;
 		if(SingleTower[i])//do single tower
 		{
-			sprintf(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
+			sprintf_s(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
 			for(j=1;j<=Towers;j++)
 			{
 				if(FieldRatio[i][j]!=0)
 				{
-					sprintf(WCAP[i][f],"TL 50. 10 %d 100. 1.",j*100+50);f++;
-					sprintf(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
+					sprintf_s(WCAP[i][f],"TL 50. 10 %d 100. 1.",j*100+50);f++;
+					sprintf_s(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
 						TlineVelocity[i][j],TlineLength[i][j]);f++;
 				}
 			}
@@ -865,62 +865,62 @@ Cmplx tempimp;
 			{
 				if(FieldRatio[i][j]==0)
 				{
-					sprintf(WCAP[i][f],"R %1.8f %d 0 %1.8f",-DriveImpedance[i][j].getre(),
+					sprintf_s(WCAP[i][f],"R %1.8f %d 0 %1.8f",-DriveImpedance[i][j].getre(),
 						j,-DriveImpedance[i][j].getim());f++;
 				}
 				else
 				{
 					if(ACUCap[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+75,j*100+77);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+75,j*100+77);f++;
 					}
 					else if(ACUInd[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+77);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+77);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+76);f++;
-						sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+76,j*100+77);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+76);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+76,j*100+77);f++;
 					}
 					if(ACUCap[i][j][2]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d 0",ACUInd[i][j][2],j*100+77);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d 0",ACUInd[i][j][2],j*100+77);f++;
 					}
 					else if(ACUInd[i][j][2]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+77);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+77);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][2],j*100+77,j*100+78);f++;
-						sprintf(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+78);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][2],j*100+77,j*100+78);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+78);f++;
 					}
 					if(ACUCap[i][j][3]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j);f++;
 					}
 					else if(ACUInd[i][j][3]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+77,j);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+77,j);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j*100+79);f++;
-						sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+79,j);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j*100+79);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+79,j);f++;
 					}
 				}
 			}
 		}//end do single tower
 		else //do normal tower array
 		{
-			sprintf(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
-			sprintf(WCAP[i][f],"TL 50. 10 11 100. 1.");f++;
+			sprintf_s(WCAP[i][f],"%1.4f %1.3f 3",Frequency-0.005*(1+AnalysisFrequency),0.005*(1+AnalysisFrequency));f++;
+			sprintf_s(WCAP[i][f],"TL 50. 10 11 100. 1.");f++;
 			for(j=1;j<=Towers;j++)
 			{
 				if(FieldRatio[i][j]!=0)
 				{
-					sprintf(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
+					sprintf_s(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
 						TlineVelocity[i][j],TlineLength[i][j]);f++;
 				}
 			}
@@ -928,48 +928,48 @@ Cmplx tempimp;
 			{
 				if(FieldRatio[i][j]==0)
 				{
-					sprintf(WCAP[i][f],"R %1.8f %d 0 %1.8f",-DriveImpedance[i][j].getre(),
+					sprintf_s(WCAP[i][f],"R %1.8f %d 0 %1.8f",-DriveImpedance[i][j].getre(),
 						j,-DriveImpedance[i][j].getim());f++;
 				}
 			}
 			if(CPTeeCap[i][1]==0)
 			{
-				sprintf(WCAP[i][f],"L %1.8f 11 13",CPTeeInd[i][1]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 11 13",CPTeeInd[i][1]);f++;
 			}
 			else if(CPTeeInd[i][1]==0)
 			{
-				sprintf(WCAP[i][f],"C %1.8f 11 13",CPTeeCap[i][1]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 11 13",CPTeeCap[i][1]);f++;
 			}
 			else
 			{
-				sprintf(WCAP[i][f],"C %1.8f 11 12",CPTeeCap[i][1]);f++;
-				sprintf(WCAP[i][f],"L %1.8f 12 13",CPTeeInd[i][1]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 11 12",CPTeeCap[i][1]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 12 13",CPTeeInd[i][1]);f++;
 			}
 			if(CPTeeCap[i][2]==0)
 			{
-				sprintf(WCAP[i][f],"L %1.8f 13 0",CPTeeInd[i][2]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 13 0",CPTeeInd[i][2]);f++;
 			}
 			else if(CPTeeInd[i][2]==0)
 			{
-				sprintf(WCAP[i][f],"C %1.8f 13 0",CPTeeCap[i][2]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 13 0",CPTeeCap[i][2]);f++;
 			}
 			else
 			{
-				sprintf(WCAP[i][f],"L %1.8f 13 14",CPTeeInd[i][2]);f++;
-				sprintf(WCAP[i][f],"C %1.8f 14 0",CPTeeCap[i][2]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 13 14",CPTeeInd[i][2]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 14 0",CPTeeCap[i][2]);f++;
 			}
 			if(CPTeeCap[i][3]==0)
 			{
-				sprintf(WCAP[i][f],"L %1.8f 13 100",CPTeeInd[i][3]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 13 100",CPTeeInd[i][3]);f++;
 			}
 			else if(CPTeeInd[i][3]==0)
 			{
-				sprintf(WCAP[i][f],"C %1.8f 13 100",CPTeeCap[i][3]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 13 100",CPTeeCap[i][3]);f++;
 			}
 			else
 			{
-				sprintf(WCAP[i][f],"L %1.8f 13 15",CPTeeInd[i][3]);f++;
-				sprintf(WCAP[i][f],"C %1.8f 15 100",CPTeeCap[i][3]);f++;
+				sprintf_s(WCAP[i][f],"L %1.8f 13 15",CPTeeInd[i][3]);f++;
+				sprintf_s(WCAP[i][f],"C %1.8f 15 100",CPTeeCap[i][3]);f++;
 			}
 			for(j=1;j<=Towers;j++)
 			{
@@ -979,13 +979,13 @@ Cmplx tempimp;
 				{
 					if(hipower[i]==j)
 					{
-						sprintf(WCAP[i][f],"L %d 100 0",uh[i]);f++;
+						sprintf_s(WCAP[i][f],"L %d 100 0",uh[i]);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"L %1.8f 100 %d",uhtop[i][j],j*100+1);f++;
-						sprintf(WCAP[i][f],"L %1.8f %d 0",uhbottom[i][j],j*100+1);f++;
-						sprintf(WCAP[i][f],"L %1.8f %d %d",-uhmutual[i][j],j*100+1,j*100+25);f++;//removed negative sign in front of uhmutual
+						sprintf_s(WCAP[i][f],"L %1.8f 100 %d",uhtop[i][j],j*100+1);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d 0",uhbottom[i][j],j*100+1);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",-uhmutual[i][j],j*100+1,j*100+25);f++;//removed negative sign in front of uhmutual
 					}
 					if(PShifter[i][j]==0)//do zero degree phase shifter
 					{
@@ -993,24 +993,24 @@ Cmplx tempimp;
 						{
 							if(hipower[i]==j)
 							{
-								sprintf(WCAP[i][f],"R .001 100 %d",j*100+50);f++;
+								sprintf_s(WCAP[i][f],"R .001 100 %d",j*100+50);f++;
 							}
 							else
 							{
-								sprintf(WCAP[i][f],"R .001 %d %d",j*100+25,j*100+50);f++;
+								sprintf_s(WCAP[i][f],"R .001 %d %d",j*100+25,j*100+50);f++;
 							}
 						}
 						else
 						{
 							if(hipower[i]==j)
 							{
-								sprintf(WCAP[i][f],"L %1.8f 100 %d",PSInd[i][j][1],j*100+26);f++;
-								sprintf(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+26,j*100+50);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f 100 %d",PSInd[i][j][1],j*100+26);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+26,j*100+50);f++;
 							}
 							else
 							{
-								sprintf(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+25,j*100+26);f++;
-								sprintf(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+26,j*100+50);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+25,j*100+26);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+26,j*100+50);f++;
 							}
 						}
 					}
@@ -1021,61 +1021,61 @@ Cmplx tempimp;
 						{
 							if(PSCap[i][j][1]==0)
 							{
-								sprintf(WCAP[i][f],"L %1.8f 100 %d",PSInd[i][j][1],j*100+27);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f 100 %d",PSInd[i][j][1],j*100+27);f++;
 							}
 							else if(PSInd[i][j][1]==0)
 							{
-								sprintf(WCAP[i][f],"C %1.8f 100 %d",PSCap[i][j][1],j*100+27);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PSCap[i][j][1],j*100+27);f++;
 							}
 							else
 							{
-								sprintf(WCAP[i][f],"C %1.8f 100 %d",PSCap[i][j][1],j*100+26);f++;
-								sprintf(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+26,j*100+27);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PSCap[i][j][1],j*100+26);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+26,j*100+27);f++;
 							}
 						}
 						else
 						{
 							if(PSCap[i][j][1]==0)
 							{
-								sprintf(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+25,j*100+27);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+25,j*100+27);f++;
 							}
 							else if(PSInd[i][j][1]==0)
 							{
-								sprintf(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+25,j*100+27);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+25,j*100+27);f++;
 							}
 							else
 							{
-								sprintf(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+25,j*100+26);f++;
-								sprintf(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+26,j*100+27);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d %d",PSCap[i][j][1],j*100+25,j*100+26);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f %d %d",PSInd[i][j][1],j*100+26,j*100+27);f++;
 							}
 						}
 						//shunt leg
 						if(PSCap[i][j][2]==0)
 						{
-							sprintf(WCAP[i][f],"L %1.8f %d 0", PSInd[i][j][2],j*100+27);f++;
+							sprintf_s(WCAP[i][f],"L %1.8f %d 0", PSInd[i][j][2],j*100+27);f++;
 						}
 						else if(PSInd[i][j][2]==0)
 						{
-							sprintf(WCAP[i][f],"C %1.8f %d 0", PSCap[i][j][2],j*100+27);f++;
+							sprintf_s(WCAP[i][f],"C %1.8f %d 0", PSCap[i][j][2],j*100+27);f++;
 						}
 						else
 						{
-							sprintf(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][2],j*100+27,j*100+28);f++;
-							sprintf(WCAP[i][f],"C %1.8f %d 0", PSCap[i][j][2],j*100+28);f++;
+							sprintf_s(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][2],j*100+27,j*100+28);f++;
+							sprintf_s(WCAP[i][f],"C %1.8f %d 0", PSCap[i][j][2],j*100+28);f++;
 						}
 						//out leg
 						if(PSCap[i][j][3]==0)
 						{
-							sprintf(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][3],j*100+27,j*100+50);f++;
+							sprintf_s(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][3],j*100+27,j*100+50);f++;
 						}
 						else if(PSInd[i][j][3]==0)
 						{
-							sprintf(WCAP[i][f],"C %1.8f %d %d", PSCap[i][j][3],j*100+27,j*100+50);f++;
+							sprintf_s(WCAP[i][f],"C %1.8f %d %d", PSCap[i][j][3],j*100+27,j*100+50);f++;
 						}
 						else
 						{
-							sprintf(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][3],j*100+27,j*100+29);f++;
-							sprintf(WCAP[i][f],"C %1.8f %d %d", PSCap[i][j][3],j*100+29,j*100+50);f++;
+							sprintf_s(WCAP[i][f],"L %1.8f %d %d", PSInd[i][j][3],j*100+27,j*100+29);f++;
+							sprintf_s(WCAP[i][f],"C %1.8f %d %d", PSCap[i][j][3],j*100+29,j*100+50);f++;
 						}
 					}
 				}
@@ -1083,62 +1083,62 @@ Cmplx tempimp;
 				{
 					if(PDCap[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f 100 %d",PDInd[i][j][1],j*100+27);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f 100 %d",PDInd[i][j][1],j*100+27);f++;
 					}
 					else if(PDInd[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+27);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+27);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+26);f++;
-						sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][1],j*100+26,j*100+27);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+26);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][1],j*100+26,j*100+27);f++;
 					}
 					if(PDCap[i][j][2]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+27);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+27);f++;
 					}
 					else if(PDInd[i][j][2]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+27);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+27);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][2],j*100+27,j*100+28);f++;
-						sprintf(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+28);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][2],j*100+27,j*100+28);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+28);f++;
 					}
 					if(PDCap[i][j][3]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][3],j*100+27,j*100+50);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][3],j*100+27,j*100+50);f++;
 					}
 					else if(PDInd[i][j][3]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f %d %d",PDCap[i][j][3],j*100+27,j*100+50);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",PDCap[i][j][3],j*100+27,j*100+50);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][3],j*100+27,j*100+29);f++;
-						sprintf(WCAP[i][f],"C %1.8f %d %d",PDCap[i][j][3],j*100+29,j*100+50);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][3],j*100+27,j*100+29);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f %d %d",PDCap[i][j][3],j*100+29,j*100+50);f++;
 					}
 				}
 				else // do PI
 				{
 					if(PDCap[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f 100 %d",PDInd[i][j][1],j*100+50);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f 100 %d",PDInd[i][j][1],j*100+50);f++;
 					}
 					else if(PDInd[i][j][1]==0)
 					{
-						sprintf(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+50);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+50);f++;
 					}
 					else
 					{
-						sprintf(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+26);f++;
-						sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][1],j*100+26,j*100+50);f++;
+						sprintf_s(WCAP[i][f],"C %1.8f 100 %d",PDCap[i][j][1],j*100+26);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][1],j*100+26,j*100+50);f++;
 					}
 					if(PDCap[i][j][2]==0)
 					{
-						sprintf(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+50);f++;
+						sprintf_s(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+50);f++;
 					}
 					else
 					{
@@ -1147,75 +1147,75 @@ Cmplx tempimp;
 						{
 							if(PDInd[i][j][2]==0)
 							{
-								sprintf(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+50);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+50);f++;
 							}
 							else
 							{
-								sprintf(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][2],j*100+50,j*100+29);f++;
-								sprintf(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+29);f++;
+								sprintf_s(WCAP[i][f],"L %1.8f %d %d",PDInd[i][j][2],j*100+50,j*100+29);f++;
+								sprintf_s(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+29);f++;
 							}
 						}
 						else
 						{
-							sprintf(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+50);f++;
-							sprintf(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+50);f++;
+							sprintf_s(WCAP[i][f],"L %1.8f %d 0",PDInd[i][j][2],j*100+50);f++;
+							sprintf_s(WCAP[i][f],"C %1.8f %d 0",PDCap[i][j][2],j*100+50);f++;
 						}
 					}
 				}
 				//do acu
 				if(ACUCap[i][j][1]==0)
 				{
-					sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+75,j*100+77);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+75,j*100+77);f++;
 				}
 				else if(ACUInd[i][j][1]==0)
 				{
-					sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+77);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+77);f++;
 				}
 				else
 				{
-					sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+76);f++;
-					sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+76,j*100+77);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][1],j*100+75,j*100+76);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][1],j*100+76,j*100+77);f++;
 				}
 				if(ACUCap[i][j][2]==0)
 				{
-					sprintf(WCAP[i][f],"L %1.8f %d 0",ACUInd[i][j][2],j*100+77);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d 0",ACUInd[i][j][2],j*100+77);f++;
 				}
 				else if(ACUInd[i][j][2]==0)
 				{
-					sprintf(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+77);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+77);f++;
 				}
 				else
 				{
-					sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][2],j*100+77,j*100+78);f++;
-					sprintf(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+78);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][2],j*100+77,j*100+78);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d 0",ACUCap[i][j][2],j*100+78);f++;
 				}
 				if(ACUCap[i][j][3]==0)
 				{
-					sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j);f++;
 				}
 				else if(ACUInd[i][j][3]==0)
 				{
-					sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+77,j);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+77,j);f++;
 				}
 				else
 				{
-					sprintf(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j*100+79);f++;
-					sprintf(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+79,j);f++;
+					sprintf_s(WCAP[i][f],"L %1.8f %d %d",ACUInd[i][j][3],j*100+77,j*100+79);f++;
+					sprintf_s(WCAP[i][f],"C %1.8f %d %d",ACUCap[i][j][3],j*100+79,j);f++;
 				}
 			}//end loop for towers
 		}//end normal tower array
-		sprintf(WCAP[i][f],"I %1.8f 0 10",sqrt(SystemPower[i]/50));f++;
+		sprintf_s(WCAP[i][f],"I %1.8f 0 10",sqrt(SystemPower[i]/50));f++;
 		l=0;
 		for(j=0;j<Towers;j++)
 		{
 			for(k=j+1;k<=Towers;k++)
 			{
 				l++;
-				sprintf(WCAP[i][f],"TB %d %d %d",l,j,k);f++;
+				sprintf_s(WCAP[i][f],"TB %d %d %d",l,j,k);f++;
 			}
 		}
-		sprintf(WCAP[i][f],"EX");f++;
-		sprintf(WCAP[i][f],"13 %d",l);f++;
+		sprintf_s(WCAP[i][f],"EX");f++;
+		sprintf_s(WCAP[i][f],"13 %d",l);f++;
 		for(j=0;j<Towers;j++)
 		{
 			for(k=j+1;k<=Towers;k++)
@@ -1238,12 +1238,12 @@ Cmplx tempimp;
 							tempimp=tempimp+YMatrix[m+7][k][n];
 						}
 						tempimp=Cmplx(1,0)/tempimp;
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
+						sprintf_s(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
 					}
 					else
 					{
 						tempimp=-1*Cmplx(1,0)/YMatrix[m+7][j][k];
-						sprintf(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
+						sprintf_s(WCAP[i][f],"%1.8f %1.8f %1.8f",tempimp.getre()/2,tempimp.getim()/2,(Frequency+m*0.005)+inc);f++;
 					}
 				}
 			}
@@ -1292,23 +1292,23 @@ int nodes[300][3],ifcnt;
 		ie=1;
 		nb=0;
 
-		sscanf(WCAP[i][f],"%f %f %d",&freq[1],&inc,&nfreq);f++;
+		sscanf_s(WCAP[i][f],"%f %f %d",&freq[1],&inc,&nfreq);f++;
 		for(j=2;j<=nfreq;j++)
 			freq[j]=freq[1]+(j-1)*inc;
-		sscanf(WCAP[i][f],"%s",inkey);
+		sscanf_s(WCAP[i][f],"%s",inkey, 30);
 		while(inkey[0]!='E' && inkey[1] != 'X')
 		{
 			nb++;
 			ie++;
 			if(inkey[0]=='L' || inkey[0]=='C' || inkey[1]=='B' || inkey[0]=='I') //read in inductor/cap/tbl
-				sscanf(WCAP[i][f],"%s %f %d %d",inkey,&val[nb],&from[nb],&to[nb]);
+				sscanf_s(WCAP[i][f],"%s %f %d %d",inkey,30,&val[nb],&from[nb],&to[nb]);
 			else if(inkey[0]=='R')//read resistor
-				sscanf(WCAP[i][f],"%s %f %d %d %f",inkey, &val[nb],&from[nb],&to[nb],&vel[nb]);
+				sscanf_s(WCAP[i][f],"%s %f %d %d %f",inkey,30, &val[nb],&from[nb],&to[nb],&vel[nb]);
 			else if(inkey[1]=='L') //read tline
-				sscanf(WCAP[i][f],"%s %f %d %d %f %f",inkey,&val[nb],&from[nb],&to[nb],&vel[nb],&feet[nb]);
+				sscanf_s(WCAP[i][f],"%s %f %d %d %f %f",inkey,30,&val[nb],&from[nb],&to[nb],&vel[nb],&feet[nb]);
 			
 			f++;
-			sscanf(WCAP[i][f],"%s",inkey);
+			sscanf_s(WCAP[i][f],"%s",inkey,30);
 		}
 
 		for(ib=0;ib<=299;ib++)
@@ -1392,12 +1392,12 @@ int nodes[300][3],ifcnt;
 		}
 		ie++;
 		f++;
-		sscanf(WCAP[i][f],"%d %d",&nf,&ntable);f++;
+		sscanf_s(WCAP[i][f],"%d %d",&nf,&ntable);f++;
 		for(q=1;q<=ntable;q++)
 			for(j=1;j<=nf;j++)
 			{
 				ie++;
-				sscanf(WCAP[i][f],"%f %f %f",&table[q][j][1],&table[q][j][2],&table[q][j][3]);f++;
+				sscanf_s(WCAP[i][f],"%f %f %f",&table[q][j][1],&table[q][j][2],&table[q][j][3]);f++;
 			}
 		for(ii=1;ii<=nfreq;ii++)
 		{

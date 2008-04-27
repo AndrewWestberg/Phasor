@@ -71,7 +71,7 @@ char str[400];
 		{
 			if(m_Length1<=0)
 			{
-				sprintf(str,"ERROR:Tower 1 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 1 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH1, m_Length1);
 				pDX->Fail();
@@ -83,7 +83,7 @@ char str[400];
 		{
 			if(m_Length2<=0)
 			{
-				sprintf(str,"ERROR:Tower 2 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 2 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH2, m_Length2);
 				pDX->Fail();
@@ -95,7 +95,7 @@ char str[400];
 		{
 			if(m_Length3<=0)
 			{
-				sprintf(str,"ERROR:Tower 3 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 3 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH3, m_Length3);
 				pDX->Fail();
@@ -107,7 +107,7 @@ char str[400];
 		{
 			if(m_Length4<=0)
 			{
-				sprintf(str,"ERROR:Tower 4 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 4 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH4, m_Length4);
 				pDX->Fail();
@@ -119,7 +119,7 @@ char str[400];
 		{
 			if(m_Length5<=0)
 			{
-				sprintf(str,"ERROR:Tower 5 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 5 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH5, m_Length5);
 				pDX->Fail();
@@ -131,7 +131,7 @@ char str[400];
 		{
 			if(m_Length6<=0)
 			{
-				sprintf(str,"ERROR:Tower 6 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 6 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH6, m_Length6);
 				pDX->Fail();
@@ -143,7 +143,7 @@ char str[400];
 		{
 			if(m_Length7<=0)
 			{
-				sprintf(str,"ERROR:Tower 7 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 7 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH7, m_Length7);
 				pDX->Fail();
@@ -155,7 +155,7 @@ char str[400];
 		{
 			if(m_Length8<=0)
 			{
-				sprintf(str,"ERROR:Tower 8 must have\nlength greater than 0.");
+				sprintf_s(str,"ERROR:Tower 8 must have\nlength greater than 0.");
 				AfxMessageBox(str);
 				DDX_Text(pDX, IDC_EDIT_LENGTH8, m_Length8);
 				pDX->Fail();
@@ -191,6 +191,9 @@ BOOL CDialogTline::OnInitDialog()
 
 	CDialog::OnInitDialog();
 	
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
 //	SetDlgItemText(IDC_MODENAMEHERE, m_Mode);
 	
 /*	if(m_Ratio[1]==0)

@@ -203,49 +203,49 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 				//error
 					if(j==1)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING2, m_Spacing2);
 						pDX->Fail();
 					}
 					if(j==2)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING3, m_Spacing3);
 						pDX->Fail();
 					}
 					if(j==3)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING4, m_Spacing4);
 						pDX->Fail();
 					}
 					if(j==4)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING5, m_Spacing5);
 						pDX->Fail();
 					}
 					if(j==5)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING6, m_Spacing6);
 						pDX->Fail();
 					}
 					if(j==6)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING7, m_Spacing7);
 						pDX->Fail();
 					}
 					if(j==7)
 					{
-						sprintf(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
+						sprintf_s(str,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
 						AfxMessageBox(str);
 						DDX_Text(pDX, IDC_EDIT_SPACING8, m_Spacing8);
 						pDX->Fail();
@@ -573,4 +573,15 @@ void CDialogMMA::OnOK()
 void CDialogMMA::OnHelp() 
 {
 	CDialog::WinHelp(2);
+}
+
+BOOL CDialogMMA::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
 }

@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogRunOnce.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogRunOnce dialog
 
@@ -15,6 +15,7 @@ class CDialogRunOnce : public CDialog
 // Construction
 public:
 	CDialogRunOnce(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 
 // Dialog Data
 	//{{AFX_DATA(CDialogRunOnce)
@@ -38,6 +39,8 @@ protected:
 		// NOTE: the ClassWizard will add member functions here
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
+public:
+	virtual BOOL OnInitDialog();
 };
 
 //{{AFX_INSERT_LOCATION}}

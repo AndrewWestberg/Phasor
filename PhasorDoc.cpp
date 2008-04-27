@@ -4089,9 +4089,7 @@ double omega;
 		case 66: //do system analysis
 			BeginWaitCursor();
 			m_Phasor.MmaDrive(pView->GetParentFrame()->m_hWnd);
-//			EndWaitCursor();	
 			m_Phasor.FileBuild();
-//			BeginWaitCursor();
 			m_Phasor.RunWCAP();
 			EndWaitCursor();
 			m_Phasor.CalcPlots();
@@ -4345,7 +4343,7 @@ char s[5];
 //HWND hwnd;              // owner window
 FILE *f;				// file pointer for saved files
 
-sprintf(szFile,"%s",m_Phasor.Call + ".CIR");
+sprintf_s(szFile,"%s",m_Phasor.Call + ".CIR");
 // Initialize OPENFILENAME
 ZeroMemory(&sfn, sizeof(OPENFILENAME));
 sfn.lStructSize = sizeof(OPENFILENAME);
@@ -4363,15 +4361,16 @@ sfn.lpstrDefExt = ".cir";
 
 	if (GetSaveFileName(&sfn)==TRUE) 
 	{
-		sprintf(str,"%s",szFile);
+		sprintf_s(str,"%s",szFile);
 		for(i=1;i<=m_Phasor.Modes;i++)
 		{
 			j=0;
-			sprintf(szFile,"%s",str);
+			sprintf_s(szFile,"%s",str);
 			szFile[strlen(szFile)-4]=0;
-			strcat(szFile,itoa(i,s,10));
-			strcat(szFile,".CIR");
-			f=fopen(szFile,"w");
+			_itoa_s(i,s,5,10);
+			strcat_s(szFile,260,s);
+			strcat_s(szFile,260,".CIR");
+			fopen_s(&f, szFile,"w");
 			while(m_Phasor.WCAP[i][j][0]!=0)//while not at the end
 			{
 				fprintf(f,"%s\n",m_Phasor.WCAP[i][j]);
@@ -4399,7 +4398,7 @@ char str[260];
 //HWND hwnd;              // owner window
 FILE *f;				// file pointer for saved files
 
-sprintf(szFile,"%s",m_Phasor.Call + ".TXT");
+sprintf_s(szFile,"%s",m_Phasor.Call + ".TXT");
 // Initialize OPENFILENAME
 ZeroMemory(&sfn, sizeof(OPENFILENAME));
 sfn.lStructSize = sizeof(OPENFILENAME);
@@ -4417,12 +4416,12 @@ sfn.lpstrDefExt = ".txt";
 
 	if (GetSaveFileName(&sfn)==TRUE) 
 	{
-		sprintf(str,"%s",szFile);
+		sprintf_s(str,"%s",szFile);
 		j=0;
-		sprintf(szFile,"%s",str);
+		sprintf_s(szFile,"%s",str);
 		szFile[strlen(szFile)-4]=0;
-		strcat(szFile,".TXT");
-		f=fopen(szFile,"w");
+		strcat_s(szFile,260,".TXT");
+		fopen_s(&f,szFile,"w");
 		while(PLIST[j][0]!=0)//while not at the end
 		{
 			fprintf(f,"%s\n",PLIST[j]);

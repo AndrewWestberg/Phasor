@@ -41,14 +41,14 @@ void CDialogCall::DoDataExchange(CDataExchange* pDX)
 	char str[150];
 	if((m_Call=="")&&(pDX->m_bSaveAndValidate))
 	{
-		sprintf(str,"ERROR:Call letters must be defined.");
+		sprintf_s(str,"ERROR:Call letters must be defined.");
 		AfxMessageBox(str);
 		DDX_Text(pDX, IDC_EDIT_CALL, m_Call);
 		pDX->Fail();
 	}
 /*	if(((m_Frequency<.5)||(m_Frequency>1.7)) && (pDX->m_bSaveAndValidate))
 	{
-		sprintf(str,"ERROR:Frequency must be between 0.5 and 1.7");
+		sprintf_s(str,"ERROR:Frequency must be between 0.5 and 1.7");
 		AfxMessageBox(str);
 		DDX_Text(pDX, IDC_EDIT_FREQUENCY, m_Frequency);
 		pDX->Fail();
@@ -69,4 +69,15 @@ END_MESSAGE_MAP()
 void CDialogCall::OnHelp() 
 {
 	CDialog::WinHelp(1);
+}
+
+BOOL CDialogCall::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
 }

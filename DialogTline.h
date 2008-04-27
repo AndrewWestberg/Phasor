@@ -6,7 +6,7 @@
 #endif // _MSC_VER >= 1000
 // DialogTline.h : header file
 //
-
+#include "setdpi.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogTline dialog
 
@@ -15,6 +15,7 @@ class CDialogTline : public CDialog
 // Construction
 public:
 	CDialogTline(CWnd* pParent = NULL);   // standard constructor
+	CSetDPI dpi;
 	int m_Towers;
 	double m_Ratio[9];
 // Dialog Data

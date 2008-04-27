@@ -327,7 +327,7 @@ double Pi=4*atan(1.);
 						OutD(pDC,150,y,pDoc->m_Phasor.FieldRatio[j][i]);
 						OutD(pDC,250,y,pDoc->m_Phasor.FieldPhase[j][i]);
 						OutC(pDC,360,y,pDoc->m_Phasor.DriveImpedance[j][i]);
-						sprintf(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
+						sprintf_s(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
 							atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
 									pDoc->m_Phasor.DriveCurrent[j][i].getre())*180/Pi);
 						OutT(pDC,550,y,str);
@@ -443,7 +443,7 @@ double Pi=4*atan(1.);
 			{
 				OutS(pDC,420,y,pDoc->m_Phasor.ModeName[j]);
 				inc(pDC,25);
-				sprintf(str,"Common Point Tee for Mode %d",j);
+				sprintf_s(str,"Common Point Tee for Mode %d",j);
 				OutT(pDC,300,y,str);
 				inc(pDC,20);
 				OutT(pDC,250,y,"Input Leg");
@@ -484,7 +484,7 @@ double Pi=4*atan(1.);
 					{
 						if(pDoc->m_Phasor.PShifter[j][i]==0) //zero degree pshifter
 						{
-							sprintf(str,"Zero Degree Phase Shifter for Tower %d Mode %d",i,j);
+							sprintf_s(str,"Zero Degree Phase Shifter for Tower %d Mode %d",i,j);
 							OutT(pDC,250,y,str);
 							inc(pDC,20);
 							OutT(pDC,200,y,"Capacitance(µF)");
@@ -502,7 +502,7 @@ double Pi=4*atan(1.);
 						}
 						else //tee network for shunt divider
 						{
-							sprintf(str,"Phase Shifter for Tower %d Mode %d",i,j);
+							sprintf_s(str,"Phase Shifter for Tower %d Mode %d",i,j);
 							OutT(pDC,300,y,str);
 							inc(pDC,20);
 							OutT(pDC,250,y,"Input Leg");
@@ -538,7 +538,7 @@ double Pi=4*atan(1.);
 					}//end if shunt
 					else if(pDoc->m_Phasor.PDType[j][i]=="PI")//pi network
 					{
-						sprintf(str,"PI Network for Tower %d Mode %d",i,j);
+						sprintf_s(str,"PI Network for Tower %d Mode %d",i,j);
 						OutT(pDC,300,y,str);
 						inc(pDC,20);
 						OutT(pDC,250,y,"Input Leg");
@@ -567,7 +567,7 @@ double Pi=4*atan(1.);
 					}
 					else if(!pDoc->m_Phasor.SingleTower[j])//do a regular tee network
 					{
-						sprintf(str,"Tee Power Divider for Tower %d Mode %d",i,j);
+						sprintf_s(str,"Tee Power Divider for Tower %d Mode %d",i,j);
 						OutT(pDC,300,y,str);
 						inc(pDC,20);
 						OutT(pDC,250,y,"Input Leg");
@@ -603,7 +603,7 @@ double Pi=4*atan(1.);
 				}//end if pshifter is designed
 				if(pDoc->ACUDesigned[j][i])
 				{
-					sprintf(str,"ACU for Tower %d Mode %d",i,j);
+					sprintf_s(str,"ACU for Tower %d Mode %d",i,j);
 					OutT(pDC,300,y,str);
 					inc(pDC,20);
 					OutT(pDC,250,y,"Input Leg");
@@ -671,27 +671,27 @@ double Pi=4*atan(1.);
 				*******/
 				OutT(pDC,360,y,"Field Ratios");
 				inc(pDC,20);
-				sprintf(str,"-%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
+				sprintf_s(str,"-%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
 				OutT(pDC,150,y,str);
 				OutT(pDC,360,y,"Carrier");
-				sprintf(str,"+%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
+				sprintf_s(str,"+%1.3f MHz",0.005*(1+pDoc->m_Phasor.AnalysisFrequency));
 				OutT(pDC,550,y,str);
 				inc(pDC,30);
 				for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 				{
 					OutT(pDC,60,y,"Tower ");
 					OutI(pDC,120,y,i);
-					sprintf(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][1][i]),
+					sprintf_s(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][1][i]),
 						atan2(pDoc->m_Phasor.FreqFieldRatio[j][1][i].getim(),
 							  pDoc->m_Phasor.FreqFieldRatio[j][1][i].getre())*180/Pi);
 					OutT(pDC,150,y,str);
 //					OutC(pDC,150,y,pDoc->m_Phasor.FreqFieldRatio[j][1][i]);
-					sprintf(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][2][i]),
+					sprintf_s(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][2][i]),
 						atan2(pDoc->m_Phasor.FreqFieldRatio[j][2][i].getim(),
 							  pDoc->m_Phasor.FreqFieldRatio[j][2][i].getre())*180/Pi);
 					OutT(pDC,360,y,str);
 //					OutC(pDC,360,y,pDoc->m_Phasor.FreqFieldRatio[j][2][i]);
-					sprintf(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][3][i]),
+					sprintf_s(str,"%1.2f < %1.2f",abs(pDoc->m_Phasor.FreqFieldRatio[j][3][i]),
 						atan2(pDoc->m_Phasor.FreqFieldRatio[j][3][i].getim(),
 							  pDoc->m_Phasor.FreqFieldRatio[j][3][i].getre())*180/Pi);
 					OutT(pDC,550,y,str);
@@ -711,9 +711,9 @@ int j,direction;
 char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-10,str);
-	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
@@ -757,9 +757,9 @@ int j,direction;
 char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-10,str);
-	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
@@ -803,9 +803,9 @@ int j,direction;
 char str[200];
 
 	pDC->TextOut(20,-30,"Carrier Pattern <RED>");
-	sprintf(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"-%d KHz Pattern <GREEN>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-10,str);
-	sprintf(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
+	sprintf_s(str,"+%d KHz Pattern <BLUE>",Round(5*(pDoc->m_Phasor.AnalysisFrequency+1)));
 	pDC->TextOut(10,-50,str);
 	pDC->SelectObject(greyPen);
 	pDC->Ellipse(120,-40,560,-480);
@@ -1008,9 +1008,9 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
 		pDoc->PLIST[i][0]=0;
     }
 
-    sprintf(str,"Bill of Materials for %s",pDoc->m_Phasor.Call.GetBuffer(1));
+    sprintf_s(str,"Bill of Materials for %s",pDoc->m_Phasor.Call.GetBuffer(1));
     pDC->TextOut(40,y,str);
-	sprintf(pDoc->PLIST[p],str);p++;
+	sprintf_s(pDoc->PLIST[p],str);p++;
     inc(pDC,25);
     part=0;
     while(!(pDoc->m_Phasor.PartsList[part] == -1 
@@ -1034,31 +1034,31 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
                 {
                     if(flag && i!=3 && pDoc->m_Phasor.m_ComponentList[x].Capacitance[i+1]!=0)//if we have another cap to go
                     {
-                        sprintf(str,"%s  %s",
+                        sprintf_s(str,"%s  %s",
                             getC(label,i,FALSE,FALSE),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
                         pDC->TextOut(40,y,str);
-						sprintf(pDoc->PLIST[p],str);p++;
+						sprintf_s(pDoc->PLIST[p],str);p++;
                         inc(pDC,20);
                         CountPart(pDoc,x,i);
                     }
                     else if(flag)//if last parallel cap
                     {
-                        sprintf(str,"%s  %s",
+                        sprintf_s(str,"%s  %s",
                             getC(label,i,FALSE,TRUE),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
                         pDC->TextOut(40,y,str);
-						sprintf(pDoc->PLIST[p],str);p++;
+						sprintf_s(pDoc->PLIST[p],str);p++;
                         inc(pDC,20);
                         CountPart(pDoc,x,i);
                     }
                     else//single cap
                     {
-                        sprintf(str,"%s  %s",
+                        sprintf_s(str,"%s  %s",
                             getC(label),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
                         pDC->TextOut(40,y,str);
-						sprintf(pDoc->PLIST[p],str);p++;
+						sprintf_s(pDoc->PLIST[p],str);p++;
                         inc(pDC,20);
                         CountPart(pDoc,x,i);
                     }
@@ -1069,23 +1069,23 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
         }
         if(x==999 && pDoc->m_Phasor.UnrealizedParts[part].ind<0 && !pDoc->m_Phasor.ExcludePart[part]) //do capacitor
         {
-            sprintf(str,"%s  User Defined Capacitor %1.6fµF %1.3f Amps %1.3f Volts",getC(label),
+            sprintf_s(str,"%s  User Defined Capacitor %1.6fµF %1.3f Amps %1.3f Volts",getC(label),
                 pDoc->m_Phasor.UnrealizedParts[part].cap,
                 pDoc->m_Phasor.UnrealizedParts[part].current,
                 pDoc->m_Phasor.UnrealizedParts[part].voltage);
             pDC->TextOut(40,y,str);
-			sprintf(pDoc->PLIST[p],str);p++;
+			sprintf_s(pDoc->PLIST[p],str);p++;
 			CountPart(pDoc,0,0,str);
             inc(pDC,20);
         }
 		if(x==-1 && !pDoc->m_Phasor.ExcludePart[part])//do variable cap
 		{
-			sprintf(str,"%s  User Defined Variable Capacitor %1.6fµF %1.3f Amps %1.3f Volts",getC(label),
+			sprintf_s(str,"%s  User Defined Variable Capacitor %1.6fµF %1.3f Amps %1.3f Volts",getC(label),
                 pDoc->m_Phasor.UnrealizedParts[part].cap,
                 pDoc->m_Phasor.UnrealizedParts[part].current,
                 pDoc->m_Phasor.UnrealizedParts[part].voltage);
 			pDC->TextOut(40,y,str);
-			sprintf(pDoc->PLIST[p],str);p++;
+			sprintf_s(pDoc->PLIST[p],str);p++;
 			CountPart(pDoc,0,0,str);
 			inc(pDC,20);
 		}
@@ -1102,11 +1102,11 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
         x=pDoc->m_Phasor.PartsList[part];
         if(x > 210 && x != 999 && pDoc->m_Phasor.towercoilFlags[part]==FALSE) //print inductor
         {
-            sprintf(str,"%s  %s",
+            sprintf_s(str,"%s  %s",
                 getL(label),
                 pDoc->m_Phasor.m_ComponentList[x].Description[1]);
             pDC->TextOut(40,y,str);
-			sprintf(pDoc->PLIST[p],str);p++;
+			sprintf_s(pDoc->PLIST[p],str);p++;
             CountPart(pDoc,x);
             inc(pDC,20);
         }
@@ -1114,11 +1114,11 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
         {
             if(pDoc->m_Phasor.UnrealizedParts[part].cap<0)//do inductor
             {
-                sprintf(str,"%s  User Defined Inductor %1.3fµH %1.3f Amps",getL(label),
+                sprintf_s(str,"%s  User Defined Inductor %1.3fµH %1.3f Amps",getL(label),
                     pDoc->m_Phasor.UnrealizedParts[part].ind,
                     pDoc->m_Phasor.UnrealizedParts[part].current);
                 pDC->TextOut(40,y,str);
-				sprintf(pDoc->PLIST[p],str);p++;
+				sprintf_s(pDoc->PLIST[p],str);p++;
 				CountPart(pDoc,0,0,str);
                 inc(pDC,20);
             }
@@ -1141,21 +1141,21 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
             //do tower coil parts
             if(x!=999)
             {
-                sprintf(str,"%s  %s",towercoilLabels[ptr],
+                sprintf_s(str,"%s  %s",towercoilLabels[ptr],
                     pDoc->m_Phasor.m_ComponentList[x].Description[1]);
                 pDC->TextOut(40,y,str);
-				sprintf(pDoc->PLIST[p],str);p++;
+				sprintf_s(pDoc->PLIST[p],str);p++;
                 inc(pDC,20);
                 CountPart(pDoc,x);
                 ptr++;
             }
             else//do unrealized tower coil
             {
-                sprintf(str,"%s  User Defined Inductor %1.3fµH %1.3f Amps",towercoilLabels[ptr],
+                sprintf_s(str,"%s  User Defined Inductor %1.3fµH %1.3f Amps",towercoilLabels[ptr],
                     pDoc->m_Phasor.UnrealizedParts[part].ind,
                     pDoc->m_Phasor.UnrealizedParts[part].current);
                 pDC->TextOut(40,y,str);
-				sprintf(pDoc->PLIST[p],str);p++;
+				sprintf_s(pDoc->PLIST[p],str);p++;
                 inc(pDC,20);
 				CountPart(pDoc,0,0,str);
                 ptr++;
@@ -1166,16 +1166,16 @@ void CPhasorView::DrawView6(CPhasorDoc *pDoc, CDC *pDC)
 
     inc(pDC,20);
     pDC->TextOut(40,y,"Part Inventory Count");
-	sprintf(pDoc->PLIST[p],"Part Inventory Count");p++;
+	sprintf_s(pDoc->PLIST[p],"Part Inventory Count");p++;
     inc(pDC,25);
 
     i=0;
     while(partcount[i].Description!="")
     {
-        sprintf(str,"%d  %s",partcount[i].count,
+        sprintf_s(str,"%d  %s",partcount[i].count,
             partcount[i].Description);
         OutT(pDC,40,y,str);
-		sprintf(pDoc->PLIST[p],str);p++;
+		sprintf_s(pDoc->PLIST[p],str);p++;
         inc(pDC,20);
 	    i++;
     }//while
@@ -1195,23 +1195,23 @@ void CPhasorView::OutS(CDC *pDC, int x, int y, CString &s)
 void CPhasorView::OutI(CDC *pDC, int x, int y,int i)
 {
 char s[15];
-	sprintf(s,"%d",i);
+	sprintf_s(s,"%d",i);
 	pDC->TextOut(x,y,s);
 }
 void CPhasorView::OutD(CDC *pDC, int x, int y, double d,BOOL Cap)
 {
 char s[15];
 	if(!Cap)
-		sprintf(s,"%1.4f",d);
+		sprintf_s(s,"%1.4f",d);
 	else
-		sprintf(s,"%1.6f",d);
+		sprintf_s(s,"%1.6f",d);
 	pDC->TextOut(x,y,s);
 }
 
 void CPhasorView::OutC(CDC *pDC, int x, int y, Cmplx &c)
 {
 char s[30];
-	c.getstring(s);
+	c.getstring(s, 30);
 	pDC->TextOut(x,y,s);
 }
 
@@ -1404,7 +1404,7 @@ static int i=0;
 char str[5];
 	if(flag)
 		i=0;
-	sprintf(str,"J%d",i);
+	sprintf_s(str,"J%d",i);
 	i++;
 	label=str;
 	return label;
@@ -1416,7 +1416,7 @@ static int i=0;
 char str[5];
 	if(flag)
 		i=0;
-	sprintf(str,"K%d",i);
+	sprintf_s(str,"K%d",i);
 	i++;
 	label=str;
 	return label;
@@ -1428,7 +1428,7 @@ static int i=0;
 char str[5];
 	if(flag)
 		i=0;
-	sprintf(str,"L%d",i);
+	sprintf_s(str,"L%d",i);
 	i++;
 	label=str;
 	return label;
@@ -1443,16 +1443,16 @@ char str[5];
 	switch(x)
 	{
 	case 0:
-		sprintf(str,"C%d",i);
+		sprintf_s(str,"C%d",i);
 		break;
 	case 1:
-		sprintf(str,"C%dA",i);
+		sprintf_s(str,"C%dA",i);
 		break;
 	case 2:
-		sprintf(str,"C%dB",i);
+		sprintf_s(str,"C%dB",i);
 		break;
 	case 3:
-		sprintf(str,"C%dC",i);
+		sprintf_s(str,"C%dC",i);
 		break;
 	}
 	if(incflag) i++;
@@ -1714,7 +1714,7 @@ void CPhasorView::Flag(CDC *pDC, int num)
 {
 CPoint p=pDC->GetCurrentPosition();
 char str[3];
-	sprintf(str,"%d",num);
+	sprintf_s(str,"%d",num);
 	OutT(pDC,p.x+1,p.y-2,str);
 	pDC->LineTo(p.x,p.y-20);
 	pDC->LineTo(p.x+30,p.y-10);
@@ -1936,7 +1936,7 @@ char str[10];
 	}
 	
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+125,y+50,str);
 
 	pDC->MoveTo(x+290,y);
@@ -1945,7 +1945,7 @@ char str[10];
 CString & CPhasorView::getM(CString &label, int i)
 {
 char str[5];
-	sprintf(str,"M%d",i);
+	sprintf_s(str,"M%d",i);
 	label=str;
 	return label;
 }
@@ -2253,7 +2253,7 @@ CString key1,key2;
                 if(pDoc->m_Phasor.FieldRatio[2][tower]==0 && pDoc->m_Phasor.Modes>=2)
                 {
                     //draw tower coil for mode 2
-                    sprintf(str,"L%d",100*tower+z);
+                    sprintf_s(str,"L%d",100*tower+z);
                     TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[2]);
                     part++;
                     z++;
@@ -2263,7 +2263,7 @@ CString key1,key2;
                 if(pDoc->m_Phasor.FieldRatio[3][tower]==0 && pDoc->m_Phasor.Modes==3)
                 {
                     //draw tower coil for mode 2
-                    sprintf(str,"L%d",100*tower+z);
+                    sprintf_s(str,"L%d",100*tower+z);
                     TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[3]);
                     part++;
                 }
@@ -2312,64 +2312,64 @@ CString key1,key2;
 			    pDC->LineTo(x+2200,y+60);
 			    
 			    //draw tower info
-			    sprintf(str,"Tower %d",tower);
+			    sprintf_s(str,"Tower %d",tower);
 			    OutT(pDC,x+2230,y+90,str);
-			    sprintf(str,"%1.2f°",pDoc->m_Phasor.Height[tower]);
+			    sprintf_s(str,"%1.2f°",pDoc->m_Phasor.Height[tower]);
 			    OutT(pDC,x+2230,y+70,str);
 			    OutS(pDC,x+2230,y+50,pDoc->m_Phasor.ModeName[1]);
-			    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[1][tower].getstring(str));
+			    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[1][tower].getstring(str, 60));
 			    OutT(pDC,x+2230,y+30,str);
-			    sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[1][tower]),
+			    sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[1][tower]),
 				    atan2(pDoc->m_Phasor.DriveCurrent[1][tower].getim(),
 						  pDoc->m_Phasor.DriveCurrent[1][tower].getre())*180/pi);
 			    OutT(pDC,x+2230,y+10,str);
-			    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[1][tower]);
+			    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[1][tower]);
 			    OutT(pDC,x+2230,y-10,str);
-			    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[1][tower],
+			    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[1][tower],
 				    pDoc->m_Phasor.FieldPhase[1][tower]);
 			    OutT(pDC,x+2230,y-30,str);
 			    if(pDoc->m_Phasor.FieldRatio[2][tower]!=0)
 			    {
 				    OutS(pDC,x+2420,y+50,pDoc->m_Phasor.ModeName[2]);
-				    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[2][tower].getstring(str));
+				    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[2][tower].getstring(str, 60));
 				    OutT(pDC,x+2420,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[2][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[2][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[2][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[2][tower].getre())*180/pi);
 				    OutT(pDC,x+2420,y+10,str);
-				    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[2][tower]);
+				    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[2][tower]);
 				    OutT(pDC,x+2420,y-10,str);
-				    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[2][tower],
+				    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[2][tower],
 					    pDoc->m_Phasor.FieldPhase[2][tower]);
 				    OutT(pDC,x+2420,y-30,str);
 			    }
 			    if(pDoc->m_Phasor.FieldRatio[3][tower]!=0 && pDoc->m_Phasor.FieldRatio[2][tower]==0)
 			    {
 				    OutS(pDC,x+2420,y+50,pDoc->m_Phasor.ModeName[3]);
-				    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str));
+				    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str, 60));
 				    OutT(pDC,x+2420,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[3][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[3][tower].getre())*180/pi);
 				    OutT(pDC,x+2420,y+10,str);
-				    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
+				    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
 				    OutT(pDC,x+2420,y-10,str);
-				    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
+				    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
 					    pDoc->m_Phasor.FieldPhase[3][tower]);
 				    OutT(pDC,x+2420,y-30,str);
 			    }
 			    else if(pDoc->m_Phasor.FieldRatio[3][tower]!=0)
 			    {
 				    OutS(pDC,x+2610,y+50,pDoc->m_Phasor.ModeName[3]);
-				    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str));
+				    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str, 60));
 				    OutT(pDC,x+2610,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[3][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[3][tower].getre())*180/pi);
 				    OutT(pDC,x+2610,y+10,str);
-				    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
+				    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
 				    OutT(pDC,x+2610,y-10,str);
-				    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
+				    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
 					    pDoc->m_Phasor.FieldPhase[3][tower]);
 				    OutT(pDC,x+2610,y-30,str);
 			    }
@@ -2519,14 +2519,14 @@ CString key1,key2;
                 if(pDoc->m_Phasor.FieldRatio[1][tower]==0)
                 {
                     //draw tower coil for mode 1
-                    sprintf(str,"L%d",100*tower+1);
+                    sprintf_s(str,"L%d",100*tower+1);
                     TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[1]);
                     part++;
                     pDC->LineTo(x+1950,y);
                     if(pDoc->m_Phasor.FieldRatio[3][tower]==0 && pDoc->m_Phasor.Modes==3)
                     {
                         //draw tower coil for mode 2
-                        sprintf(str,"L%d",100*tower+2);
+                        sprintf_s(str,"L%d",100*tower+2);
                         TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[3]);
                         part++;
                     }
@@ -2576,34 +2576,34 @@ CString key1,key2;
 			    pDC->LineTo(x+2200,y+60);
 			    
 			    //draw tower info
-			    sprintf(str,"Tower %d",tower);
+			    sprintf_s(str,60,"Tower %d",tower);
 			    OutT(pDC,x+2230,y+90,str);
-			    sprintf(str,"%1.2f°",pDoc->m_Phasor.Height[tower]);
+			    sprintf_s(str,60,"%1.2f°",pDoc->m_Phasor.Height[tower]);
 			    OutT(pDC,x+2230,y+70,str);
 			    OutS(pDC,x+2230,y+50,pDoc->m_Phasor.ModeName[2]);
-			    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[2][tower].getstring(str));
+			    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[2][tower].getstring(str, 60));
 			    OutT(pDC,x+2230,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[2][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[2][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[2][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[2][tower].getre())*180/pi);
 			    OutT(pDC,x+2230,y+10,str);
-			    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[2][tower]);
+			    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[2][tower]);
 			    OutT(pDC,x+2230,y-10,str);
-			    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[2][tower],
+			    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[2][tower],
 				    pDoc->m_Phasor.FieldPhase[2][tower]);
 			    OutT(pDC,x+2230,y-30,str);
 			    if(pDoc->m_Phasor.FieldRatio[3][tower]!=0)
 			    {
 				    OutS(pDC,x+2420,y+50,pDoc->m_Phasor.ModeName[3]);
-				    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str));
+				    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str, 60));
 				    OutT(pDC,x+2420,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[3][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[3][tower].getre())*180/pi);
 				    OutT(pDC,x+2420,y+10,str);
-				    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
+				    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
 				    OutT(pDC,x+2420,y-10,str);
-				    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
+				    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
 					    pDoc->m_Phasor.FieldPhase[3][tower]);
 				    OutT(pDC,x+2420,y-30,str);
 			    }
@@ -2704,12 +2704,12 @@ CString key1,key2;
                 if(pDoc->m_Phasor.FieldRatio[1][tower]==0 && pDoc->m_Phasor.FieldRatio[2][tower]==0)
                 {
                     //draw tower coil for mode 1
-                    sprintf(str,"L%d",100*tower+1);
+                    sprintf_s(str,60,"L%d",100*tower+1);
                     TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[1]);
                     part++;
                     pDC->LineTo(x+1950,y);
                     //draw tower coil for mode 2
-                    sprintf(str,"L%d",100*tower+2);
+                    sprintf_s(str,60,"L%d",100*tower+2);
                     TowerCoil(pDC,str,getK(label),pDoc->m_Phasor.ModeName[2]);
                     part++;
                 }
@@ -2758,20 +2758,20 @@ CString key1,key2;
 			    pDC->LineTo(x+2200,y+60);
 			    
 			    //draw tower info
-			    sprintf(str,"Tower %d",tower);
+			    sprintf_s(str,60,"Tower %d",tower);
 			    OutT(pDC,x+2230,y+90,str);
-			    sprintf(str,"%1.2f°",pDoc->m_Phasor.Height[tower]);
+			    sprintf_s(str,60,"%1.2f°",pDoc->m_Phasor.Height[tower]);
 			    OutT(pDC,x+2230,y+70,str);
 			    OutS(pDC,x+2230,y+50,pDoc->m_Phasor.ModeName[3]);
-			    sprintf(str,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str));
+			    sprintf_s(str,60,"%s Ohms",pDoc->m_Phasor.DriveImpedance[3][tower].getstring(str, 60));
 			    OutT(pDC,x+2230,y+30,str);
-					sprintf(str,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
+					sprintf_s(str,60,"%1.1f < %1.1f° Amps",abs(pDoc->m_Phasor.DriveCurrent[3][tower]),
 						atan2(pDoc->m_Phasor.DriveCurrent[3][tower].getim(),
 							  pDoc->m_Phasor.DriveCurrent[3][tower].getre())*180/pi);
 			    OutT(pDC,x+2230,y+10,str);
-			    sprintf(str,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
+			    sprintf_s(str,60,"%1.1f Watts",pDoc->m_Phasor.TowerPower[3][tower]);
 			    OutT(pDC,x+2230,y-10,str);
-			    sprintf(str,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
+			    sprintf_s(str,60,"%1.1f < %1.1f°",pDoc->m_Phasor.FieldRatio[3][tower],
 				    pDoc->m_Phasor.FieldPhase[3][tower]);
 			    OutT(pDC,x+2230,y-30,str);
 		    }
@@ -2813,7 +2813,7 @@ ASSERT_VALID(pDoc);
 	pDC->MoveTo(x-40,y-45);
 	Flag(pDC,1);
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x-20,y+20,str);
 	pDC->MoveTo(x+30,y-30);
 	pDC->LineTo(x+30,y);
@@ -3045,7 +3045,7 @@ char str[10];
 	}
 	
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+125,y+50,str);
 
 	pDC->MoveTo(x+290,y);
@@ -3245,7 +3245,7 @@ char str[10];
 
 
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+125,y+50,str);
 
 	pDC->MoveTo(x+145,y);
@@ -3260,11 +3260,11 @@ int x=p.x;
 int y=p.y;
 char str[20];
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+35,y+25,str);
-	sprintf(str,"%1.2f Ft.",length);
+	sprintf_s(str,"%1.2f Ft.",length);
 	OutT(pDC,x+35,y-25,str);
-	sprintf(str,"%1.2f %c",velocity,'%');
+	sprintf_s(str,"%1.2f %c",velocity,'%');
 	OutT(pDC,x+35,y-45,str);
 	pDC->SelectObject(whiteBrush);
 	pDC->Ellipse(x+10,y+5,x+20,y-5);
@@ -3360,7 +3360,7 @@ char str[10];
 	}
 	
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+165,y+50,str);
 
 	pDC->MoveTo(x+290,y);
@@ -4069,7 +4069,7 @@ char str[30];
 	pDC->LineTo(x+645,y+137);
 	pDC->SelectObject(thinblackPen);
 
-	sprintf(str,"%1.2f°  %1.2f°",phase1,phase2);
+	sprintf_s(str,"%1.2f°  %1.2f°",phase1,phase2);
     OutT(pDC,x+420,y+185,str);
 	pDC->MoveTo(x+960,y);
 }
@@ -4323,7 +4323,7 @@ char str[10];
 	}
 	
 	//draw phase
-	sprintf(str,"%1.2f°",phase);
+	sprintf_s(str,"%1.2f°",phase);
 	OutT(pDC,x+125,y+50,str);
 
 	pDC->MoveTo(x+290,y);
@@ -4350,24 +4350,24 @@ int i,j,towercoilptr,y;
                     y=1;
                     if(pDoc->m_Phasor.FieldRatio[2][j]==0 && pDoc->m_Phasor.Modes>=2)
                     {
-                        sprintf(towercoilLabels[towercoilptr],"L%d",j*100+y);
+                        sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+y);
                         towercoilptr++;
                         y++;
                     }
                     if(pDoc->m_Phasor.FieldRatio[3][j]==0 && pDoc->m_Phasor.Modes==3)
                     {
-                        sprintf(towercoilLabels[towercoilptr],"L%d",j*100+y);
+                        sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+y);
                         towercoilptr++;
                     }
                     break;
                 case 2:
                     if(pDoc->m_Phasor.FieldRatio[1][j]==0)
                     {
-                        sprintf(towercoilLabels[towercoilptr],"L%d",j*100+1);
+                        sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+1);
                         towercoilptr++;
                         if(pDoc->m_Phasor.FieldRatio[3][j]==0 && pDoc->m_Phasor.Modes==3)
                         {
-                            sprintf(towercoilLabels[towercoilptr],"L%d",j*100+2);
+                            sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+2);
                             towercoilptr++;
                         }
                     }
@@ -4375,9 +4375,9 @@ int i,j,towercoilptr,y;
                 case 3:
                     if(pDoc->m_Phasor.FieldRatio[1][j]==0 && pDoc->m_Phasor.FieldRatio[2][j]==0)
                     {
-                        sprintf(towercoilLabels[towercoilptr],"L%d",j*100+1);
+                        sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+1);
                         towercoilptr++;
-                        sprintf(towercoilLabels[towercoilptr],"L%d",j*100+2);
+                        sprintf_s(towercoilLabels[towercoilptr],"L%d",j*100+2);
                         towercoilptr++;
                     }
                     break;
@@ -4511,7 +4511,7 @@ void CPhasorView::OnSaveMetafile()
 	char szFile[260];       // buffer for filename
 	//HWND hwnd;              // owner window
 
-	sprintf(szFile,"%s",GetDocument()->m_Phasor.Call + ".EMF");
+	sprintf_s(szFile,"%s",GetDocument()->m_Phasor.Call + ".EMF");
 	// Initialize OPENFILENAME
 	ZeroMemory(&sfn, sizeof(OPENFILENAME));
 	sfn.lStructSize = sizeof(OPENFILENAME);
