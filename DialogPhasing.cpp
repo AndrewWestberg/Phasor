@@ -113,7 +113,7 @@ char str[60];
 	if((pDX->m_bSaveAndValidate) && (action==1))
 		if(m_CPTee>-30 && m_CPTee<30 && !singletower)
 		{	
-			sprintf_s(str,"ERROR: Common Point Tee Phase must be greater than 30°");
+			sprintf_s(str,60,"ERROR: Common Point Tee Phase must be greater than 30°");
 			AfxMessageBox(str);
 			DDX_Text(pDX, IDC_EDIT_CPTEE, m_CPTee);
 			pDX->Fail();
@@ -791,7 +791,7 @@ int t=0;
 		m_uh.AddString("50");
 	}
 	char s[5];
-	sprintf_s(s,"%d",uh);
+	sprintf_s(s,5,"%d",uh);
 	if(BeenCalculated==FALSE || m_uh.FindString(-1,s)==CB_ERR)
 	{
 		uh=35;
@@ -825,7 +825,7 @@ char str[50];
 	if(m_PDPhase8>-.0000001 && m_PDPhase8<.0000001)
 		m_PDPhase8=0;
 
-	sprintf_s(str,"%1.2f",m_CPTee);
+	sprintf_s(str,50,"%1.2f",m_CPTee);
 	SetDlgItemText(IDC_EDIT_CPTEE, str);
 	SetDlgItemText(IDC_STATIC_BUSIMPED, BusImped.getstring(str, 50));
 	SetDlgItemInt(IDC_EDIT_BUSPHASE, m_BusPhase);
@@ -894,19 +894,19 @@ char str[50];
 		m_PDControl1.SetCurSel(1);
 	else
 		m_PDControl1.SetCurSel(2);
-	sprintf_s(str,"%1.2f",m_PDPhase1);
+	sprintf_s(str,50,"%1.2f",m_PDPhase1);
 	SetDlgItemText(IDC_EDIT_PDPHASE1, str);
-	sprintf_s(str,"%1.2f",m_PShifter1);
+	sprintf_s(str,50,"%1.2f",m_PShifter1);
 	SetDlgItemText(IDC_EDIT_PSHIFTER1, str);
-	sprintf_s(str,"%1.2f",TlinePhase[1]);
+	sprintf_s(str,50,"%1.2f",TlinePhase[1]);
 	SetDlgItemText(IDC_STATIC_TLINEPHASE1, str);
 	SetDlgItemText(IDC_STATIC_Z1, "50.000");
-	sprintf_s(str,"%1.2f",m_ACU1);
+	sprintf_s(str,50,"%1.2f",m_ACU1);
 	SetDlgItemText(IDC_EDIT_ACU1, str);
 	SetDlgItemText(IDC_STATIC_IMPED1, DriveImpedance[1].getstring(str, 50));
-	sprintf_s(str,"%1.1f",TowerPower[1]);
+	sprintf_s(str,50,"%1.1f",TowerPower[1]);
 	SetDlgItemText(IDC_STATIC_POWER1, str);
-	sprintf_s(str,"%1.1f",atan2(DriveCurrent[1].getim(),DriveCurrent[1].getre())*180/pi);
+	sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[1].getim(),DriveCurrent[1].getre())*180/pi);
 	SetDlgItemText(IDC_STATIC_PHASE1, str);
 	if(m_PDType1=="Shunt")
 	{
@@ -947,19 +947,19 @@ char str[50];
 			m_PDControl2.SetCurSel(1);
 		else
 			m_PDControl2.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase2);
+		sprintf_s(str,50,"%1.2f",m_PDPhase2);
 		SetDlgItemText(IDC_EDIT_PDPHASE2, str);
-		sprintf_s(str,"%1.2f",m_PShifter2);
+		sprintf_s(str,50,"%1.2f",m_PShifter2);
 		SetDlgItemText(IDC_EDIT_PSHIFTER2, str);
-		sprintf_s(str,"%1.2f",TlinePhase[2]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[2]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE2, str);
 		SetDlgItemText(IDC_STATIC_Z2, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU2);
+		sprintf_s(str,50,"%1.2f",m_ACU2);
 		SetDlgItemText(IDC_EDIT_ACU2, str);
 		SetDlgItemText(IDC_STATIC_IMPED2, DriveImpedance[2].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[2]);
+		sprintf_s(str,50,"%1.1f",TowerPower[2]);
 		SetDlgItemText(IDC_STATIC_POWER2, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[2].getim(),DriveCurrent[2].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[2].getim(),DriveCurrent[2].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE2, str);
 		if(m_PDType2=="Shunt")
 		{
@@ -1000,19 +1000,19 @@ char str[50];
 			m_PDControl3.SetCurSel(1);
 		else
 			m_PDControl3.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase3);
+		sprintf_s(str,50,"%1.2f",m_PDPhase3);
 		SetDlgItemText(IDC_EDIT_PDPHASE3, str);
-		sprintf_s(str,"%1.2f",m_PShifter3);
+		sprintf_s(str,50,"%1.2f",m_PShifter3);
 		SetDlgItemText(IDC_EDIT_PSHIFTER3, str);
-		sprintf_s(str,"%1.2f",TlinePhase[3]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[3]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE3, str);
 		SetDlgItemText(IDC_STATIC_Z3, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU3);
+		sprintf_s(str,50,"%1.2f",m_ACU3);
 		SetDlgItemText(IDC_EDIT_ACU3, str);
 		SetDlgItemText(IDC_STATIC_IMPED3, DriveImpedance[3].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[3]);
+		sprintf_s(str,50,"%1.1f",TowerPower[3]);
 		SetDlgItemText(IDC_STATIC_POWER3, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[3].getim(),DriveCurrent[3].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[3].getim(),DriveCurrent[3].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE3, str);
 		if(m_PDType3=="Shunt")
 		{
@@ -1053,19 +1053,19 @@ char str[50];
 			m_PDControl4.SetCurSel(1);
 		else
 			m_PDControl4.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase4);
+		sprintf_s(str,50,"%1.2f",m_PDPhase4);
 		SetDlgItemText(IDC_EDIT_PDPHASE4, str);
-		sprintf_s(str,"%1.2f",m_PShifter4);
+		sprintf_s(str,50,"%1.2f",m_PShifter4);
 		SetDlgItemText(IDC_EDIT_PSHIFTER4, str);
-		sprintf_s(str,"%1.2f",TlinePhase[4]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[4]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE4, str);
 		SetDlgItemText(IDC_STATIC_Z4, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU4);
+		sprintf_s(str,50,"%1.2f",m_ACU4);
 		SetDlgItemText(IDC_EDIT_ACU4, str);
 		SetDlgItemText(IDC_STATIC_IMPED4, DriveImpedance[4].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[4]);
+		sprintf_s(str,50,"%1.1f",TowerPower[4]);
 		SetDlgItemText(IDC_STATIC_POWER4, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[4].getim(),DriveCurrent[4].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[4].getim(),DriveCurrent[4].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE4, str);
 		if(m_PDType4=="Shunt")
 		{
@@ -1106,19 +1106,19 @@ char str[50];
 			m_PDControl5.SetCurSel(1);
 		else
 			m_PDControl5.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase5);
+		sprintf_s(str,50,"%1.2f",m_PDPhase5);
 		SetDlgItemText(IDC_EDIT_PDPHASE5, str);
-		sprintf_s(str,"%1.2f",m_PShifter5);
+		sprintf_s(str,50,"%1.2f",m_PShifter5);
 		SetDlgItemText(IDC_EDIT_PSHIFTER5, str);
-		sprintf_s(str,"%1.2f",TlinePhase[5]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[5]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE5, str);
 		SetDlgItemText(IDC_STATIC_Z5, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU5);
+		sprintf_s(str,50,"%1.2f",m_ACU5);
 		SetDlgItemText(IDC_EDIT_ACU5, str);
 		SetDlgItemText(IDC_STATIC_IMPED5, DriveImpedance[5].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[5]);
+		sprintf_s(str,50,"%1.1f",TowerPower[5]);
 		SetDlgItemText(IDC_STATIC_POWER5, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[5].getim(),DriveCurrent[5].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[5].getim(),DriveCurrent[5].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE5, str);
 		if(m_PDType5=="Shunt")
 		{
@@ -1159,19 +1159,19 @@ char str[50];
 			m_PDControl6.SetCurSel(1);
 		else
 			m_PDControl6.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase6);
+		sprintf_s(str,50,"%1.2f",m_PDPhase6);
 		SetDlgItemText(IDC_EDIT_PDPHASE6, str);
-		sprintf_s(str,"%1.2f",m_PShifter6);
+		sprintf_s(str,50,"%1.2f",m_PShifter6);
 		SetDlgItemText(IDC_EDIT_PSHIFTER6, str);
-		sprintf_s(str,"%1.2f",TlinePhase[6]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[6]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE6, str);
 		SetDlgItemText(IDC_STATIC_Z6, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU6);
+		sprintf_s(str,50,"%1.2f",m_ACU6);
 		SetDlgItemText(IDC_EDIT_ACU6, str);
 		SetDlgItemText(IDC_STATIC_IMPED6, DriveImpedance[6].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[6]);
+		sprintf_s(str,50,"%1.1f",TowerPower[6]);
 		SetDlgItemText(IDC_STATIC_POWER6, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[6].getim(),DriveCurrent[6].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[6].getim(),DriveCurrent[6].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE6, str);
 		if(m_PDType6=="Shunt")
 		{
@@ -1212,19 +1212,19 @@ char str[50];
 			m_PDControl7.SetCurSel(1);
 		else
 			m_PDControl7.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase7);
+		sprintf_s(str,50,"%1.2f",m_PDPhase7);
 		SetDlgItemText(IDC_EDIT_PDPHASE7, str);
-		sprintf_s(str,"%1.2f",m_PShifter7);
+		sprintf_s(str,50,"%1.2f",m_PShifter7);
 		SetDlgItemText(IDC_EDIT_PSHIFTER7, str);
-		sprintf_s(str,"%1.2f",TlinePhase[7]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[7]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE7, str);
 		SetDlgItemText(IDC_STATIC_Z7, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU7);
+		sprintf_s(str,50,"%1.2f",m_ACU7);
 		SetDlgItemText(IDC_EDIT_ACU7, str);
 		SetDlgItemText(IDC_STATIC_IMPED7, DriveImpedance[7].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[7]);
+		sprintf_s(str,50,"%1.1f",TowerPower[7]);
 		SetDlgItemText(IDC_STATIC_POWER7, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[7].getim(),DriveCurrent[7].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[7].getim(),DriveCurrent[7].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE7, str);
 		if(m_PDType7=="Shunt")
 		{
@@ -1265,19 +1265,19 @@ char str[50];
 			m_PDControl8.SetCurSel(1);
 		else
 			m_PDControl8.SetCurSel(2);
-		sprintf_s(str,"%1.2f",m_PDPhase8);
+		sprintf_s(str,50,"%1.2f",m_PDPhase8);
 		SetDlgItemText(IDC_EDIT_PDPHASE8, str);
-		sprintf_s(str,"%1.2f",m_PShifter8);
+		sprintf_s(str,50,"%1.2f",m_PShifter8);
 		SetDlgItemText(IDC_EDIT_PSHIFTER8, str);
-		sprintf_s(str,"%1.2f",TlinePhase[8]);
+		sprintf_s(str,50,"%1.2f",TlinePhase[8]);
 		SetDlgItemText(IDC_STATIC_TLINEPHASE8, str);
 		SetDlgItemText(IDC_STATIC_Z8, "50.000");
-		sprintf_s(str,"%1.2f",m_ACU8);
+		sprintf_s(str,50,"%1.2f",m_ACU8);
 		SetDlgItemText(IDC_EDIT_ACU8, str);
 		SetDlgItemText(IDC_STATIC_IMPED8, DriveImpedance[8].getstring(str, 50));
-		sprintf_s(str,"%1.1f",TowerPower[8]);
+		sprintf_s(str,50,"%1.1f",TowerPower[8]);
 		SetDlgItemText(IDC_STATIC_POWER8, str);
-		sprintf_s(str,"%1.1f",atan2(DriveCurrent[8].getim(),DriveCurrent[8].getre())*180/pi);
+		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[8].getim(),DriveCurrent[8].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE8, str);
 		if(m_PDType8=="Shunt")
 		{

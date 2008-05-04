@@ -97,7 +97,7 @@ void CDialogFields::DoDataExchange(CDataExchange* pDX)
            m_Ratio7==0 && 
            m_Ratio8==0)
         {
-            sprintf_s(str,"ERROR: At least one Tower\nmust be defined for this mode.");
+            sprintf_s(str,60,"ERROR: At least one Tower\nmust be defined for this mode.");
 		    AfxMessageBox(str);
 		    DDX_Text(pDX, IDC_EDIT_RATIO1, m_Ratio1);
 		    pDX->Fail();

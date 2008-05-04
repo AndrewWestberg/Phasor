@@ -92,6 +92,7 @@ private:
 	void OutI(CDC *pDC, int x, int y, int i);
 	void OutD(CDC *pDC, int x, int y, double d, BOOL Cap=FALSE);
 	void OutC(CDC *pDC, int x, int y, Cmplx &c);
+	void OutCs(CDC *pDC, int x, int y, Cmplx &c);
 	void inc(CDC *pDC, int i);
 	void DrawView6(CPhasorDoc *pDoc, CDC *pDC);
 	void DrawView5(CPhasorDoc *pDoc, CDC *pDC);

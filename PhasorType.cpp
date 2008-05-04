@@ -21,7 +21,12 @@ long progresscount=0;
 //////////////////////////////////////////////////////////////////////
 CPhasorType::~CPhasorType()
 {
-
+	delete [] ZMatrix;
+	delete [] TMatrix;
+	delete [] HMatrix;
+	delete [] QMatrix;
+	delete [] TowerCurrent;
+	delete [] PrintedTowerCurrent;
 }
 
 CPhasorType::CPhasorType()
@@ -222,6 +227,14 @@ char str[300];
         UnrealizedParts[i].voltage=-1;
 		ExcludePart[i]=FALSE;
     }
+
+	//new matrices stuff
+	ZMatrix = new Cmplx[14][9][9];
+	TMatrix = new Cmplx[14][9][9];
+	HMatrix = new Cmplx[14][9][9];
+	QMatrix = new Cmplx[14][9][9];
+	TowerCurrent = new Cmplx[4][151];
+	PrintedTowerCurrent = new Cmplx[4][151];
 }
 
 void CPhasorType::Lineq(int n, Cmplx z[], HWND hwndPB,BOOL progress)
@@ -316,8 +329,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
 		n,ifp[11],m,tri[9],mm,reftower[4], progressmax, p;
-	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], zm[14][9][9],l1[14][9][9],t[14][9][9],
-		field[4][9],t1[14][9][9],yy[2001],TowerCurrent[4][151];
+	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], l1[14][9][9],
+		field[4][9],yy[2001], multiplier, temp;
 
 	InitCommonControls();
 	GetClientRect(hwndParent, &rcClient);
@@ -436,7 +449,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		Lineq(nf,hold, hwndPB);
 		for (i=1;i<=nf;i++)
 			for(j=1;j<=nf;j++)
-				zm[p][i][j]=hold[(i-1)*nf+j];
+				ZMatrix[p][i][j]=hold[(i-1)*nf+j];
 		for (i=1;i<=n;i++)
 			u[i]=0.;
 		for (i=1;i<=nf;i++)//begin loop 44
@@ -500,18 +513,18 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 				l1[p][j][k]=hold[(j-1)*nw+k];
 		for(j=1;j<=nw;j++)
 			for(k=1;k<=nw;k++)
-				t[p][j][k]=0;
+				TMatrix[p][j][k]=0;
 		for(j=1;j<=nw;j++)
 			for(k=1;k<=nw;k++)
 				for(lcv=1;lcv<=nw;lcv++)
-					t[p][k][j]=t[p][k][j]+lambda[p][k][lcv]*zm[p][lcv][j];
+					TMatrix[p][k][j]=TMatrix[p][k][j]+lambda[p][k][lcv]*ZMatrix[p][lcv][j];
 		for(j=1;j<=nw;j++)
 			for(k=1;k<=nw;k++)
-				hold[(j-1)*nw+k]=t[p][j][k];
+				hold[(j-1)*nw+k]=TMatrix[p][j][k];
 		Lineq(nw,hold, hwndPB);
 		for(j=1;j<=nw;j++)
 			for(k=1;k<=nw;k++)
-				t1[p][j][k]=hold[(j-1)*nw+k];
+				HMatrix[p][j][k]=hold[(j-1)*nw+k];
 
 
 		/***************************************************************
@@ -558,7 +571,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		{
 			DriveCurrent[p][j]=0.;
 			for(k=1;k<=nw;k++)
-				DriveCurrent[p][j]=DriveCurrent[p][j]+t1[7][j][k]*field[p][k];
+				DriveCurrent[p][j]=DriveCurrent[p][j]+HMatrix[7][j][k]*field[p][k];
 		}
 	}
 	for(p=1;p<=Modes;p++)
@@ -572,7 +585,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			DriveImpedance[p][j]=0.;
 			for(k=1;k<=nw;k++)
 				DriveImpedance[p][j]=DriveImpedance[p][j]+DriveCurrent[p][k]/
-				DriveCurrent[p][j]*zm[7][j][k]/2;
+				DriveCurrent[p][j]*ZMatrix[7][j][k]/2;
 			TowerPower[p][j]=DriveImpedance[p][j].getre()*pow(abs(DriveCurrent[p][j]),2);
 			pt=pt+TowerPower[p][j];
 		}//end loop 45
@@ -596,9 +609,25 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			for(k=1;k<=nw;k++)
 			{
 				for(lcv=1;lcv<=tri[k];lcv++)
+				{
 					TowerCurrent[p][lcv+mm]=TowerCurrent[p][lcv+mm]+yy[(j-1)*n+mm+lcv]*DriveVoltage[p][j]*2;
+				}
 				mm=mm+tri[k];
 			}
+		}
+		mm=0;
+		multiplier.Setcomplex(abs(DriveCurrent[p][reftower[p]]), atan2(DriveCurrent[p][reftower[p]].getim(), DriveCurrent[p][reftower[p]].getre())*180/pi);
+		multiplier = TowerCurrent[p][(tri[reftower[p]]+1)/2] / multiplier;
+		for(j=1;j<=nw;j++)
+		{
+			for(lcv=1;lcv<=tri[j];lcv++)
+			{
+				PrintedTowerCurrent[p][lcv+mm] = TowerCurrent[p][lcv+mm] / multiplier;
+				temp.setre(sqrt(PrintedTowerCurrent[p][lcv+mm].getre()*PrintedTowerCurrent[p][lcv+mm].getre()+PrintedTowerCurrent[p][lcv+mm].getim()*PrintedTowerCurrent[p][lcv+mm].getim()));
+				PrintedTowerCurrent[p][lcv+mm].setim(atan2(PrintedTowerCurrent[p][lcv+mm].getim(), PrintedTowerCurrent[p][lcv+mm].getre())*180/pi);
+				PrintedTowerCurrent[p][lcv+mm].setre(temp.getre());
+			}
+			mm=mm+tri[j];
 		}
 	}
 	DestroyWindow(hwndPB);
@@ -1662,6 +1691,27 @@ Cmplx dumb,contribution;
 			}
 		}
 	}//end modes
+}
+
+void CPhasorType::CalcQMatrix()
+{
+	int i,j,k,p;
+	Cmplx value;
+	for(p=1;p<14;p++)
+	{
+		for (i = 1 ; i < 9 ; i++)
+		{
+			for (j = 1 ; j < 9 ; j++)
+			{
+				value.Setcomplex(0.0,0.0);
+				for (k = 1 ; k < 9 ; k++)
+				{
+					value = value + (YMatrix[p][i][k] * HMatrix[p][k][j]);
+				}
+				QMatrix[p][i][j] = value;
+			}
+		}
+	}
 }
 
 int Round(double x)

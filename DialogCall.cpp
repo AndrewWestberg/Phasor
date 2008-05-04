@@ -41,14 +41,14 @@ void CDialogCall::DoDataExchange(CDataExchange* pDX)
 	char str[150];
 	if((m_Call=="")&&(pDX->m_bSaveAndValidate))
 	{
-		sprintf_s(str,"ERROR:Call letters must be defined.");
+		sprintf_s(str,150,"ERROR:Call letters must be defined.");
 		AfxMessageBox(str);
 		DDX_Text(pDX, IDC_EDIT_CALL, m_Call);
 		pDX->Fail();
 	}
 /*	if(((m_Frequency<.5)||(m_Frequency>1.7)) && (pDX->m_bSaveAndValidate))
 	{
-		sprintf_s(str,"ERROR:Frequency must be between 0.5 and 1.7");
+		sprintf_s(str,150,"ERROR:Frequency must be between 0.5 and 1.7");
 		AfxMessageBox(str);
 		DDX_Text(pDX, IDC_EDIT_FREQUENCY, m_Frequency);
 		pDX->Fail();

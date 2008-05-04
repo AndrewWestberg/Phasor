@@ -64,7 +64,7 @@ BOOL CPhasorDoc::OnNewDocument()
 	// (SDI documents will reuse this document)
 	FirstRun=FALSE;
 	m_currentView=1;
-	m_Phasor = CPhasorType();
+//	m_Phasor = CPhasorType();
 	ReadRegistryPreferences();
 	if(m_Phasor.m_PosModulation==0 && m_Phasor.m_Safety==0 && 
 		m_Phasor.m_ImpedVariation==0)
@@ -233,6 +233,30 @@ double re,im;
 				for(k=0;k<=254;k++)
 					ar << m_Phasor.WCAP[i][j][k];
 		ar << m_Phasor.AnalysisFrequency;
+
+		//new matrices
+		for(i=0;i<14;i++)
+			for(j=0;j<9;j++)
+				for(k=0;k<9;k++)
+				{
+					ar << m_Phasor.ZMatrix[i][j][k].getre();
+					ar << m_Phasor.ZMatrix[i][j][k].getim();
+					ar << m_Phasor.QMatrix[i][j][k].getre();
+					ar << m_Phasor.QMatrix[i][j][k].getim();
+					ar << m_Phasor.HMatrix[i][j][k].getre();
+					ar << m_Phasor.HMatrix[i][j][k].getim();
+					ar << m_Phasor.TMatrix[i][j][k].getre();
+					ar << m_Phasor.TMatrix[i][j][k].getim();
+				}
+		for(i=0;i<4;i++)
+			for(j=0;j<151;j++)
+			{
+				ar << m_Phasor.TowerCurrent[i][j].getre();
+				ar << m_Phasor.TowerCurrent[i][j].getim();
+				ar << m_Phasor.PrintedTowerCurrent[i][j].getre();
+				ar << m_Phasor.PrintedTowerCurrent[i][j].getim();
+			}
+				
 	}
 	else
 	{
@@ -393,6 +417,30 @@ double re,im;
 						ar >> m_Phasor.WCAP[i][j][k];
 			ar >> m_Phasor.AnalysisFrequency;
 		}
+
+		//new matrices
+		//new matrices
+		for(i=0;i<14;i++)
+			for(j=0;j<9;j++)
+				for(k=0;k<9;k++)
+				{
+					ar >> re; ar >> im;
+					m_Phasor.ZMatrix[i][j][k].Setcomplex(re,im);
+					ar >> re; ar >> im;
+					m_Phasor.QMatrix[i][j][k].Setcomplex(re,im);
+					ar >> re; ar >> im;
+					m_Phasor.HMatrix[i][j][k].Setcomplex(re,im);
+					ar >> re; ar >> im;
+					m_Phasor.TMatrix[i][j][k].Setcomplex(re,im);
+				}
+		for(i=0;i<4;i++)
+			for(j=0;j<151;j++)
+			{
+				ar >> re; ar >> im;
+				m_Phasor.TowerCurrent[i][j].Setcomplex(re,im);
+				ar >> re; ar >> im;
+				m_Phasor.PrintedTowerCurrent[i][j].Setcomplex(re,im);
+			}
 	}
 }
 
@@ -4091,6 +4139,8 @@ double omega;
 			m_Phasor.MmaDrive(pView->GetParentFrame()->m_hWnd);
 			m_Phasor.FileBuild();
 			m_Phasor.RunWCAP();
+			//calculate the QMatrix = YMatrix cross HMatrix
+			m_Phasor.CalcQMatrix();
 			EndWaitCursor();
 			m_Phasor.CalcPlots();
 			PhasorCompleted=TRUE;

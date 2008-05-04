@@ -77,6 +77,14 @@ public:
 	Cmplx DriveCurrent[4][9];   //first subscript is for each mode
 	Cmplx DriveImpedance[4][9]; //first subscript is for each mode
 	Cmplx YMatrix[14][9][9];//first is for thirteen frequencies.
+	
+	Cmplx (*ZMatrix)[9][9];//[14][9][9];//first is for thirteen frequencies.
+	Cmplx (*TMatrix)[9][9];//[14][9][9];
+	Cmplx (*HMatrix)[9][9];//[14][9][9];
+	Cmplx (*QMatrix)[9][9];//[14][9][9]; //the old H-Matrix
+	Cmplx (*TowerCurrent)[151];//[4][151];
+	Cmplx (*PrintedTowerCurrent)[151];//[4][151];
+
 	Cmplx DriveVoltage[4][9];
 	CString PDType[4][9];
 	double ACU[4][9];
@@ -125,6 +133,7 @@ public:
 	virtual ~CPhasorType();
 	void CalcPlots();
 	void RunWCAP();
+	void CalcQMatrix();
 	void FileBuild();
     void PushUnrealized(double cap, double ind, double current, double voltage);
 	void Push(int index, BOOL towercoil=FALSE, BOOL exclude=FALSE);

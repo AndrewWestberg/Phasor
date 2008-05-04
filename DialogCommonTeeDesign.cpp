@@ -447,7 +447,7 @@ int j;
 		{
 			p_Phasor->Pop();//pop off inductor
 /*			c = -1/(omega*ACUReactance[i]);
-//			sprintf_s(str,"%1.6f",c);
+//			sprintf_s(str,20,"%1.6f",c);
 			switch(i)
 			{
 			case 2:
@@ -458,7 +458,7 @@ int j;
 				break;
 			}
 			c = -1/(omega*ACUReactance[i+3]);
-			sprintf_s(str,"%1.6f",c);
+			sprintf_s(str,20,"%1.6f",c);
 			switch(i+3)
 			{
 			case 5:
@@ -503,7 +503,7 @@ int j;
 		}
 		p_Phasor->Pop();//pop off inductor
 /*		c = -1/(omega*ACUReactance[4]);
-		sprintf_s(str,"%1.6f",c);
+		sprintf_s(str,20,"%1.6f",c);
 		if(ACUReactance[4]<0) m_ACUCap4.AddString(str);
 */		index[4]=p_Phasor->Top()-(int(p_Phasor->Top()/15)*15);
 		if(index[4]==0 && p_Phasor->Top()!=0)
@@ -522,7 +522,7 @@ int j;
 		}*/
 		p_Phasor->Pop();
 /*		c = -1/(omega*ACUReactance[1]);
-		sprintf_s(str,"%1.6f",c);
+		sprintf_s(str,20,"%1.6f",c);
 		if(ACUReactance[1]<0) m_ACUCap4.AddString(str);
 */		index[1]=p_Phasor->Top()-(int(p_Phasor->Top()/15)*15);
 		if(index[1]==0 && p_Phasor->Top()!=0)
