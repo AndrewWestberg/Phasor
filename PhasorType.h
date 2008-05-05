@@ -84,6 +84,7 @@ public:
 	Cmplx (*QMatrix)[9][9];//[14][9][9]; //the old H-Matrix
 	Cmplx (*TowerCurrent)[151];//[4][151];
 	Cmplx (*PrintedTowerCurrent)[151];//[4][151];
+	int NumberTriangles[9];
 
 	Cmplx DriveVoltage[4][9];
 	CString PDType[4][9];

@@ -204,8 +204,9 @@ CPhasorDoc* CPhasorView::GetDocument() // non-debug version is inline
 
 void CPhasorView::DrawView1(CPhasorDoc *pDoc, CDC *pDC)
 {
-int i,j,k;
+int i,j,k,mm;
 BOOL flag;
+double subtractor, twrht;
 char str[200];
 double Pi=4*atan(1.);
 	currentpage=1;
@@ -774,12 +775,28 @@ double Pi=4*atan(1.);
 				sprintf_s(str, 200, "Mode %d", i);
 				OutT(pDC, 60, y, str);
 				inc(pDC, 20);
-				for(j=1;j<=150;j++)
+				mm = 0;
+				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					OutCs(pDC, 60, y, pDoc->m_Phasor.PrintedTowerCurrent[i][j]);
+					sprintf_s(str, 200, "Tower %d", j);
+					OutT(pDC, 60, y, str);
 					inc(pDC, 20);
+					sprintf_s(str, 200, "%12.6f > %12.6f      - %6.2f° above ground", 0.0, 0.0, pDoc->m_Phasor.Height[j]);
+					OutT(pDC, 60, y, str);
+					inc(pDC, 20);
+					subtractor = pDoc->m_Phasor.Height[j] / ((pDoc->m_Phasor.NumberTriangles[j]+1)/2);
+					twrht = pDoc->m_Phasor.Height[j] - subtractor;
+					for(k=1;k<=(pDoc->m_Phasor.NumberTriangles[j]+1)/2;k++)
+					{
+						Cmplx tmp = pDoc->m_Phasor.PrintedTowerCurrent[i][k+mm];
+						sprintf_s(str, 200, "%12.6f > %12.6f      - %6.2f° above ground", tmp.getre(), tmp.getim(), twrht);
+						twrht = twrht - subtractor;
+						OutT(pDC, 60, y, str);
+						inc(pDC, 20);
+					}
+					mm = mm + pDoc->m_Phasor.NumberTriangles[j];
+					inc(pDC, 10);
 				}
-				inc(pDC, 10);
 			}
 			inc(pDC, 30);
 		}//end phasor completed

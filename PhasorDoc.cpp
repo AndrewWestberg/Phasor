@@ -256,7 +256,10 @@ double re,im;
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getre();
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getim();
 			}
-				
+		for(i=0;i<9;i++)
+		{
+			ar << m_Phasor.NumberTriangles[i];
+		}
 	}
 	else
 	{
@@ -441,6 +444,10 @@ double re,im;
 				ar >> re; ar >> im;
 				m_Phasor.PrintedTowerCurrent[i][j].Setcomplex(re,im);
 			}
+		for(i=0;i<9;i++)
+		{
+			ar >> m_Phasor.NumberTriangles[i];
+		}
 	}
 }
 

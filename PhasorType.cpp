@@ -328,7 +328,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
-		n,ifp[11],m,tri[9],mm,reftower[4], progressmax, p;
+		n,ifp[11],m,mm,reftower[4], progressmax, p;
 	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], l1[14][9][9],
 		field[4][9],yy[2001], multiplier, temp;
 
@@ -384,8 +384,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	for(j=1;j<=nw;j++)
 	{
 		wt[j]=pz[ll[j]]-pz[ll[j]+1];
-		tri[j]=(loadpt[j]-m)*2-1;
-		m=m+tri[j];
+		NumberTriangles[j]=(loadpt[j]-m)*2-1;
+		m=m+NumberTriangles[j];
 	}
 
 	//this is where we will loop through three times
@@ -492,14 +492,14 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			for (k=1;k<=nw;k++)
 			{
 				lambda[p][k][j]=0.;
-				for(lcv=1;lcv<=tri[k];lcv++)
+				for(lcv=1;lcv<=NumberTriangles[k];lcv++)
 					lambda[p][k][j]=lambda[p][k][j]+z[(loadpt[j]-1)*n+mm+lcv]*wt[k];
-				mm=mm+tri[k];
+				mm=mm+NumberTriangles[k];
 			}	
 		}
 		/*m=0;
 		for(j=1;j<=nw;j++)
-		for(k=1;k<=tri[j];k++)
+		for(k=1;k<=NumberTriangles[j];k++)
 		{
 		m++;
 		FieldRatio[j]=FieldRatio[j]+c[m]*wt[j]
@@ -608,26 +608,26 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			mm=0;
 			for(k=1;k<=nw;k++)
 			{
-				for(lcv=1;lcv<=tri[k];lcv++)
+				for(lcv=1;lcv<=NumberTriangles[k];lcv++)
 				{
 					TowerCurrent[p][lcv+mm]=TowerCurrent[p][lcv+mm]+yy[(j-1)*n+mm+lcv]*DriveVoltage[p][j]*2;
 				}
-				mm=mm+tri[k];
+				mm=mm+NumberTriangles[k];
 			}
 		}
 		mm=0;
 		multiplier.Setcomplex(abs(DriveCurrent[p][reftower[p]]), atan2(DriveCurrent[p][reftower[p]].getim(), DriveCurrent[p][reftower[p]].getre())*180/pi);
-		multiplier = TowerCurrent[p][(tri[reftower[p]]+1)/2] / multiplier;
+		multiplier = TowerCurrent[p][(NumberTriangles[reftower[p]]+1)/2] / multiplier;
 		for(j=1;j<=nw;j++)
 		{
-			for(lcv=1;lcv<=tri[j];lcv++)
+			for(lcv=1;lcv<=NumberTriangles[j];lcv++)
 			{
 				PrintedTowerCurrent[p][lcv+mm] = TowerCurrent[p][lcv+mm] / multiplier;
 				temp.setre(sqrt(PrintedTowerCurrent[p][lcv+mm].getre()*PrintedTowerCurrent[p][lcv+mm].getre()+PrintedTowerCurrent[p][lcv+mm].getim()*PrintedTowerCurrent[p][lcv+mm].getim()));
 				PrintedTowerCurrent[p][lcv+mm].setim(atan2(PrintedTowerCurrent[p][lcv+mm].getim(), PrintedTowerCurrent[p][lcv+mm].getre())*180/pi);
 				PrintedTowerCurrent[p][lcv+mm].setre(temp.getre());
 			}
-			mm=mm+tri[j];
+			mm=mm+NumberTriangles[j];
 		}
 	}
 	DestroyWindow(hwndPB);
