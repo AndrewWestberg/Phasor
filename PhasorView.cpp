@@ -738,7 +738,7 @@ double Pi=4*atan(1.);
 			inc(pDC, 30);
 
 			//print HMatrix carrier
-			OutT(pDC, 60, y, "HMatrix");
+			OutT(pDC, 60, y, "HMatrix - [I] = [H] X [F]");
 			inc(pDC, 20);
 			for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 			{
@@ -753,7 +753,7 @@ double Pi=4*atan(1.);
 			inc(pDC, 30);
 
 			//print TMatrix carrier
-			OutT(pDC, 60, y, "HMatrix-inverse");
+			SSTextOut(pDC, "HMatrix-inverse - [F] = [H]^-^1 X [I]",&CRect(60,y-50,800,y), DT_LEFT);
 			inc(pDC, 20);
 			for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 			{
@@ -1319,6 +1319,179 @@ void CPhasorView::OutCs(CDC *pDC, int x, int y, Cmplx &c)
 char s[30];
 	sprintf_s(s, 30, "(%1.6f,%1.6f)", c.getre(), c.getim());
 	pDC->TextOut(x,y,s);
+}
+
+void CPhasorView::SSTextOut(CDC* pDC, CString data , CRect* drawRect, int justification)
+{
+	//Necessary initializations
+	pDC->SaveDC();
+
+	CSize sz;
+	CRect outRect(0,0,0,0);
+
+	CFont* pFont = pDC->GetCurrentFont();
+	CFont* oldFont;
+	pDC->SetTextAlign(TA_BOTTOM|TA_LEFT);
+
+	LOGFONT lf;
+	pFont->GetLogFont(&lf);
+
+	CPoint sub,sup,subofs,supofs;
+
+	// Calculate subscript/superscript size and offsets
+	sub.x=lf.lfWidth/2;
+	sup.x=lf.lfWidth/2;
+	sub.y=lf.lfHeight/3*2;
+	sup.y=lf.lfHeight/3*2;
+
+	subofs.x=lf.lfWidth/2;
+	supofs.x=lf.lfWidth/2;
+	subofs.y=lf.lfHeight/6;
+	supofs.y=lf.lfHeight/3;
+
+	lf.lfWidth=sub.x;
+	lf.lfHeight=sub.y;
+	CFont SubFont;
+	SubFont.CreateFontIndirect(&lf);
+
+	lf.lfWidth=sup.x;
+	lf.lfHeight=sup.y;
+	CFont SupFont;
+	SupFont.CreateFontIndirect(&lf);
+
+	CString temp = data;
+	TCHAR c;
+
+	// Calculate the size of the text that needs to be displayed
+	do
+	{
+		int x=0;
+		CString s = "";
+		c=' ';
+		bool bFind=true;
+
+		// Find the first "^" or "_", indicating the sub- or superscript
+		while (bFind)
+		{
+			x=data.FindOneOf("^_");
+			if (x==-1) 
+			{
+				bFind=false;
+				x=data.GetLength();
+			}
+			else if (x==data.GetLength()-1) bFind=false;
+			else if (data[x]!=data[x+1]) 
+			{
+				bFind=false; 
+				c=data[x];
+			}
+			else x++;
+			s=s+data.Left(x);
+			data.Delete(0,min(x+1,data.GetLength()));
+		}
+		sz = pDC->GetTextExtent(s);
+		outRect.right+=sz.cx;
+		if (outRect.Height()<sz.cy) outRect.top=outRect.bottom-sz.cy;
+
+		switch (c) 
+		{
+		case '^':
+			oldFont = pDC->SelectObject(&SupFont);
+			sz = pDC->GetTextExtent(data[0]);
+			outRect.right+=sz.cx+supofs.x;
+			data.Delete(0);
+			pDC->SelectObject(oldFont);
+			break;
+		case '_':
+			oldFont = pDC->SelectObject(&SubFont);
+			sz = pDC->GetTextExtent(data[0]);
+			outRect.right+=sz.cx+subofs.x;
+			data.Delete(0);
+			pDC->SelectObject(oldFont);
+			break;
+		}
+	}
+	while (c!=' ');
+
+	// Adjust text position
+	outRect.bottom+=2*subofs.y;
+	outRect.top-=2*subofs.x;
+	CPoint Origin;
+	Origin.y = drawRect->Height()/2+outRect.Height()/2+drawRect->top;
+
+	switch (justification)
+	{
+	case DT_CENTER:
+		Origin.x = drawRect->Width()/2-outRect.Width()/2+drawRect->left;
+		break;
+	case DT_LEFT:
+		Origin.x = drawRect->left;
+		break;
+	case DT_RIGHT:
+		Origin.x = drawRect->right-outRect.Width();
+	}
+
+	CPoint pnt = Origin;
+
+	data = temp;
+
+	// Draw text
+	do
+	{
+		int x=0;
+		CString s = "";
+		c=' ';
+		bool bFind=true;
+
+		// Find the first "^" or "_", indicating the sub- or superscript
+		while (bFind)
+		{
+			x=data.FindOneOf("^_");
+			if (x==-1) 
+			{
+				bFind=false;
+				x=data.GetLength();
+			}
+			else if (x==data.GetLength()-1) bFind=false;
+			else if (data[x]!=data[x+1]) 
+			{
+				bFind=false; 
+				c=data[x];
+			}
+			else x++;
+			s=s+data.Left(x);
+			data.Delete(0,min(x+1,data.GetLength()));
+		}
+		// Draw main text
+		pDC->ExtTextOut(pnt.x,pnt.y,ETO_CLIPPED,drawRect,s,NULL);
+		sz = pDC->GetTextExtent(s);
+		pnt.x+=sz.cx;
+
+		// Draw subscript or superscript
+		switch (c) 
+		{
+		case '^':
+			oldFont = pDC->SelectObject(&SupFont);
+			pDC->ExtTextOut(pnt.x+supofs.x,pnt.y-supofs.y,ETO_CLIPPED,drawRect,data[0],NULL);
+			sz = pDC->GetTextExtent(data[0]);
+			pnt.x+=sz.cx+supofs.x;
+			data.Delete(0);
+			pDC->SelectObject(oldFont);
+			break;
+		case '_':
+			oldFont = pDC->SelectObject(&SubFont);
+			pDC->ExtTextOut(pnt.x+subofs.x,pnt.y+subofs.y,ETO_CLIPPED,drawRect,data[0],NULL);
+			sz = pDC->GetTextExtent(data[0]);
+			pnt.x+=sz.cx+supofs.x;
+			data.Delete(0);
+			pDC->SelectObject(oldFont);
+			break;
+		}
+	}
+	while (c!=' ');
+
+	// Done, restoring the device context
+	pDC->RestoreDC(-1);
 }
 
 void CPhasorView::inc(CDC *pDC, int i)
