@@ -64,7 +64,8 @@ BOOL CPhasorDoc::OnNewDocument()
 	// (SDI documents will reuse this document)
 	FirstRun=FALSE;
 	m_currentView=1;
-//	m_Phasor = CPhasorType();
+	m_Phasor.Destroy();
+	m_Phasor.Initialize();
 	ReadRegistryPreferences();
 	if(m_Phasor.m_PosModulation==0 && m_Phasor.m_Safety==0 && 
 		m_Phasor.m_ImpedVariation==0)

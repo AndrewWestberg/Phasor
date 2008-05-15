@@ -143,6 +143,8 @@ public:
 	int getDatabase();
 	double getSafetyCurrent();
 	double getSafetyVoltage();
+	void Initialize();
+	void Destroy();
 	friend int Round(double x);
 };
 

@@ -21,6 +21,11 @@ long progresscount=0;
 //////////////////////////////////////////////////////////////////////
 CPhasorType::~CPhasorType()
 {
+	Destroy();
+}
+
+void CPhasorType::Destroy()
+{
 	delete [] ZMatrix;
 	delete [] TMatrix;
 	delete [] HMatrix;
@@ -30,6 +35,11 @@ CPhasorType::~CPhasorType()
 }
 
 CPhasorType::CPhasorType()
+{
+	Initialize();
+}
+
+void CPhasorType::Initialize()
 {
 int i,j,k;
 ifstream infile;
