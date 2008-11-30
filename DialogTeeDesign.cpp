@@ -1121,5 +1121,5 @@ double cur;
 
 void CDialogTeeDesign::OnHelp() 
 {
-	CDialog::WinHelp(8);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas4o4u.htm", HH_DISPLAY_TOPIC, 0);
 }

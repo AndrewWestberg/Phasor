@@ -415,5 +415,5 @@ double cur;
 
 void CDialogZeroDegPhaseDesign::OnHelp() 
 {
-	CDialog::WinHelp(10);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas67n2.htm", HH_DISPLAY_TOPIC, 0);
 }

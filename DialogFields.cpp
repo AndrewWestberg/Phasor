@@ -265,7 +265,7 @@ void CDialogFields::OnOK()
 
 void CDialogFields::OnHelp() 
 {
-	CDialog::WinHelp(4);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas3y9a.htm", HH_DISPLAY_TOPIC, 0);
 }
 
 BOOL CDialogFields::OnInitDialog()

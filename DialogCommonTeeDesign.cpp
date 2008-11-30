@@ -1238,5 +1238,5 @@ void CDialogCommonTeeDesign::OnOK()
 
 void CDialogCommonTeeDesign::OnHelp() 
 {
-	CDialog::WinHelp(11);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas8bvy.htm", HH_DISPLAY_TOPIC, 0);
 }

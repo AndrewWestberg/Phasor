@@ -2954,5 +2954,5 @@ void CDialogPhasing::OnCloseupUh()
 
 void CDialogPhasing::OnHelp() 
 {
-	CDialog::WinHelp(6);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas3y9a.htm", HH_DISPLAY_TOPIC, 0);
 }

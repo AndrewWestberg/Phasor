@@ -758,5 +758,5 @@ void CDialogPiDesign::OnOK()
 
 void CDialogPiDesign::OnHelp() 
 {
-	CDialog::WinHelp(9);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas9oha.htm", HH_DISPLAY_TOPIC, 0);
 }

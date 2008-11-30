@@ -841,5 +841,5 @@ void CDialogCommon::OnCheck84()
 
 void CDialogCommon::OnHelp() 
 {
-	CDialog::WinHelp(7);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas1zeb.htm", HH_DISPLAY_TOPIC, 0);
 }

@@ -68,7 +68,7 @@ END_MESSAGE_MAP()
 
 void CDialogCall::OnHelp() 
 {
-	CDialog::WinHelp(1);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas410u.htm", HH_DISPLAY_TOPIC, 0);
 }
 
 BOOL CDialogCall::OnInitDialog()

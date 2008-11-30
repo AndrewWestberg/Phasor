@@ -163,7 +163,7 @@ void CDialogModes::OnSetfocusModename1()
 
 void CDialogModes::OnHelp() 
 {
-	CDialog::WinHelp(3);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas9tm6.htm", HH_DISPLAY_TOPIC, 0);
 }
 
 BOOL CDialogModes::OnInitDialog()

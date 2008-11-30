@@ -344,7 +344,7 @@ BOOL CDialogTline::OnInitDialog()
 
 void CDialogTline::OnHelp() 
 {
-	CDialog::WinHelp(5);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas5icu.htm", HH_DISPLAY_TOPIC, 0);
 }
 
 void CDialogTline::OnOK() 

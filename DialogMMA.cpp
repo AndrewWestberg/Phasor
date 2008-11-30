@@ -572,7 +572,7 @@ void CDialogMMA::OnOK()
 
 void CDialogMMA::OnHelp() 
 {
-	CDialog::WinHelp(2);
+	::HtmlHelp(NULL, "Phasor.chm::/html/phas5kxa.htm", HH_DISPLAY_TOPIC, 0);
 }
 
 BOOL CDialogMMA::OnInitDialog()
