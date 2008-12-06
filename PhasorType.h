@@ -73,6 +73,7 @@ public:
 	double Spacing[9];
 	double Orientation[9];
 	double FaceWidth[9];
+	double VelocityFactor[9];
 	double TowerPower[4][9];    //first is for each mode
 	Cmplx DriveCurrent[4][9];   //first subscript is for each mode
 	Cmplx DriveImpedance[4][9]; //first subscript is for each mode

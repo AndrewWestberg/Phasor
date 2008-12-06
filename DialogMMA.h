@@ -52,6 +52,14 @@ public:
 	double	m_Spacing6;
 	double	m_Spacing7;
 	double	m_Spacing8;
+	double	m_Velocity1;
+	double	m_Velocity2;
+	double	m_Velocity3;
+	double	m_Velocity4;
+	double	m_Velocity5;
+	double	m_Velocity6;
+	double	m_Velocity7;
+	double	m_Velocity8;
 	UINT	m_Towers;
 	//}}AFX_DATA
 
@@ -80,6 +88,7 @@ private:
 	int action;
 public:
 	virtual BOOL OnInitDialog();
+	afx_msg void OnEnKillfocusEditVelocity1();
 };
 
 //{{AFX_INSERT_LOCATION}}

@@ -11,6 +11,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+#define VERSION 211;
+
 //global var link
 extern BOOL b_IsImporting;
 
@@ -113,6 +115,7 @@ int i,j,k;
 double re,im;
 	if (ar.IsStoring())
 	{
+		ar << VERSION;
 		ar << position;
 		ar << PhasorCompleted;
 		ar << m_Phasor.Modes;
@@ -261,10 +264,24 @@ double re,im;
 		{
 			ar << m_Phasor.NumberTriangles[i];
 		}
+		for(i=1;i<=8;i++)
+		{
+			ar << m_Phasor.VelocityFactor[i];
+		}
 	}
 	else
 	{
-		ar >> position;
+		int version;
+		ar >> version;
+		if(version < 211)
+		{
+			position = version;
+			version = 210;
+		}
+		else
+		{
+			ar >> position;
+		}
 		ar >> PhasorCompleted;
 		ar >> m_Phasor.Modes;
 		ar >> m_Phasor.Call;
@@ -448,6 +465,14 @@ double re,im;
 		for(i=0;i<9;i++)
 		{
 			ar >> m_Phasor.NumberTriangles[i];
+		}
+
+		if(version >= 211)
+		{
+			for(i=1;i<=8;i++)
+			{
+				ar >> m_Phasor.VelocityFactor[i];
+			}
 		}
 	}
 }
@@ -842,6 +867,14 @@ int i;
 	dlg2.m_Face6 = m_Phasor.FaceWidth[6];
 	dlg2.m_Face7 = m_Phasor.FaceWidth[7];
 	dlg2.m_Face8 = m_Phasor.FaceWidth[8];
+	dlg2.m_Velocity1 = m_Phasor.VelocityFactor[1];
+	dlg2.m_Velocity2 = m_Phasor.VelocityFactor[2];
+	dlg2.m_Velocity3 = m_Phasor.VelocityFactor[3];
+	dlg2.m_Velocity4 = m_Phasor.VelocityFactor[4];
+	dlg2.m_Velocity5 = m_Phasor.VelocityFactor[5];
+	dlg2.m_Velocity6 = m_Phasor.VelocityFactor[6];
+	dlg2.m_Velocity7 = m_Phasor.VelocityFactor[7];
+	dlg2.m_Velocity8 = m_Phasor.VelocityFactor[8];
 	dlg2.m_Towers = m_Phasor.Towers;
 	
 	i=dlg2.DoModal();
@@ -879,6 +912,14 @@ int i;
 		m_Phasor.FaceWidth[6]=dlg2.m_Face6;
 		m_Phasor.FaceWidth[7]=dlg2.m_Face7;
 		m_Phasor.FaceWidth[8]=dlg2.m_Face8;
+		m_Phasor.VelocityFactor[1]=dlg2.m_Velocity1;
+		m_Phasor.VelocityFactor[2]=dlg2.m_Velocity2;
+		m_Phasor.VelocityFactor[3]=dlg2.m_Velocity3;
+		m_Phasor.VelocityFactor[4]=dlg2.m_Velocity4;
+		m_Phasor.VelocityFactor[5]=dlg2.m_Velocity5;
+		m_Phasor.VelocityFactor[6]=dlg2.m_Velocity6;
+		m_Phasor.VelocityFactor[7]=dlg2.m_Velocity7;
+		m_Phasor.VelocityFactor[8]=dlg2.m_Velocity8;
 		if(i==IDOK)
 			return 1;
 		else

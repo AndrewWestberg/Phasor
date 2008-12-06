@@ -144,6 +144,7 @@ char str[300];
 		Spacing[i]=0;
 		Orientation[i]=0;
 		FaceWidth[i]=0;
+		VelocityFactor[i]=0.925925925925925925925925925925925;
 		for(j=0;j<=4;j++)
 			if(j!=1)
 				CommonComponents[i][j]=FALSE;
@@ -334,13 +335,16 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	int cyVScroll; //height of scroll bar arrow
 	HWND hwndPB;   //handle of progress bar
 
-	double pi,bk,rad[10],tht=0,scale=1.1,htmtr,xincr,rad2[10],xx[301],xy[301],xz[301],
+	double pi,bk,rad[10],tht=0,htmtr,xincr,rad2[10],xx[301],xy[301],xz[301],
 		tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
 		n,ifp[11],m,mm,reftower[4], progressmax, p;
-	Cmplx z[22501],volt[9],hold[82],u[151],u1,c[151], l1[14][9][9],
-		field[4][9],yy[2001], multiplier, temp;
+	Cmplx *z/*[295938]*/,volt[9],hold[82],u[545],u1,c[545], l1[14][9][9],
+		field[4][9],*yy/*[8001]*/, multiplier, temp;
+	
+	z = new Cmplx[295938];
+	yy = new Cmplx[8001];
 
 	InitCommonControls();
 	GetClientRect(hwndParent, &rcClient);
@@ -357,18 +361,16 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	for(i=1;i<=nw;i++)//begin loop 1002      ***8***
 	{
 		rad[i]=FaceWidth[i]*0.01173476;
-		tht=tht+Height[i];
 	}//end loop 1002
 
-	if(tht>700)
-		scale=tht/700*scale;
 	for(i=1;i<=nw;i++)//begin loop 10022   ***8***
 	{
-		ntri=int(Height[i]*1.08/scale+5.)/10*2-1;
+		//ntri=int(Height[i]*(1/VelocityFactor)/scale+5.)/10*2-1;
+		ntri = 2*(int((Height[i]-4.99)/10.0)+1)+1;
 		npnt=ntri*2+3;
 		tntri=tntri+ntri;
 		loadpt[i]=(ntri+1)/2+tntri-ntri;
-		htmtr=Height[i]*1.08*300/Frequency/360;
+		htmtr=Height[i]*(1/VelocityFactor[i])*300/Frequency/360;
 		xincr=htmtr/(ntri+1);
 		np=np+npnt;
 		ll[i+1]=np+1;
@@ -641,6 +643,9 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		}
 	}
 	DestroyWindow(hwndPB);
+
+	delete[] z;
+	delete[] yy;
 }//end mmadrive
 
 void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
