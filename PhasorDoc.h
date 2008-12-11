@@ -106,6 +106,9 @@ private:
 	int DoDlg10(CDialogCommonTeeDesign &dlg10, double TowerPower1, double TowerPower2, double ACU1, double ACU2, Cmplx DriveImpedance1, Cmplx DriveImpedance2, double ACUCap1[], double ACUCap2[], double ACUInd1[], double ACUInd2[], double ACUCurrent1[], double ACUCurrent2[], double ACUVoltage1[], double ACUVoltage2[], double ACUReactance1[], double ACUReactance2[], BOOL done1, BOOL done2, CString title);
 	int DoDlg11(CDialogZeroDegPhaseDesign &dlg11, double Frequency, double TowerPower, double PSCap[], double PSInd[], double PSCurrent[], double PSVoltage[], CString title, BOOL designed,int uh);
 	int position;
+
+private:
+	int DoNitroLMLogin(const char *message=NULL);
 };
 
 /////////////////////////////////////////////////////////////////////////////

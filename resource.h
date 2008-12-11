@@ -42,6 +42,7 @@
 #define IDI_FLAG                        159
 #define IDS_REG_SAMPLING                160
 #define IDD_DIALOG_ANALYSISFREQ         160
+#define IDD_DIALOG_LOGIN                162
 #define IDC_EDIT_CALL                   1000
 #define IDC_EDIT_TOWERS                 1001
 #define IDC_EDIT_FREQUENCY              1002
@@ -440,6 +441,11 @@
 #define IDC_MODEA                       1348
 #define IDC_MODEB                       1349
 #define IDC_EDIT_ANALYSIS_FREQ          1350
+#define IDC_BUTTON_REGISTER             1351
+#define IDC_EDIT_EMAIL                  1352
+#define IDC_EDIT_PASSWORD               1353
+#define IDC_EDIT_CORPID                 1354
+#define IDC_STATIC_ERROR                1355
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -458,9 +464,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        162
+#define _APS_NEXT_RESOURCE_VALUE        163
 #define _APS_NEXT_COMMAND_VALUE         32790
-#define _APS_NEXT_CONTROL_VALUE         1351
+#define _APS_NEXT_CONTROL_VALUE         1356
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

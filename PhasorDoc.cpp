@@ -4,6 +4,7 @@
 #include "Phasor.h"
 #include "PhasorDoc.h"
 #include "Properties.h"
+#include "LoginDialog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -57,6 +58,38 @@ CPhasorDoc::~CPhasorDoc()
 {
 }
 
+/**
+ * return 0 for success.  -1 for error
+ */
+int CPhasorDoc::DoNitroLMLogin(const char *message)
+{
+	int ret = validate(PHASOR_PRODUCT, PHASOR_VERSION);
+
+	if(ret != RESPONSE_OK)
+	{
+		CLoginDialog dlg;
+
+		dlg.m_Email = "";
+		dlg.m_CorpId = "";
+		if(message != NULL)
+			dlg.m_Error = message;
+
+		int ret = dlg.DoModal();
+		switch(ret)
+		{
+			case IDOK:
+				ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
+			break;
+		}
+	}
+
+	//recurse until we get either a valid signon or a cancel
+	if(ret != RESPONSE_OK)
+		ret = DoNitroLMLogin(getErrorText(ret));
+
+	return ret;
+}
+
 BOOL CPhasorDoc::OnNewDocument()
 {
 	if (!CDocument::OnNewDocument())
@@ -101,7 +134,13 @@ BOOL CPhasorDoc::OnNewDocument()
 		}
 	}
 	PLIST[0][0]=0;
-	// TODO: add one-time construction code here
+
+	//make sure we have a nitrolm license
+	int ret = DoNitroLMLogin();
+	
+	if(ret != RESPONSE_OK)
+		return FALSE;
+
 	return TRUE;
 }
 
