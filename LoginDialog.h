@@ -1,0 +1,27 @@
+#pragma once
+
+
+// CLoginDialog dialog
+
+class CLoginDialog : public CDialog
+{
+	DECLARE_DYNAMIC(CLoginDialog)
+
+public:
+	CLoginDialog(CWnd* pParent = NULL);   // standard constructor
+	virtual ~CLoginDialog();
+
+// Dialog Data
+	enum { IDD = IDD_DIALOG_LOGIN };
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	CString m_Email;
+	CString m_Password;
+	CString m_CorpId;
+	afx_msg void OnBnClickedButtonRegister();
+	CString m_Error;
+};

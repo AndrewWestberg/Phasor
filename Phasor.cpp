@@ -11,6 +11,7 @@
 #include "Splash.h"
 #include ".\phasor.h"
 #include "setdpi.h"
+#include "LoginDialog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -114,6 +115,13 @@ CString Key;
 	// The one and only window has been initialized, so show and update it.
 	m_pMainWnd->ShowWindow(SW_SHOW);
 	m_pMainWnd->UpdateWindow();
+
+	//do nitrolm checking
+	//make sure we have a nitrolm license
+	int ret = DoNitroLMLogin();
+	
+	if(ret != RESPONSE_OK)
+		return FALSE;
 	
 CDialogRunOnce dlg;
 POSITION p=pDocTemplate->GetFirstDocPosition();
@@ -125,6 +133,41 @@ POSITION p=pDocTemplate->GetFirstDocPosition();
 	}
 	return TRUE;
 }
+
+/**
+ * return 0 for success.  -1 for error
+ */
+int CPhasorApp::DoNitroLMLogin(const char *message)
+{
+	int ret = validate(PHASOR_PRODUCT, PHASOR_VERSION);
+
+	if(ret != RESPONSE_OK)
+	{
+		CLoginDialog dlg;
+		dlg.m_Email = "";
+		dlg.m_CorpId = "";
+		if(message != NULL)
+			dlg.m_Error = message;
+
+		int ret = dlg.DoModal();
+		switch(ret)
+		{
+			case IDOK:
+				ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
+			break;
+			case IDCANCEL:
+				return -1;
+			break;
+		}
+	}
+
+	//recurse until we get either a valid signon or a cancel
+	if(ret != RESPONSE_OK)
+		ret = DoNitroLMLogin(getErrorText(ret));
+
+	return ret;
+}
+
 
 /////////////////////////////////////////////////////////////////////////////
 // CAboutDlg dialog used for App About

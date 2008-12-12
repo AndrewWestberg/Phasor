@@ -41,6 +41,10 @@ public:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 	afx_msg void OnFileImportpp2();
+
+private:
+	int DoNitroLMLogin(const char *message=NULL);
+
 };
 
 
