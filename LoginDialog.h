@@ -1,5 +1,7 @@
 #pragma once
 
+#include "setdpi.h"
+
 
 // CLoginDialog dialog
 
@@ -19,9 +21,12 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
+	CSetDPI dpi;
+
 	CString m_Email;
 	CString m_Password;
 	CString m_CorpId;
 	afx_msg void OnBnClickedButtonRegister();
 	CString m_Error;
+	virtual BOOL OnInitDialog();
 };

@@ -118,10 +118,10 @@ CString Key;
 
 	//do nitrolm checking
 	//make sure we have a nitrolm license
-	int ret = DoNitroLMLogin();
-	
-	if(ret != RESPONSE_OK)
-		return FALSE;
+	//int ret = DoNitroLMLogin();
+	//
+	//if(ret != RESPONSE_OK)
+	//	return FALSE;
 	
 CDialogRunOnce dlg;
 POSITION p=pDocTemplate->GetFirstDocPosition();
@@ -149,8 +149,8 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 		if(message != NULL)
 			dlg.m_Error = message;
 
-		int ret = dlg.DoModal();
-		switch(ret)
+		int dlg_ret = dlg.DoModal();
+		switch(dlg_ret)
 		{
 			case IDOK:
 				ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);

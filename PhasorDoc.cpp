@@ -253,12 +253,14 @@ double re,im;
 					ar << m_Phasor.TMatrix[i][j][k].getim();
 				}
 		for(i=0;i<4;i++)
-			for(j=0;j<151;j++)
+			for(j=0;j<301;j++)
 			{
 				ar << m_Phasor.TowerCurrent[i][j].getre();
 				ar << m_Phasor.TowerCurrent[i][j].getim();
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getre();
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getim();
+				ar << m_Phasor.DetunedTowerCurrent[i][j].getre();
+				ar << m_Phasor.DetunedTowerCurrent[i][j].getim();
 			}
 		for(i=0;i<9;i++)
 		{
@@ -455,12 +457,17 @@ double re,im;
 					m_Phasor.TMatrix[i][j][k].Setcomplex(re,im);
 				}
 		for(i=0;i<4;i++)
-			for(j=0;j<151;j++)
+			for(j=0;j < (version < 211 ? 151 : 301); j++)
 			{
 				ar >> re; ar >> im;
 				m_Phasor.TowerCurrent[i][j].Setcomplex(re,im);
 				ar >> re; ar >> im;
 				m_Phasor.PrintedTowerCurrent[i][j].Setcomplex(re,im);
+				if(version >= 211)
+				{
+					ar >> re; ar >> im;
+					m_Phasor.DetunedTowerCurrent[i][j].Setcomplex(re,im);
+				}
 			}
 		for(i=0;i<9;i++)
 		{

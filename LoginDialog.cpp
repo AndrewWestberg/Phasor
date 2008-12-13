@@ -34,6 +34,7 @@ void CLoginDialog::DoDataExchange(CDataExchange* pDX)
 	DDV_MaxChars(pDX, m_Password, 100);
 	DDX_Text(pDX, IDC_EDIT_CORPID, m_CorpId);
 	DDV_MaxChars(pDX, m_CorpId, 100);
+	DDX_Text(pDX, IDC_STATIC_ERROR, m_Error);
 	//}}AFX_DATA_MAP
 }
 
@@ -49,4 +50,15 @@ void CLoginDialog::OnBnClickedButtonRegister()
 {
 	UpdateData(TRUE);
 	EndDialog(IDC_BUTTON_REGISTER);	
+}
+
+BOOL CLoginDialog::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+
+	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
+                  m_hWnd,IDD,96.0); // 96 is the DPI
+
+	return TRUE;  // return TRUE unless you set the focus to a control
+	// EXCEPTION: OCX Property Pages should return FALSE
 }

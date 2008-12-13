@@ -111,7 +111,7 @@
 			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Release"
+				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Release&#x0D;&#x0A;"
 			/>
 		</Configuration>
 		<Configuration
@@ -210,7 +210,7 @@
 			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug"
+				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;"
 			/>
 		</Configuration>
 	</Configurations>
@@ -772,6 +772,10 @@
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl"
 			>
+			<File
+				RelativePath=".\Cmplx.h"
+				>
+			</File>
 			<File
 				RelativePath=".\DialogAnalysisFreq.h"
 				>
