@@ -247,7 +247,7 @@ char str[300];
 	QMatrix = new Cmplx[14][9][9];
 	TowerCurrent = new Cmplx[4][301];
 	PrintedTowerCurrent = new Cmplx[4][301];
-	DetunedTowerCurrent = new Cmplx[4][301];
+	DetunedTowerCurrent = new Cmplx[301];
 
 	for(i=0;i<14;i++)
 		for(j=0;j<9;j++)
@@ -264,8 +264,11 @@ char str[300];
 		{
 			TowerCurrent[i][j].Setcomplex(0.0,0.0);
 			PrintedTowerCurrent[i][j].Setcomplex(0.0,0.0);
-			DetunedTowerCurrent[i][j].Setcomplex(0.0,0.0);
 		}
+
+	for(i=0;i<301;i++)
+		DetunedTowerCurrent[i].Setcomplex(0.0,0.0);
+
 }
 
 void CPhasorType::Lineq(int n, Cmplx z[], HWND hwndPB,BOOL progress)
@@ -386,7 +389,8 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	for(i=1;i<=nw;i++)//begin loop 10022   ***8***
 	{
 		//ntri=int(Height[i]*(1/VelocityFactor)/scale+5.)/10*2-1;
-		ntri = 2*(int((Height[i]-4.99)/10.0)+1)+1;
+		//ntri = 2*(int((Height[i]-4.99)/10.0)+1)+1;
+		ntri =(int((Height[i] + 9.999)/10.0)-1)*2+1;
 		npnt=ntri*2+3;
 		tntri=tntri+ntri;
 		loadpt[i]=(ntri+1)/2+tntri-ntri;
@@ -597,82 +601,164 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		if(!done)reftower[j]=lcv;
 	}
 
-	//calculate detuned tower currents
-	Cmplx DetunedDriveCurrent[9];
-	Cmplx DetunedDriveImpedance[9];
-	double DetunedTowerPower[9];
-	double DetunedDriveVoltage[9];
-	double d_pr;
+	if(nw > 0)
+	{
+		//calculate detuned tower currents
+		Cmplx DetunedDriveCurrent[9];
+		Cmplx DetunedDriveImpedance[9];
+		Cmplx DetunedDriveVoltage[9];
+		Cmplx DetunedTower1CurrentSave[301];
+		Cmplx temphold;
+		double DetunedTowerPower[9];
+		double d_pr;
 
-	for(j=1;j<=nw;j++)
-	{
-		DetunedDriveCurrent[j] = 0.0;
-		for(k=1;k<=nw;k++)
-			DetunedDriveCurrent[j]=DetunedDriveCurrent[j]+HMatrix[7][j][k]*(k==1 ? Cmplx(1,0) : Cmplx(0,0));
-	}
-	for(j=1;j<=nw;j++)
-		DetunedDriveCurrent[j]=DetunedDriveCurrent[j]/DetunedDriveCurrent[1];
-	pt=0.;
-	for(j=1;j<=nw;j++)
-	{
-		DetunedDriveImpedance[j]=0.;
-		for(k=1;k<=nw;k++)
-			DetunedDriveImpedance[j]=DetunedDriveImpedance[j]+DetunedDriveCurrent[k]/
-			DetunedDriveCurrent[p][j]*ZMatrix[7][j][k]/2;
-		DetunedTowerPower[j]=DetunedDriveImpedance[j].getre()*pow(abs(DetunedDriveCurrent[j]),2);
-		pt=pt+DetunedTowerPower[j];
-	}
-	d_pr=SystemPower[1]/pt;
-	for(j=1;j<=nw;j++)
-	{
-		DetunedTowerPower[j]=DetunedTowerPower[j]*d_pr;
-		drivecurrent[1][j]=abs(DetunedDriveCurrent[j]*sqrt(d_pr));// DriveCurrent * Sqrt(pr) is the actual drive current
-		/*  drivecurrent is the magnatude of the drive current */
-	}
-	for(j=1;j<=nw;j++)
-		DetunedDriveCurrent[j]=drivecurrent[1][1]*DetunedDriveCurrent[j];
 
-	for(j=1;j<=nw;j++)
-		DetunedDriveVoltage[j]=DetunedDriveCurrent[j]*DetunedDriveImpedance[j]*sqrt(d_pr);
-	for(j=1;j<=n;j++)
-		DetunedTowerCurrent[j]=0.;
-	for(j=1;j<=nw;j++)
-	{
-		mm=0;
-		for(k=1;k<=nw;k++)
+		//calculate detuned tower current for tower 1 by making 2 the reference tower
+		for(j=1;j<=nw;j++)
 		{
-			for(lcv=1;lcv<=NumberTriangles[k];lcv++)
+			DetunedDriveCurrent[j].Setcomplex(0,0);
+			for(k=1;k<=nw;k++)
+				DetunedDriveCurrent[j]=DetunedDriveCurrent[j]+HMatrix[7][j][k]*(k==2 ? Cmplx(1,0) : Cmplx(0,0));
+		}
+		temphold = DetunedDriveCurrent[2];
+		for(j=1;j<=nw;j++)
+			DetunedDriveCurrent[j]=DetunedDriveCurrent[j]/temphold;
+		pt=0.;
+		for(j=1;j<=nw;j++)
+		{
+			DetunedDriveImpedance[j].Setcomplex(0,0);
+			for(k=1;k<=nw;k++)
+				DetunedDriveImpedance[j]=DetunedDriveImpedance[j]+DetunedDriveCurrent[k]/
+				DetunedDriveCurrent[j]*ZMatrix[7][j][k]/2;
+			DetunedTowerPower[j]=DetunedDriveImpedance[j].getre()*pow(abs(DetunedDriveCurrent[j]),2);
+			pt=pt+DetunedTowerPower[j];
+		}
+		d_pr=SystemPower[1]/pt;
+		for(j=1;j<=nw;j++)
+		{
+			DetunedTowerPower[j]=DetunedTowerPower[j]*d_pr;
+			drivecurrent[1][j]=abs(DetunedDriveCurrent[j]*sqrt(d_pr));// DriveCurrent * Sqrt(pr) is the actual drive current
+			/*  drivecurrent is the magnatude of the drive current */
+		}
+		for(j=1;j<=nw;j++)
+			DetunedDriveCurrent[j]=drivecurrent[1][2]*DetunedDriveCurrent[j];
+
+		for(j=1;j<=nw;j++)
+			DetunedDriveVoltage[j]=DetunedDriveCurrent[j]*DetunedDriveImpedance[j]*sqrt(d_pr);
+		for(j=1;j<=n;j++)
+		{
+			DetunedTowerCurrent[j].Setcomplex(0,0);
+			DetunedTower1CurrentSave[j].Setcomplex(0,0);
+		}
+		for(j=1;j<=nw;j++)
+		{
+			mm=0;
+			for(k=1;k<=nw;k++)
 			{
-				DetunedTowerCurrent[lcv+mm]=DetunedTowerCurrent[lcv+mm]+yy[(j-1)*n+mm+lcv]*DetunedDriveVoltage[j]*2;
+				for(lcv=1;lcv<=NumberTriangles[k];lcv++)
+				{
+					DetunedTowerCurrent[lcv+mm]=DetunedTowerCurrent[lcv+mm]+yy[(j-1)*n+mm+lcv]*DetunedDriveVoltage[j]*2;
+				}
+				mm=mm+NumberTriangles[k];
 			}
-			mm=mm+NumberTriangles[k];
 		}
-	}
-	mm=0;
-	multiplier.Setcomplex(abs(DetunedDriveCurrent[1]), atan2(DetunedDriveCurrent[1].getim(), DetunedDriveCurrent[1].getre())*180/pi);
-	multiplier = DetunedTowerCurrent[(NumberTriangles[1]+1)/2] / multiplier;
-	for(j=1;j<=nw;j++)
-	{
-		for(lcv=1;lcv<=NumberTriangles[j];lcv++)
+		mm=0;
+		multiplier.Setcomplex(abs(DetunedDriveCurrent[2]), atan2(DetunedDriveCurrent[2].getim(), DetunedDriveCurrent[2].getre())*180/pi);
+		multiplier = DetunedTowerCurrent[(NumberTriangles[2]+1)/2+NumberTriangles[1]] / multiplier;
+		for(j=1;j<=nw;j++)
 		{
-			DetunedTowerCurrent[lcv+mm] = DetunedCurrent[lcv+mm] / multiplier;
-			temp.setre(sqrt(DetunedTowerCurrent[lcv+mm].getre()*DetunedTowerCurrent[lcv+mm].getre()+DetunedTowerCurrent[lcv+mm].getim()*DetunedTowerCurrent[lcv+mm].getim()));
-			DetunedTowerCurrent[lcv+mm].setim(atan2(DetunedTowerCurrent[lcv+mm].getim(), DetunedTowerCurrent[lcv+mm].getre())*180/pi);
-			DetunedTowerCurrent[lcv+mm].setre(temp.getre());
-		}
-		mm=mm+NumberTriangles[j];
-	}
-
-	//now do the detuned for tower 1
-	***
-
-
-
-	//DetunedDriveCurrent[1] = 0.0;
-	//for(k=1;k<=nw;k++)
-	//	DetunedDriveCurrent[1]=DetunedDriveCurrent[1]+HMatrix[7][1][k]*(k==2 ? Cmplx(1,0) : Cmplx(0,0));
-
+			for(lcv=1;lcv<=NumberTriangles[j];lcv++)
+			{
+				DetunedTowerCurrent[lcv+mm] = DetunedTowerCurrent[lcv+mm] / multiplier;
+				temp.setre(sqrt(DetunedTowerCurrent[lcv+mm].getre()*DetunedTowerCurrent[lcv+mm].getre()+DetunedTowerCurrent[lcv+mm].getim()*DetunedTowerCurrent[lcv+mm].getim()));
+				DetunedTowerCurrent[lcv+mm].setim(atan2(DetunedTowerCurrent[lcv+mm].getim(), DetunedTowerCurrent[lcv+mm].getre())*180/pi);
+				DetunedTowerCurrent[lcv+mm].setre(temp.getre());
 	
+				//save off info for tower 1
+				if(j==1)
+				{
+					DetunedTower1CurrentSave[lcv+mm] = DetunedTowerCurrent[lcv+mm];
+				}
+			}
+			mm=mm+NumberTriangles[j];
+		}
+
+		//now make tower 1 the reference and calculate detuned values for all other towers
+		for(j=0;j<9;j++)
+		{
+			DetunedDriveCurrent[j] = 0.0;
+			DetunedDriveImpedance[j] = 0.0;
+			DetunedDriveVoltage[j] = 0.0;
+		}
+
+		for(j=1;j<=nw;j++)
+		{
+			DetunedDriveCurrent[j] = 0.0;
+			for(k=1;k<=nw;k++)
+				DetunedDriveCurrent[j]=DetunedDriveCurrent[j]+HMatrix[7][j][k]*(k==1 ? Cmplx(1,0) : Cmplx(0,0));
+		}
+		temphold = DetunedDriveCurrent[1];
+		for(j=1;j<=nw;j++)
+			DetunedDriveCurrent[j]=DetunedDriveCurrent[j]/temphold;
+		pt=0.;
+		for(j=1;j<=nw;j++)
+		{
+			DetunedDriveImpedance[j]=0.;
+			for(k=1;k<=nw;k++)
+				DetunedDriveImpedance[j]=DetunedDriveImpedance[j]+DetunedDriveCurrent[k]/
+				DetunedDriveCurrent[j]*ZMatrix[7][j][k]/2;
+			DetunedTowerPower[j]=DetunedDriveImpedance[j].getre()*pow(abs(DetunedDriveCurrent[j]),2);
+			pt=pt+DetunedTowerPower[j];
+		}
+		d_pr=SystemPower[1]/pt;
+		for(j=1;j<=nw;j++)
+		{
+			DetunedTowerPower[j]=DetunedTowerPower[j]*d_pr;
+			drivecurrent[1][j]=abs(DetunedDriveCurrent[j]*sqrt(d_pr));// DriveCurrent * Sqrt(pr) is the actual drive current
+			/*  drivecurrent is the magnatude of the drive current */
+		}
+		for(j=1;j<=nw;j++)
+			DetunedDriveCurrent[j]=drivecurrent[1][1]*DetunedDriveCurrent[j];
+
+		for(j=1;j<=nw;j++)
+			DetunedDriveVoltage[j]=DetunedDriveCurrent[j]*DetunedDriveImpedance[j]*sqrt(d_pr);
+		for(j=1;j<=n;j++)
+		{
+			DetunedTowerCurrent[j]=0.;
+		}
+		for(j=1;j<=nw;j++)
+		{
+			mm=0;
+			for(k=1;k<=nw;k++)
+			{
+				for(lcv=1;lcv<=NumberTriangles[k];lcv++)
+				{
+					DetunedTowerCurrent[lcv+mm]=DetunedTowerCurrent[lcv+mm]+yy[(j-1)*n+mm+lcv]*DetunedDriveVoltage[j]*2;
+				}
+				mm=mm+NumberTriangles[k];
+			}
+		}
+		mm=0;
+		multiplier.Setcomplex(abs(DetunedDriveCurrent[1]), atan2(DetunedDriveCurrent[1].getim(), DetunedDriveCurrent[1].getre())*180/pi);
+		multiplier = DetunedTowerCurrent[(NumberTriangles[1]+1)/2] / multiplier;
+		for(j=1;j<=nw;j++)
+		{
+			for(lcv=1;lcv<=NumberTriangles[j];lcv++)
+			{
+				DetunedTowerCurrent[lcv+mm] = DetunedTowerCurrent[lcv+mm] / multiplier;
+				temp.setre(sqrt(DetunedTowerCurrent[lcv+mm].getre()*DetunedTowerCurrent[lcv+mm].getre()+DetunedTowerCurrent[lcv+mm].getim()*DetunedTowerCurrent[lcv+mm].getim()));
+				DetunedTowerCurrent[lcv+mm].setim(atan2(DetunedTowerCurrent[lcv+mm].getim(), DetunedTowerCurrent[lcv+mm].getre())*180/pi);
+				DetunedTowerCurrent[lcv+mm].setre(temp.getre());
+			}
+			mm=mm+NumberTriangles[j];
+		}
+
+		//copy the saved values for detuned tower 1 back into the right variable
+		for(lcv=1;lcv<=NumberTriangles[1];lcv++)
+			DetunedTowerCurrent[lcv] = DetunedTower1CurrentSave[lcv];
+
+	} //end nw>1
+
 
 	//calculate tower currents
 	for(p=1;p<=Modes;p++)
@@ -727,7 +813,13 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		}
 		mm=0;
 		multiplier.Setcomplex(abs(DriveCurrent[p][reftower[p]]), atan2(DriveCurrent[p][reftower[p]].getim(), DriveCurrent[p][reftower[p]].getre())*180/pi);
-		multiplier = TowerCurrent[p][(NumberTriangles[reftower[p]]+1)/2] / multiplier;
+		for(j=1;j<reftower[p];j++)
+		{
+			mm += NumberTriangles[j];
+		}
+		multiplier = TowerCurrent[p][(NumberTriangles[reftower[p]]+1)/2+mm] / multiplier;
+
+		mm=0;
 		for(j=1;j<=nw;j++)
 		{
 			for(lcv=1;lcv<=NumberTriangles[j];lcv++)

@@ -79,7 +79,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="htmlhelp.lib crypt32.lib wintrust.lib"
+				AdditionalDependencies="htmlhelp.lib crypt32.lib wintrust.lib nitrolm.lib"
 				OutputFile=".\Release/Phasor.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
