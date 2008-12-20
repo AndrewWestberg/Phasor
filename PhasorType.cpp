@@ -245,9 +245,9 @@ char str[300];
 	TMatrix = new Cmplx[14][9][9];
 	HMatrix = new Cmplx[14][9][9];
 	QMatrix = new Cmplx[14][9][9];
-	TowerCurrent = new Cmplx[4][301];
-	PrintedTowerCurrent = new Cmplx[4][301];
-	DetunedTowerCurrent = new Cmplx[301];
+	TowerCurrent = new Cmplx[4][601];
+	PrintedTowerCurrent = new Cmplx[4][601];
+	DetunedTowerCurrent = new Cmplx[601];
 
 	for(i=0;i<14;i++)
 		for(j=0;j<9;j++)
@@ -273,9 +273,10 @@ char str[300];
 
 void CPhasorType::Lineq(int n, Cmplx z[], HWND hwndPB,BOOL progress)
 {
-int la[150];
+int la[601]/*[150]*/;
 int i,m1,m,k,k1,k2,ls,j1,j,laj,j2;
 Cmplx stor,sto,st,s;
+
 	for(i=1;i<=n;i++)
 		la[i] = i;	
 	m1=0;
@@ -324,11 +325,6 @@ Cmplx stor,sto,st,s;
 			}
 		}//end loop 11
 		m1=m1+n;
-		if(progress)
-		{
-			progresscount++;
-			SendMessage(hwndPB, PBM_STEPIT, 0, 0);
-		}
 	}//end for loop 18
 	j1=0;
 	for (j=1;j<=n;j++)//begin loop 9
@@ -350,6 +346,12 @@ Cmplx stor,sto,st,s;
 		}//end while
 		j1=j1+n;
 	}//end loop 9
+
+	if(progress)
+	{
+		progresscount++;
+		SendMessage(hwndPB, PBM_STEPIT, 0, 0);
+	}
 }//end lineq
 
 void CPhasorType::MmaDrive(HWND hwndParent)
@@ -358,15 +360,15 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	int cyVScroll; //height of scroll bar arrow
 	HWND hwndPB;   //handle of progress bar
 
-	double pi,bk,rad[10],tht=0,htmtr,xincr,rad2[10],xx[301],xy[301],xz[301],
-		tx[301],ty[301],tz[301],s1,s2,s3,s4,al[301],cm,cp,px[301],py[301],pz[301],
+	double pi,bk,rad[10],tht=0,htmtr,xincr,rad2[10],xx[1201],xy[1201],xz[1201],
+		tx[1201],ty[1201],tz[1201],s1,s2,s3,s4,al[1201],cm,cp,px[1201],py[1201],pz[1201],
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
 		n,ifp[11],m,mm,reftower[4], progressmax, p;
-	Cmplx *z/*[295938]*/,volt[9],hold[82],u[545],u1,c[545], l1[14][9][9],
+	Cmplx *z/*[295938]*/,volt[9],hold[164],u[1090],u1,c[1090], l1[14][9][9],
 		field[4][9],*yy/*[8001]*/, multiplier, temp;
 	
-	z = new Cmplx[295938];
+	z = new Cmplx[350001];//[295938];
 	yy = new Cmplx[8001];
 
 	InitCommonControls();
@@ -408,7 +410,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	}//end loop 10022
 
 	progresscount=0;
-	progressmax=6*tntri+nw*379;
+	progressmax=65;
 	// set range and increment of the progress bar. 
 	SendMessage(hwndPB, PBM_SETRANGE, 0, MAKELPARAM(0,progressmax));
 	SendMessage(hwndPB, PBM_SETSTEP, (WPARAM) 1, 0);
@@ -607,7 +609,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		Cmplx DetunedDriveCurrent[9];
 		Cmplx DetunedDriveImpedance[9];
 		Cmplx DetunedDriveVoltage[9];
-		Cmplx DetunedTower1CurrentSave[301];
+		Cmplx DetunedTower1CurrentSave[601];
 		Cmplx temphold;
 		double DetunedTowerPower[9];
 		double d_pr;
@@ -845,11 +847,14 @@ void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
 {
 	int j1=1,j2=-2,j,j3,j4,j5,j6,j7,j8,j9,k4,k5,k6,k7,n9=0,
 		n2=1,n3=-2,n0=1,ns,kk,n4,nf,n5,n6,n7,n8,k1,js,jf,k;
-	Cmplx u(0.,1.),u1,u2,u3,u4,u5,u6,psi[1201];
+	Cmplx u(0.,1.),u1,u2,u3,u4,u5,u6,*psi/*[1201]*/;
 	double pi,eta=376.7307,c1,c2,s1,s2,s3,s4,bk2,bk3,aa,r2,r,rt,rt2,rh,
 		alp,ar,ai1,ai2,ai3,ai4,ba,ba2,ar2,ar3,zr,zr2,zr3,zr4,
-		h1,a0,a1,a2,a3,a4,dc[1201],t[601],tp[601];
+		h1,a0,a1,a2,a3,a4,*dc/*[1201]*/,t[2401]/*[601]*/,tp[2401]/*[601]*/;
 	
+	psi = new Cmplx[1440001];
+	dc = (double*)malloc(1440001 * sizeof(double));
+
 	pi = 4*atan(1.);
 	c1 = .125/pi;
 	c2 = 2.*c1;
@@ -1005,9 +1010,13 @@ void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
 			z[n9]=u5*u3+u6*u4;
 			j7=j7+2;
 		}//end loop 25
-		progresscount++;
-		SendMessage(hwndPB, PBM_STEPIT, 0, 0);
 	}//end loop 10
+
+	progresscount++;
+	SendMessage(hwndPB, PBM_STEPIT, 0, 0);
+
+	free(dc);
+	delete [] psi;
 }//end calz
 
 

@@ -83,8 +83,8 @@ public:
 	Cmplx (*TMatrix)[9][9];//[14][9][9];
 	Cmplx (*HMatrix)[9][9];//[14][9][9];
 	Cmplx (*QMatrix)[9][9];//[14][9][9]; //the old H-Matrix
-	Cmplx (*TowerCurrent)[301];//[4][301];
-	Cmplx (*PrintedTowerCurrent)[301];//[4][301];
+	Cmplx (*TowerCurrent)[601];//[4][301];
+	Cmplx (*PrintedTowerCurrent)[601];//[4][301];
 	Cmplx *DetunedTowerCurrent;//[301];
 	int NumberTriangles[9];
 
