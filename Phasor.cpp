@@ -12,6 +12,8 @@
 #include ".\phasor.h"
 #include "setdpi.h"
 #include "LoginDialog.h"
+#include "RegisterDialog.h"
+#include "SupportDialog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -21,6 +23,27 @@ static char THIS_FILE[] = __FILE__;
 
 //global vars
 BOOL b_IsImporting=FALSE;
+
+/* C:\Development\WestbergConsulting\Projects\Phasor\nitrolm\920ScqM1rKHUVKwm6EZ8.ser (12/15/2008 11:08:32 AM)
+   StartOffset: 00000000, EndOffset: 000000A1, Length: 000000A2 */
+
+unsigned char phasorKey[162] = {
+	0x30, 0x81, 0x9F, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 
+	0x0D, 0x01, 0x01, 0x01, 0x05, 0x00, 0x03, 0x81, 0x8D, 0x00, 0x30, 0x81, 
+	0x89, 0x02, 0x81, 0x81, 0x00, 0x85, 0x4D, 0x8E, 0x21, 0x2F, 0x97, 0x1D, 
+	0x92, 0x9F, 0x32, 0x92, 0xD7, 0x03, 0x95, 0xC4, 0x55, 0xD9, 0x90, 0x46, 
+	0x62, 0x88, 0x99, 0x20, 0xA2, 0xDC, 0x03, 0x0B, 0xF9, 0x24, 0xC9, 0xD3, 
+	0x8D, 0x7C, 0xC6, 0x0F, 0xCF, 0xB1, 0x30, 0x9B, 0x26, 0x86, 0x4B, 0xB4, 
+	0xAF, 0x91, 0x2C, 0xD5, 0x5E, 0x93, 0x65, 0xC7, 0x3F, 0x3F, 0x1E, 0x15, 
+	0x20, 0xF6, 0x52, 0x02, 0xE0, 0xB0, 0xED, 0x58, 0xB0, 0xC6, 0xB4, 0x08, 
+	0xCD, 0x3D, 0x9D, 0x92, 0x51, 0x93, 0x1A, 0xC7, 0x0A, 0x4E, 0x64, 0x2E, 
+	0xED, 0xAA, 0x59, 0x8C, 0x04, 0x34, 0x3C, 0x34, 0x52, 0xA8, 0x40, 0x2A, 
+	0x0A, 0x51, 0xB6, 0x0C, 0xB7, 0xAD, 0x85, 0xB5, 0xD0, 0x2A, 0xCE, 0x7E, 
+	0x16, 0xE5, 0xA2, 0xDC, 0xB6, 0xED, 0xA4, 0xA9, 0x1B, 0x29, 0x1A, 0xA3, 
+	0x36, 0xD9, 0x6D, 0xE1, 0x9A, 0x5B, 0x26, 0x18, 0xD4, 0x7B, 0x34, 0x03, 
+	0xE1, 0x02, 0x03, 0x01, 0x00, 0x01
+};
+
 
 /////////////////////////////////////////////////////////////////////////////
 // CPhasorApp
@@ -37,6 +60,9 @@ BEGIN_MESSAGE_MAP(CPhasorApp, CWinApp)
 	// Standard print setup command
 	ON_COMMAND(ID_FILE_PRINT_SETUP, CWinApp::OnFilePrintSetup)
 	ON_COMMAND(ID_FILE_IMPORTPP2, OnFileImportpp2)
+	ON_COMMAND(ID_FILE_RELEASELICENSE, &CPhasorApp::OnFileReleaselicense)
+	ON_COMMAND(ID_HELP_CONTACTSUPPORT, &CPhasorApp::OnHelpContactsupport)
+	ON_COMMAND(ID_HELP_CHECKFORUPDATES, &CPhasorApp::OnHelpCheckforupdates)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -118,10 +144,13 @@ CString Key;
 
 	//do nitrolm checking
 	//make sure we have a nitrolm license
-	//int ret = DoNitroLMLogin();
-	//
-	//if(ret != RESPONSE_OK)
-	//	return FALSE;
+	addProductKey(PHASOR_PRODUCT, phasorKey, 162);
+	int ret = DoNitroLMLogin();
+	
+	if(ret != RESPONSE_OK)
+	{
+		return FALSE;
+	}
 	
 CDialogRunOnce dlg;
 POSITION p=pDocTemplate->GetFirstDocPosition();
@@ -131,6 +160,10 @@ POSITION p=pDocTemplate->GetFirstDocPosition();
 		dlg.DoModal();
 		pDoc->DoProperties(); //if it is the first time running, open the property sheet for them.
 	}
+
+	//check for application updates
+	CheckForUpdates(true);
+
 	return TRUE;
 }
 
@@ -144,8 +177,14 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 	if(ret != RESPONSE_OK)
 	{
 		CLoginDialog dlg;
-		dlg.m_Email = "";
-		dlg.m_CorpId = "";
+		CString Section;
+		Section.LoadString(IDS_REG_SECTION);
+		CString Entry;
+		Entry.LoadString(IDS_REG_EMAIL);
+		dlg.m_Email=GetProfileString(Section, Entry, "");
+		Entry.LoadString(IDS_REG_CORPID);
+		dlg.m_CorpId=GetProfileString(Section, Entry, "");
+
 		if(message != NULL)
 			dlg.m_Error = message;
 
@@ -154,16 +193,50 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 		{
 			case IDOK:
 				ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
+				if(ret == RESPONSE_OK)
+				{
+					//save off e-mail and corpid for next time
+					Entry.LoadString(IDS_REG_EMAIL);
+					WriteProfileString(Section, Entry, dlg.m_Email);
+					Entry.LoadString(IDS_REG_CORPID);
+					WriteProfileString(Section, Entry, dlg.m_CorpId);
+				}
 			break;
 			case IDCANCEL:
 				return -1;
 			break;
+			case IDC_BUTTON_REGISTER:
+				//open up the user registration dialog
+				CRegisterDialog dlg1;
+				if(!dlg.m_Email.IsEmpty())
+					dlg1.m_Email = dlg.m_Email;
+				if(!dlg.m_Password.IsEmpty())
+					dlg1.m_Password = dlg.m_Password;
+				dlg_ret = dlg1.DoModal();
+				if(dlg_ret == IDCANCEL) //they clicked back to login
+					ret = -1;
+
+			break;
 		}
+	}
+	else
+	{
+		//we have a valid license.  try to push it out another 30 days
+		renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 30);
+
+		LicenseData *ld = getLicenseInfo(PHASOR_PRODUCT);
+		if(ld->daysleft < 7)
+		{
+			AfxMessageBox("You have less than 7 days remaining on this license.\nContact tech support to extend your license.", MB_ICONEXCLAMATION | MB_OK);
+		}
+		ld = freeLicenseInfo(ld);
 	}
 
 	//recurse until we get either a valid signon or a cancel
-	if(ret != RESPONSE_OK)
+	if(ret > RESPONSE_OK)
 		ret = DoNitroLMLogin(getErrorText(ret));
+	else if (ret < RESPONSE_OK)
+		ret = DoNitroLMLogin(); //they clicked back to login from reg screen
 
 	return ret;
 }
@@ -262,4 +335,103 @@ BOOL CAboutDlg::OnInitDialog()
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// EXCEPTION: OCX Property Pages should return FALSE
+}
+
+int CPhasorApp::ExitInstance()
+{
+	//shutdown the nitrolm dll gracefully
+	gracefulShutdown();
+
+	return CWinApp::ExitInstance();
+}
+
+void CPhasorApp::OnFileReleaselicense()
+{
+	int ret = AfxMessageBox("Releasing this license allows you to re-use it on another computer.\nDo you want to schedule this license to be released at midnight tonight?", MB_ICONEXCLAMATION | MB_YESNO);
+	if(ret == IDYES)
+	{
+		ret = releaseLicense(PHASOR_PRODUCT, PHASOR_VERSION, FALSE);
+		if(ret == RESPONSE_RELEASED)
+		{
+			ret = AfxMessageBox("License has been scheduled for Release.  The application will now close.", MB_ICONEXCLAMATION | MB_OK);
+		
+			//shutdown the nitrolm dll gracefully
+			gracefulShutdown();
+			ExitProcess(0);
+		}
+		else
+		{
+			CString msg = CString("Release Failed - ") + CString(getErrorText(ret));
+			AfxMessageBox(msg);
+		}
+
+	}
+}
+
+void CPhasorApp::OnHelpContactsupport()
+{
+	//show the dialog
+	CSupportDialog dlg;
+	dlg.DoModal();
+}
+
+void CPhasorApp::OnHelpCheckforupdates()
+{
+	CheckForUpdates(false);
+}
+
+void CPhasorApp::CheckForUpdates(bool trayOnly)
+{
+	STARTUPINFO si;
+    PROCESS_INFORMATION pi;
+
+    ZeroMemory( &si, sizeof(si) );
+    si.cb = sizeof(si);
+    ZeroMemory( &pi, sizeof(pi) );
+
+	if(trayOnly)
+	{
+		// Start the child process. 
+		if( !CreateProcess( NULL,   // No module name 
+			"PhasorProfessionalUpdate.exe /Tray",
+			NULL,           // Process handle not inheritable
+			NULL,           // Thread handle not inheritable
+			FALSE,          // Set handle inheritance to FALSE
+			0,              // No creation flags
+			NULL,           // Use parent's environment block
+			NULL,           // Use parent's starting directory 
+			&si,            // Pointer to STARTUPINFO structure
+			&pi )           // Pointer to PROCESS_INFORMATION structure
+		) 
+		{
+			AfxMessageBox("Couldn't run PhasorProfessionalUpdate.exe.  Try to execute manually.", MB_ICONERROR);
+			return;
+		}
+	}
+	else
+	{
+		// Start the child process. 
+		if( !CreateProcess( NULL,   // No module name 
+			"PhasorProfessionalUpdate.exe",
+			NULL,           // Process handle not inheritable
+			NULL,           // Thread handle not inheritable
+			FALSE,          // Set handle inheritance to FALSE
+			0,              // No creation flags
+			NULL,           // Use parent's environment block
+			NULL,           // Use parent's starting directory 
+			&si,            // Pointer to STARTUPINFO structure
+			&pi )           // Pointer to PROCESS_INFORMATION structure
+		) 
+		{
+			AfxMessageBox("Couldn't run PhasorProfessionalUpdate.exe.  Try to execute manually.", MB_ICONERROR);
+			return;
+		}
+	}
+
+    // Wait until child process exits.
+    //WaitForSingleObject( pi.hProcess, INFINITE );
+
+    // Close process and thread handles. 
+    CloseHandle( pi.hProcess );
+    CloseHandle( pi.hThread );
 }

@@ -714,6 +714,10 @@
 				</FileConfiguration>
 			</File>
 			<File
+				RelativePath=".\RegisterDialog.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\setdpi.cpp"
 				>
 			</File>
@@ -766,6 +770,10 @@
 						BrowseInformation="1"
 					/>
 				</FileConfiguration>
+			</File>
+			<File
+				RelativePath=".\SupportDialog.cpp"
+				>
 			</File>
 		</Filter>
 		<Filter
@@ -865,6 +873,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\RegisterDialog.h"
+				>
+			</File>
+			<File
 				RelativePath="Resource.h"
 				>
 			</File>
@@ -878,6 +890,10 @@
 			</File>
 			<File
 				RelativePath="StdAfx.h"
+				>
+			</File>
+			<File
+				RelativePath=".\SupportDialog.h"
 				>
 			</File>
 			<Filter

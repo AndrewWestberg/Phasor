@@ -23,6 +23,8 @@
 #define IDS_REG_SAFETY                  120
 #define IDS_REG_TLINES                  123
 #define IDS_REG_SECTION                 124
+#define IDS_REG_EMAIL                   125
+#define IDS_REG_CORPID                  126
 #define IDR_MAINFRAME                   128
 #define IDR_PHASORTYPE                  129
 #define IDS_REG_KEY                     129
@@ -43,6 +45,8 @@
 #define IDS_REG_SAMPLING                160
 #define IDD_DIALOG_ANALYSISFREQ         160
 #define IDD_DIALOG_LOGIN                162
+#define IDD_DIALOG_REGISTER             163
+#define IDD_DIALOG_SUPPORT              164
 #define IDC_EDIT_CALL                   1000
 #define IDC_EDIT_TOWERS                 1001
 #define IDC_EDIT_FREQUENCY              1002
@@ -444,8 +448,23 @@
 #define IDC_BUTTON_REGISTER             1351
 #define IDC_EDIT_EMAIL                  1352
 #define IDC_EDIT_PASSWORD               1353
+#define IDC_EDIT_LASTNAME               1353
 #define IDC_EDIT_CORPID                 1354
+#define IDC_EDIT_FIRSTNAME              1354
 #define IDC_STATIC_ERROR                1355
+#define IDC_EDIT_PWD                    1355
+#define IDC_EDIT_PHONE                  1356
+#define IDC_EDIT_ADDRESS2               1357
+#define IDC_EDIT_SUBJECT                1357
+#define IDC_EDIT_ADDRESS1               1358
+#define IDC_EDIT_MESSAGE                1358
+#define IDC_EDIT_CITY                   1359
+#define IDC_BUTTON_SEND                 1359
+#define IDC_EDIT_ZIP                    1360
+#define IDC_BUTTON1                     1360
+#define IDC_EDIT_STATE                  1361
+#define IDC_EDIT_COMPANY                1362
+#define IDC_EDIT_COUNTRY                1363
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -458,15 +477,18 @@
 #define ID_PLIST                        32785
 #define ID_SAVE_METAFILE                32786
 #define ID_FILE_IMPORTPP2               32787
+#define ID_FILE_RELEASELICENSE          32790
+#define ID_HELP_CONTACTSUPPORT          32791
+#define ID_HELP_CHECKFORUPDATES         32792
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        163
-#define _APS_NEXT_COMMAND_VALUE         32790
-#define _APS_NEXT_CONTROL_VALUE         1356
+#define _APS_NEXT_RESOURCE_VALUE        165
+#define _APS_NEXT_COMMAND_VALUE         32793
+#define _APS_NEXT_CONTROL_VALUE         1361
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

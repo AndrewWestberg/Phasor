@@ -45,6 +45,13 @@ public:
 private:
 	int DoNitroLMLogin(const char *message=NULL);
 
+public:
+	virtual int ExitInstance();
+	afx_msg void OnFileReleaselicense();
+	afx_msg void OnHelpContactsupport();
+	afx_msg void OnHelpCheckforupdates();
+private:
+	void CheckForUpdates(bool trayOnly);
 };
 
 

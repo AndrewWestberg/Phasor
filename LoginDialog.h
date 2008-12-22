@@ -29,4 +29,5 @@ public:
 	afx_msg void OnBnClickedButtonRegister();
 	CString m_Error;
 	virtual BOOL OnInitDialog();
+	afx_msg void OnBnClickedButton1();
 };

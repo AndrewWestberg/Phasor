@@ -130,6 +130,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
         MENUITEM SEPARATOR
+        MENUITEM "Release License",             ID_FILE_RELEASELICENSE
         MENUITEM "E&xit",                       ID_APP_EXIT
     END
     POPUP "&Edit"
@@ -166,6 +167,8 @@ BEGIN
     POPUP "&Help"
     BEGIN
         MENUITEM "&Help Topics",                ID_HELP_FINDER
+        MENUITEM "Contact Support",             ID_HELP_CONTACTSUPPORT
+        MENUITEM "Check for Updates",           ID_HELP_CHECKFORUPDATES
         MENUITEM SEPARATOR
         MENUITEM "&About Phasor...",            ID_APP_ABOUT
     END
@@ -212,7 +215,7 @@ FONT 8, "Microsoft Sans Serif", 0, 0, 0x1
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
     LTEXT           "Phasor Professional 2.11",IDC_STATIC,40,10,119,8,SS_NOPREFIX
-    LTEXT           "Copyright (C) 1999-2006",IDC_STATIC,40,25,119,8
+    LTEXT           "Copyright (C) 1999-2008",IDC_STATIC,40,25,119,8
     DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
 END
 
@@ -916,11 +919,11 @@ END
 
 IDD_DIALOG_RUNONCE DIALOGEX 0, 0, 248, 122
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Welcome to Phasor Professional 2.0"
+CAPTION "Welcome to Phasor Professional 2.1.1"
 FONT 8, "Microsoft Sans Serif", 0, 0, 0x0
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,98,101,50,14
-    LTEXT           "Welcome to Phasor Professional 2.1, the complete solution to AM phasor design.",IDC_STATIC,47,19,179,23
+    LTEXT           "Welcome to Phasor Professional 2.1.1, the complete solution to AM phasor design.",IDC_STATIC,47,19,179,23
     LTEXT           "Since this is the first time Phasor is being run, the properties sheet will be opened so you can customize Phasor Professional.  Most items have been preset to acceptible settings.",IDC_STATIC,47,49,179,33
     ICON            IDR_MAINFRAME,IDC_STATIC,20,19,20,20
 END
@@ -936,21 +939,68 @@ BEGIN
     PUSHBUTTON      "Cancel",IDCANCEL,7,50,50,14
 END
 
-IDD_DIALOG_LOGIN DIALOGEX 0, 0, 203, 108
+IDD_DIALOG_LOGIN DIALOGEX 0, 0, 231, 105
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
 CAPTION "Login"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    EDITTEXT        IDC_EDIT_EMAIL,56,15,128,14,ES_AUTOHSCROLL
-    EDITTEXT        IDC_EDIT_PASSWORD,56,33,128,14,ES_PASSWORD | ES_AUTOHSCROLL
-    EDITTEXT        IDC_EDIT_CORPID,56,51,128,14,ES_PASSWORD | ES_AUTOHSCROLL
-    DEFPUSHBUTTON   "Submit",IDOK,146,87,50,14
-    PUSHBUTTON      "New User",IDC_BUTTON_REGISTER,7,87,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,92,87,50,14
+    EDITTEXT        IDC_EDIT_EMAIL,56,15,168,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PASSWORD,56,33,168,14,ES_PASSWORD | ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_CORPID,56,51,168,14,ES_PASSWORD | ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Submit",IDOK,174,84,50,14
+    PUSHBUTTON      "New User",IDC_BUTTON_REGISTER,7,84,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,122,84,50,14
     LTEXT           "Email:",IDC_STATIC,30,18,22,8
     LTEXT           "Password:",IDC_STATIC,17,36,35,8
     LTEXT           "Corporate Id:",IDC_STATIC,7,54,45,8
-    CTEXT           "",IDC_STATIC_ERROR,7,72,189,8
+    CTEXT           "",IDC_STATIC_ERROR,7,71,217,8
+    PUSHBUTTON      "Tech Support",IDC_BUTTON1,59,84,50,14
+END
+
+IDD_DIALOG_REGISTER DIALOGEX 0, 0, 195, 213
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
+CAPTION "User Registration"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_EDIT_EMAIL,65,7,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PWD,65,22,123,14,ES_PASSWORD | ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_FIRSTNAME,65,37,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_LASTNAME,65,52,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PHONE,65,67,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ADDRESS1,65,82,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ADDRESS2,65,97,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_CITY,65,112,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_STATE,65,127,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_ZIP,65,142,123,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COUNTRY,65,157,123,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Submit",IDOK,138,192,50,14
+    PUSHBUTTON      "Back to Login",IDCANCEL,7,192,50,14
+    LTEXT           "Email:",IDC_STATIC,40,10,22,8
+    LTEXT           "Password:",IDC_STATIC,27,25,35,8
+    LTEXT           "Firstname:",IDC_STATIC,26,40,36,8
+    LTEXT           "Lastname:",IDC_STATIC,27,55,35,8
+    LTEXT           "Phone:",IDC_STATIC,38,70,24,8
+    LTEXT           "Address Line 1:",IDC_STATIC,10,85,52,8
+    LTEXT           "Address Line 2:",IDC_STATIC,10,100,52,8
+    LTEXT           "City:",IDC_STATIC,46,115,16,8
+    LTEXT           "State:",IDC_STATIC,41,130,21,8
+    LTEXT           "Zip:",IDC_STATIC,48,145,14,8
+    EDITTEXT        IDC_EDIT_COMPANY,65,172,123,14,ES_AUTOHSCROLL
+    LTEXT           "Company Name:",IDC_STATIC,7,175,55,8
+    LTEXT           "Country:",IDC_STATIC,33,160,29,8
+END
+
+IDD_DIALOG_SUPPORT DIALOGEX 0, 0, 191, 153
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Contact Support"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_EDIT_SUBJECT,7,16,177,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_MESSAGE,7,43,177,84,ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "Cancel",IDCANCEL,7,132,50,14
+    LTEXT           "Subject:",IDC_STATIC,7,7,28,8
+    LTEXT           "Message:",IDC_STATIC,7,33,32,8
+    PUSHBUTTON      "Send",IDC_BUTTON_SEND,134,132,50,14
 END
 
 
@@ -960,8 +1010,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 2,1,1,0
+ PRODUCTVERSION 2,1,1,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -977,13 +1027,13 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Westberg Consulting"
-            VALUE "FileDescription", "Phasor MFC Application"
-            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "FileDescription", "Phasor Professional"
+            VALUE "FileVersion", "2, 1, 1, 0"
             VALUE "InternalName", "Phasor"
-            VALUE "LegalCopyright", "Copyright (C) 1999"
+            VALUE "LegalCopyright", "Copyright (C) 1999-2008"
             VALUE "OriginalFilename", "Phasor.EXE"
             VALUE "ProductName", "Phasor Application"
-            VALUE "ProductVersion", "1, 0, 0, 1"
+            VALUE "ProductVersion", "2, 1, 1, 0"
         END
     END
     BLOCK "VarFileInfo"
@@ -1141,9 +1191,25 @@ BEGIN
     IDD_DIALOG_LOGIN, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 196
+        RIGHTMARGIN, 224
         TOPMARGIN, 7
-        BOTTOMMARGIN, 101
+        BOTTOMMARGIN, 98
+    END
+
+    IDD_DIALOG_REGISTER, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 188
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 206
+    END
+
+    IDD_DIALOG_SUPPORT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 184
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 146
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -1817,6 +1883,8 @@ BEGIN
     IDS_REG_SAFETY          "Safety"
     IDS_REG_TLINES          "TLines"
     IDS_REG_SECTION         "Settings"
+    IDS_REG_EMAIL           "Email"
+    IDS_REG_CORPID          "CorpId"
 END
 
 STRINGTABLE 
