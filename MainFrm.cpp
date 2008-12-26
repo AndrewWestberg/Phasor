@@ -335,6 +335,17 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	//validate the nitrolm dll
 	char outmessage[512];
+	char inputDir[512];
+	int len = GetModuleFileName(NULL, inputDir, 512);
+	for(int i=len-1;i>=0;i--)
+	{
+		if(inputDir[i] == '\\')
+		{
+			inputDir[i] = 0;
+			break;
+		}
+	}
+	BOOL worked = SetCurrentDirectory(inputDir);
 	int success = VerifyEmbeddedSignature(L"nitrolm.dll", outmessage);
 	if(success)
 		int success = VerifyCertificate(L"nitrolm.dll", outmessage);
