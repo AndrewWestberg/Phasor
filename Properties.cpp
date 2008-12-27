@@ -39,6 +39,7 @@ BEGIN_MESSAGE_MAP(CPhasorProperties, CPropertySheet)
 	//{{AFX_MSG_MAP(CPhasorProperties)
 		// NOTE - the ClassWizard will add and remove mapping macros here.
 	//}}AFX_MSG_MAP
+	ON_COMMAND(ID_HELP, &CPhasorProperties::OnHelp)
 END_MESSAGE_MAP()
 
 
@@ -46,3 +47,23 @@ END_MESSAGE_MAP()
 // CPhasorProperties message handlers
 
 
+
+void CPhasorProperties::OnHelp()
+{
+	int pageIndex = GetActiveIndex();
+	switch(pageIndex)
+	{
+		case 0:
+			//display design help
+			::HtmlHelp(NULL, "Phasor.chm::/html/phas8nqm.htm", HH_DISPLAY_TOPIC, 0);
+		break;
+		case 1:
+			//display accessories help
+			::HtmlHelp(NULL, "Phasor.chm::/html/phas122b.htm", HH_DISPLAY_TOPIC, 0);
+		break;
+		case 2:
+			//display power div help
+			::HtmlHelp(NULL, "Phasor.chm::/html/phas8bw3.htm", HH_DISPLAY_TOPIC, 0);
+		break;
+	}
+}

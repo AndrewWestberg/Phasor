@@ -426,7 +426,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		m=m+NumberTriangles[j];
 	}
 
-	//this is where we will loop through three times
+	//this is where we will loop through thirteen times
 	for(p=1;p<14;p++)
 	{
 		//evaluate at +-30kHz
