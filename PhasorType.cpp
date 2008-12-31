@@ -360,7 +360,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	int cyVScroll; //height of scroll bar arrow
 	HWND hwndPB;   //handle of progress bar
 
-	double pi,bk,rad[10],tht=0,htmtr,xincr,rad2[10],xx[1201],xy[1201],xz[1201],
+	double pi,bk,rad[10][72],tht=0,htmtr,xincr,rad2[10][72],xx[1201],xy[1201],xz[1201],
 		tx[1201],ty[1201],tz[1201],s1,s2,s3,s4,al[1201],cm,cp,px[1201],py[1201],pz[1201],
 		wt[9],highmag,pt,pr[4],drivecurrent[4][9];
 	int nw,nr,ll[10],lr[10],l[10],i,j,k,lcv,ntri,npnt,tntri=0,loadpt[9],np=0,nl=0,nf,j1,j2,j3,n1,
@@ -383,10 +383,6 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 	pi=4*atan(1.);
 	nr=nw=Towers;
 	ll[1]=lr[1]=1;
-	for(i=1;i<=nw;i++)//begin loop 1002      ***8***
-	{
-		rad[i]=FaceWidth[i]*0.01173476;
-	}//end loop 1002
 
 	for(i=1;i<=nw;i++)//begin loop 10022   ***8***
 	{
@@ -407,6 +403,12 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 			py[np-npnt+j]=Spacing[i]*300/Frequency/360*cos(pi/180*Orientation[i]);
 			pz[np-npnt+j]=htmtr-(j-1)*xincr;
 		}//end 1005
+
+		for(j=1;j<=ntri;j++)
+		{
+			rad[i][j]=FaceWidth[i]*0.01173476;
+			rad2[i][j]=rad[i][j]*rad[i][j];
+		}
 	}//end loop 10022
 
 	progresscount=0;
@@ -433,8 +435,6 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		bk=pi*(Frequency+((p-7)*0.005))/150;
 		lr[nr+1]=2000;
 		ll[nw+1]=2000;
-		for(i=1;i<=nr;i++)//loop 46       ---p*nr---
-			rad2[i]=rad[i]*rad[i];
 		j1=1;
 		j2=2;
 		n1=0;
@@ -841,7 +841,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 }//end mmadrive
 
 void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
-					   double tp[],*/double bk,int lr[],double rad2[],
+					   double tp[],*/double bk,int lr[],double rad2[10][72],
 					   double xx[],double xy[],double xz[],double tx[],
 					   double ty[],double tz[],Cmplx z[], HWND hwndPB)
 {
@@ -890,6 +890,9 @@ void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
 	u4=-1*u/bk*eta;
 	bk2=bk*bk/2;
 	bk3=bk2*bk/3;
+
+	int tri_ctr = 1;
+	int twr_ctr = 1;
 	for (ns=1;ns<=n;ns++)//begin loop 10
 	{
 		if (ns==l[n2])
@@ -912,11 +915,20 @@ void CPhasorType::Calz(int n,int n1,int l[],double al[],/*double t[],
 				psi[n4]=psi[n6];
 			}//end loop 14
 		}
+
 		if(n3+1==lr[n0])
 		{
-			aa=rad2[n0];
+			if(n0 > 1) //don't reset for the first tower since it was reset above
+			{
+				tri_ctr=1;
+				twr_ctr++;
+			}
 			n0++;
 		}
+
+		aa=rad2[twr_ctr][tri_ctr];
+		tri_ctr++;
+
 		for (k=kk;k<5;k++)//begin loop 15
 		{
 			n7=n3+k;

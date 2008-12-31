@@ -28,6 +28,14 @@ public:
 	double	m_Face6;
 	double	m_Face7;
 	double	m_Face8;
+	double	m_TopFace1;
+	double	m_TopFace2;
+	double	m_TopFace3;
+	double	m_TopFace4;
+	double	m_TopFace5;
+	double	m_TopFace6;
+	double	m_TopFace7;
+	double	m_TopFace8;
 	double	m_Height1;
 	double	m_Height2;
 	double	m_Height3;

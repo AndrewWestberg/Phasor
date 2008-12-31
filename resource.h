@@ -58,6 +58,7 @@
 #define IDC_EDIT_SPACING2               1008
 #define IDC_EDIT_ORIENTATION2           1009
 #define IDC_EDIT_FACE2                  1010
+#define IDC_EDIT_TOPFACE1               1011
 #define IDC_STATIC2                     1012
 #define IDC_STATIC3                     1013
 #define IDC_STATIC4                     1014
@@ -90,10 +91,17 @@
 #define IDC_EDIT_ORIENTATION8           1041
 #define IDC_EDIT_FACE8                  1042
 #define IDC_STATIC8                     1043
+#define IDC_EDIT_TOPFACE2               1044
 #define IDPREV                          1045
+#define IDC_EDIT_TOPFACE3               1052
+#define IDC_EDIT_TOPFACE4               1053
+#define IDC_EDIT_TOPFACE5               1054
 #define IDC_RADIO1                      1055
+#define IDC_EDIT_TOPFACE6               1055
 #define IDC_RADIO2                      1056
+#define IDC_EDIT_TOPFACE7               1056
 #define IDC_RADIO3                      1057
+#define IDC_EDIT_TOPFACE8               1057
 #define IDC_MODENAME1                   1058
 #define IDC_MODENAME2                   1059
 #define IDC_MODENAME3                   1060

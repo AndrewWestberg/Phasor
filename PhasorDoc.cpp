@@ -129,6 +129,7 @@ double re,im;
 			ar << m_Phasor.Spacing[i];
 			ar << m_Phasor.Orientation[i];
 			ar << m_Phasor.FaceWidth[i];
+			ar << m_Phasor.TopFaceWidth[i];
 			for(j=1;j<=4;j++)
 				ar << m_Phasor.CommonComponents[i][j];
 		}
@@ -301,6 +302,15 @@ double re,im;
 			ar >> m_Phasor.Spacing[i];
 			ar >> m_Phasor.Orientation[i];
 			ar >> m_Phasor.FaceWidth[i];
+			if(version > 210)
+			{
+				ar >> m_Phasor.TopFaceWidth[i];
+			}
+			else
+			{
+				m_Phasor.TopFaceWidth[i] = m_Phasor.FaceWidth[i];
+			}
+
 			for(j=1;j<=4;j++)
 				ar >> m_Phasor.CommonComponents[i][j];
 		}
@@ -886,6 +896,14 @@ int i;
 	dlg2.m_Face6 = m_Phasor.FaceWidth[6];
 	dlg2.m_Face7 = m_Phasor.FaceWidth[7];
 	dlg2.m_Face8 = m_Phasor.FaceWidth[8];
+	dlg2.m_TopFace1 = m_Phasor.TopFaceWidth[1];
+	dlg2.m_TopFace2 = m_Phasor.TopFaceWidth[2];
+	dlg2.m_TopFace3 = m_Phasor.TopFaceWidth[3];
+	dlg2.m_TopFace4 = m_Phasor.TopFaceWidth[4];
+	dlg2.m_TopFace5 = m_Phasor.TopFaceWidth[5];
+	dlg2.m_TopFace6 = m_Phasor.TopFaceWidth[6];
+	dlg2.m_TopFace7 = m_Phasor.TopFaceWidth[7];
+	dlg2.m_TopFace8 = m_Phasor.TopFaceWidth[8];
 	dlg2.m_Velocity1 = m_Phasor.VelocityFactor[1];
 	dlg2.m_Velocity2 = m_Phasor.VelocityFactor[2];
 	dlg2.m_Velocity3 = m_Phasor.VelocityFactor[3];
@@ -931,6 +949,14 @@ int i;
 		m_Phasor.FaceWidth[6]=dlg2.m_Face6;
 		m_Phasor.FaceWidth[7]=dlg2.m_Face7;
 		m_Phasor.FaceWidth[8]=dlg2.m_Face8;
+		m_Phasor.TopFaceWidth[1]=dlg2.m_TopFace1;
+		m_Phasor.TopFaceWidth[2]=dlg2.m_TopFace2;
+		m_Phasor.TopFaceWidth[3]=dlg2.m_TopFace3;
+		m_Phasor.TopFaceWidth[4]=dlg2.m_TopFace4;
+		m_Phasor.TopFaceWidth[5]=dlg2.m_TopFace5;
+		m_Phasor.TopFaceWidth[6]=dlg2.m_TopFace6;
+		m_Phasor.TopFaceWidth[7]=dlg2.m_TopFace7;
+		m_Phasor.TopFaceWidth[8]=dlg2.m_TopFace8;
 		m_Phasor.VelocityFactor[1]=dlg2.m_Velocity1;
 		m_Phasor.VelocityFactor[2]=dlg2.m_Velocity2;
 		m_Phasor.VelocityFactor[3]=dlg2.m_Velocity3;

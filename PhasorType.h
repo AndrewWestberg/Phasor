@@ -15,7 +15,7 @@
 class CPhasorType  
 {
 private:
-	void Calz(int n,int n1,int l[],double al[],double bk,int lr[],double rad2[],
+	void Calz(int n,int n1,int l[],double al[],double bk,int lr[],double rad2[10][72],
 					   double xx[],double xy[],double xz[],double tx[],
 					   double ty[],double tz[],Cmplx z[], HWND hwndPB);
 	void Lineq(int n, Cmplx z[], HWND hwndPB,BOOL progress=TRUE);
@@ -73,6 +73,7 @@ public:
 	double Spacing[9];
 	double Orientation[9];
 	double FaceWidth[9];
+	double TopFaceWidth[9];
 	double VelocityFactor[9];
 	double TowerPower[4][9];    //first is for each mode
 	Cmplx DriveCurrent[4][9];   //first subscript is for each mode

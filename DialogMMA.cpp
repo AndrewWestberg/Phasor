@@ -28,6 +28,14 @@ CDialogMMA::CDialogMMA(CWnd* pParent /*=NULL*/)
 	m_Face6 = 0.0;
 	m_Face7 = 0.0;
 	m_Face8 = 0.0;
+	m_TopFace1 = 0.0;
+	m_TopFace2 = 0.0;
+	m_TopFace3 = 0.0;
+	m_TopFace4 = 0.0;
+	m_TopFace5 = 0.0;
+	m_TopFace6 = 0.0;
+	m_TopFace7 = 0.0;
+	m_TopFace8 = 0.0;
 	m_Height1 = 0.0;
 	m_Height2 = 0.0;
 	m_Height3 = 0.0;
@@ -78,6 +86,14 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 	DDX_Text(pDX, IDC_EDIT_FACE6, m_Face6);
 	DDX_Text(pDX, IDC_EDIT_FACE7, m_Face7);
 	DDX_Text(pDX, IDC_EDIT_FACE8, m_Face8);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE1, m_TopFace1);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE2, m_TopFace2);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE3, m_TopFace3);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE4, m_TopFace4);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE5, m_TopFace5);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE6, m_TopFace6);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE7, m_TopFace7);
+	DDX_Text(pDX, IDC_EDIT_TOPFACE8, m_TopFace8);
 	DDX_Text(pDX, IDC_EDIT_HEIGHT1, m_Height1);
 	DDX_Text(pDX, IDC_EDIT_HEIGHT2, m_Height2);
 	DDX_Text(pDX, IDC_EDIT_HEIGHT3, m_Height3);
@@ -123,6 +139,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 		DDV_MinMaxDouble(pDX, m_Orientation1, -360., 360.);
 		DDX_Text(pDX, IDC_EDIT_FACE1, m_Face1);
 		DDV_MinMaxDouble(pDX, m_Face1, .01, 200.);
+		DDX_Text(pDX, IDC_EDIT_TOPFACE1, m_TopFace1);
+		DDV_MinMaxDouble(pDX, m_TopFace1, .01, 200.);
 		DDX_Text(pDX, IDC_EDIT_VELOCITY1, m_Velocity1);
 		DDV_MinMaxDouble(pDX, m_Velocity1, .75, 1.34);
 		
@@ -136,6 +154,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation2, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE2, m_Face2);
 			DDV_MinMaxDouble(pDX, m_Face2, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE2, m_TopFace2);
+			DDV_MinMaxDouble(pDX, m_TopFace2, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY2, m_Velocity2);
 			DDV_MinMaxDouble(pDX, m_Velocity2, .75, 1.34);
 		}//end validate tower 2
@@ -149,6 +169,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation3, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE3, m_Face3);
 			DDV_MinMaxDouble(pDX, m_Face3, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE3, m_TopFace3);
+			DDV_MinMaxDouble(pDX, m_TopFace3, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY3, m_Velocity3);
 			DDV_MinMaxDouble(pDX, m_Velocity3, .75, 1.34);
 		}//end validate tower 3
@@ -162,6 +184,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation4, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE4, m_Face4);
 			DDV_MinMaxDouble(pDX, m_Face4, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE4, m_TopFace4);
+			DDV_MinMaxDouble(pDX, m_TopFace4, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY4, m_Velocity4);
 			DDV_MinMaxDouble(pDX, m_Velocity4, .75, 1.34);
 		}//end validate tower 4
@@ -175,6 +199,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation5, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE5, m_Face5);
 			DDV_MinMaxDouble(pDX, m_Face5, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE5, m_TopFace5);
+			DDV_MinMaxDouble(pDX, m_TopFace5, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY5, m_Velocity5);
 			DDV_MinMaxDouble(pDX, m_Velocity5, .75, 1.34);
 		}//end validate tower 5
@@ -188,6 +214,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation6, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE6, m_Face6);
 			DDV_MinMaxDouble(pDX, m_Face6, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE6, m_TopFace6);
+			DDV_MinMaxDouble(pDX, m_TopFace6, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY6, m_Velocity6);
 			DDV_MinMaxDouble(pDX, m_Velocity6, .75, 1.34);
 		}//end validate tower 6
@@ -201,6 +229,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation7, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE7, m_Face7);
 			DDV_MinMaxDouble(pDX, m_Face7, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE7, m_TopFace7);
+			DDV_MinMaxDouble(pDX, m_TopFace7, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY7, m_Velocity7);
 			DDV_MinMaxDouble(pDX, m_Velocity7, .75, 1.34);
 		}//end validate tower 7
@@ -214,6 +244,8 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDV_MinMaxDouble(pDX, m_Orientation8, -360., 360.);
 			DDX_Text(pDX, IDC_EDIT_FACE8, m_Face8);
 			DDV_MinMaxDouble(pDX, m_Face8, .01, 200.);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE8, m_TopFace8);
+			DDV_MinMaxDouble(pDX, m_TopFace8, .01, 200.);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY8, m_Velocity8);
 			DDV_MinMaxDouble(pDX, m_Velocity8, .75, 1.34);
 		}//end validate tower 8
