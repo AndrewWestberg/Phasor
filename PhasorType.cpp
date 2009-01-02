@@ -145,6 +145,7 @@ char str[300];
 		Spacing[i]=0;
 		Orientation[i]=0;
 		FaceWidth[i]=0;
+		TopFaceWidth[i]=0;
 		VelocityFactor[i]=0.925925925925925925925925925925925;
 		for(j=0;j<=4;j++)
 			if(j!=1)
@@ -406,7 +407,16 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 
 		for(j=1;j<=ntri;j++)
 		{
-			rad[i][j]=FaceWidth[i]*0.01173476;
+			if(j <= (1+ntri)/2)
+			{
+				//above ground
+				rad[i][j]=((j-1.0)/((1.0+ntri)/2.0-1.0)*(FaceWidth[i]-TopFaceWidth[i])+TopFaceWidth[i])*0.01173476;
+			}
+			else
+			{
+				//below ground
+				rad[i][j]=(FaceWidth[i]-( (j-(ntri+1.0)/2.0)/((1+ntri)/2.0-1.0)*(FaceWidth[i]-TopFaceWidth[i])))*0.01173476;
+			}
 			rad2[i][j]=rad[i][j]*rad[i][j];
 		}
 	}//end loop 10022
@@ -603,7 +613,7 @@ void CPhasorType::MmaDrive(HWND hwndParent)
 		if(!done)reftower[j]=lcv;
 	}
 
-	if(nw > 0)
+	if(nw > 1)
 	{
 		//calculate detuned tower currents
 		Cmplx DetunedDriveCurrent[9];

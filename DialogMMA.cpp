@@ -143,7 +143,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 		DDV_MinMaxDouble(pDX, m_TopFace1, .01, 200.);
 		DDX_Text(pDX, IDC_EDIT_VELOCITY1, m_Velocity1);
 		DDV_MinMaxDouble(pDX, m_Velocity1, .75, 1.34);
-		
+
 		if (m_Towers > 1) // validate tower 2
 		{
 			DDX_Text(pDX, IDC_EDIT_HEIGHT2, m_Height2);
@@ -256,15 +256,15 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 		UINT i,j;
 		double pi=4*atan(1.);
 		char str[100];
-		
+
 		for (i=0;i<m_Towers-1;i++)
 		{
 			for (j=i+1;j<m_Towers;j++)
 			{
 				if( (fabs(t1[i]*cos(t2[i]*pi/180)-t1[j]*cos(t2[j]*pi/180))<5.)&&
-				    (fabs(t1[i]*sin(t2[i]*pi/180)-t1[j]*sin(t2[j]*pi/180))<5.)  )
+					(fabs(t1[i]*sin(t2[i]*pi/180)-t1[j]*sin(t2[j]*pi/180))<5.)  )
 				{
-				//error
+					//error
 					if(j==1)
 					{
 						sprintf_s(str,100,"ERROR:Tower %d is in same location or too close to tower %d.",j+1,i+1);
@@ -325,14 +325,16 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 		DDX_Text(pDX, IDC_EDIT_SPACING1, m_Spacing1);
 		DDX_Text(pDX, IDC_EDIT_ORIENTATION1, m_Orientation1);
 		DDX_Text(pDX, IDC_EDIT_FACE1, m_Face1);
+		DDX_Text(pDX, IDC_EDIT_TOPFACE1, m_TopFace1);
 		DDX_Text(pDX, IDC_EDIT_VELOCITY1, m_Velocity1);
-		
+
 		if (m_Towers > 1) // validate tower 2
 		{
 			DDX_Text(pDX, IDC_EDIT_HEIGHT2, m_Height2);
 			DDX_Text(pDX, IDC_EDIT_SPACING2, m_Spacing2);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION2, m_Orientation2);
 			DDX_Text(pDX, IDC_EDIT_FACE2, m_Face2);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE2, m_TopFace2);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY2, m_Velocity2);
 		}//end validate tower 2
 		if (m_Towers > 2) // validate tower 3
@@ -341,6 +343,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING3, m_Spacing3);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION3, m_Orientation3);
 			DDX_Text(pDX, IDC_EDIT_FACE3, m_Face3);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE3, m_TopFace3);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY3, m_Velocity3);
 		}//end validate tower 3
 		if (m_Towers > 3) // validate tower 4
@@ -349,6 +352,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING4, m_Spacing4);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION4, m_Orientation4);
 			DDX_Text(pDX, IDC_EDIT_FACE4, m_Face4);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE4, m_TopFace4);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY4, m_Velocity4);
 		}//end validate tower 4
 		if (m_Towers > 4) // validate tower 5
@@ -357,6 +361,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING5, m_Spacing5);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION5, m_Orientation5);
 			DDX_Text(pDX, IDC_EDIT_FACE5, m_Face5);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE5, m_TopFace5);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY5, m_Velocity5);
 		}//end validate tower 5
 		if (m_Towers > 5) // validate tower 6
@@ -365,6 +370,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING6, m_Spacing6);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION6, m_Orientation6);
 			DDX_Text(pDX, IDC_EDIT_FACE6, m_Face6);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE6, m_TopFace6);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY6, m_Velocity6);
 		}//end validate tower 6
 		if (m_Towers > 6) // validate tower 7
@@ -373,6 +379,7 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING7, m_Spacing7);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION7, m_Orientation7);
 			DDX_Text(pDX, IDC_EDIT_FACE7, m_Face7);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE7, m_TopFace7);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY7, m_Velocity7);
 		}//end validate tower 7
 		if (m_Towers > 7) // validate tower 8
@@ -381,9 +388,11 @@ void CDialogMMA::DoDataExchange(CDataExchange* pDX)
 			DDX_Text(pDX, IDC_EDIT_SPACING8, m_Spacing8);
 			DDX_Text(pDX, IDC_EDIT_ORIENTATION8, m_Orientation8);
 			DDX_Text(pDX, IDC_EDIT_FACE8, m_Face8);
+			DDX_Text(pDX, IDC_EDIT_TOPFACE8, m_TopFace8);
 			DDX_Text(pDX, IDC_EDIT_VELOCITY8, m_Velocity8);
 		}//end validate tower 8
 	}
+	DDX_Control(pDX, IDC_EDIT_TOPFACE1, m_TopFace1Edit);
 }//end DoDataExchange function
 
 
@@ -397,6 +406,8 @@ BEGIN_MESSAGE_MAP(CDialogMMA, CDialog)
 	ON_BN_CLICKED(ID_MYHELP, OnHelp)
 	//}}AFX_MSG_MAP
 	ON_EN_KILLFOCUS(IDC_EDIT_VELOCITY1, &CDialogMMA::OnEnKillfocusEditVelocity1)
+	ON_EN_KILLFOCUS(IDC_EDIT_TOPFACE1, &CDialogMMA::OnEnKillfocusEditTopface1)
+	ON_EN_SETFOCUS(IDC_EDIT_TOPFACE1, &CDialogMMA::OnEnSetfocusEditTopface1)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -417,6 +428,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION2)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE2)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE2)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE2)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE2)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY2)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY2)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC2)->EnableWindow();
@@ -432,6 +445,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION3)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE3)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE3)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE3)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE3)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY3)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY3)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC3)->EnableWindow();
@@ -447,6 +462,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION4)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE4)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE4)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE4)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE4)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY4)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY4)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC4)->EnableWindow();
@@ -462,6 +479,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION5)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE5)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE5)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE5)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE5)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY5)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY5)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC5)->EnableWindow();
@@ -477,6 +496,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION6)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE6)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE6)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE6)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE6)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY6)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY6)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC6)->EnableWindow();
@@ -492,6 +513,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION7)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE7)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE7)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE7)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE7)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY7)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY7)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC7)->EnableWindow();
@@ -507,6 +530,8 @@ void CDialogMMA::OnSetfocusEditHeight1()
 		GetDlgItem(IDC_EDIT_ORIENTATION8)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_FACE8)->EnableWindow();
 		GetDlgItem(IDC_EDIT_FACE8)->ShowWindow(SW_SHOW);
+		GetDlgItem(IDC_EDIT_TOPFACE8)->EnableWindow();
+		GetDlgItem(IDC_EDIT_TOPFACE8)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_EDIT_VELOCITY8)->EnableWindow();
 		GetDlgItem(IDC_EDIT_VELOCITY8)->ShowWindow(SW_SHOW);
 		GetDlgItem(IDC_STATIC8)->EnableWindow();
@@ -518,6 +543,18 @@ void CDialogMMA::OnKillfocusEditFace1()
 {
 CString temp[9];
 	GetDlgItemText(IDC_EDIT_FACE1,temp[1]);
+
+	//setup the top faces
+	if(temp[1]!="0")
+	{
+		CString tmp;
+		GetDlgItemText(IDC_EDIT_TOPFACE1, tmp);
+		if(tmp == "0")
+		{
+			SetDlgItemText(IDC_EDIT_TOPFACE1, temp[1]);
+		}
+	}
+
 	if((temp[1]!="0") && (m_Towers != 1))
 	{
 		if(m_Towers>=2)		
@@ -736,4 +773,74 @@ CString temp[9];
 			}
 		}
 	}
+}
+
+void CDialogMMA::OnEnKillfocusEditTopface1()
+{
+CString temp[9];
+	GetDlgItemText(IDC_EDIT_TOPFACE1,temp[1]);
+	if((temp[1]!="0") && (m_Towers != 1))
+	{
+		if(m_Towers>=2)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE2,temp[2]);
+			if(temp[2]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE2, temp[1]);
+			}
+		}
+		if(m_Towers>=3)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE3,temp[3]);
+			if(temp[3]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE3, temp[1]);
+			}
+		}
+		if(m_Towers>=4)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE4,temp[4]);
+			if(temp[4]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE4, temp[1]);
+			}
+		}
+		if(m_Towers>=5)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE5,temp[5]);
+			if(temp[5]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE5, temp[1]);
+			}
+		}
+		if(m_Towers>=6)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE6,temp[6]);
+			if(temp[6]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE6, temp[1]);
+			}
+		}
+		if(m_Towers>=7)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE7,temp[7]);
+			if(temp[7]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE7, temp[1]);
+			}
+		}
+		if(m_Towers>=8)		
+		{
+			GetDlgItemText(IDC_EDIT_TOPFACE8,temp[8]);
+			if(temp[8]=="0")
+			{
+				SetDlgItemText(IDC_EDIT_TOPFACE8, temp[1]);
+			}
+		}
+	}
+}
+
+void CDialogMMA::OnEnSetfocusEditTopface1()
+{
+	m_TopFace1Edit.SetSel(0,-1);
 }

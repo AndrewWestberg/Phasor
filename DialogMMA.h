@@ -7,6 +7,7 @@
 // DialogMMA.h : header file
 //
 #include "setdpi.h"
+#include "afxwin.h"
 /////////////////////////////////////////////////////////////////////////////
 // CDialogMMA dialog
 
@@ -97,6 +98,9 @@ private:
 public:
 	virtual BOOL OnInitDialog();
 	afx_msg void OnEnKillfocusEditVelocity1();
+	afx_msg void OnEnKillfocusEditTopface1();
+	CEdit m_TopFace1Edit;
+	afx_msg void OnEnSetfocusEditTopface1();
 };
 
 //{{AFX_INSERT_LOCATION}}

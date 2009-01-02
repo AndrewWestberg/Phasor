@@ -91,6 +91,7 @@ private:
 	void OutS(CDC *pDC, int x, int y, CString &s);
 	void OutI(CDC *pDC, int x, int y, int i);
 	void OutD(CDC *pDC, int x, int y, double d, BOOL Cap=FALSE);
+	void OutD(CDC *pDC, int x, int y, double d, double d1, BOOL Cap=FALSE);
 	void OutC(CDC *pDC, int x, int y, Cmplx &c);
 	void OutCs(CDC *pDC, int x, int y, Cmplx &c);
 	void SSTextOut(CDC* pDC, CString data , CRect* drawRect, int justification);
