@@ -125,6 +125,7 @@
 #define IDC_EDIT_PHASE8                 1084
 #define IDC_TOWERS                      1085
 #define IDC_CHECK1                      1086
+#define IDC_CHECK_FORGOT                1086
 #define IDC_CHECK2                      1087
 #define IDC_CHECK1_1                    1087
 #define IDC_CHECK3                      1088

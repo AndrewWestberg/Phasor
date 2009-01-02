@@ -1,6 +1,7 @@
 #pragma once
 
 #include "setdpi.h"
+#include "afxwin.h"
 
 
 // CLoginDialog dialog
@@ -30,4 +31,6 @@ public:
 	CString m_Error;
 	virtual BOOL OnInitDialog();
 	afx_msg void OnBnClickedButton1();
+	afx_msg void OnBnClickedCheck1();
+	BOOL m_ForgotPassword;
 };

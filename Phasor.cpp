@@ -192,14 +192,22 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 		switch(dlg_ret)
 		{
 			case IDOK:
-				ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
-				if(ret == RESPONSE_OK)
+				//see if we need to do a password reset
+				if(dlg.m_ForgotPassword)
 				{
-					//save off e-mail and corpid for next time
-					Entry.LoadString(IDS_REG_EMAIL);
-					WriteProfileString(Section, Entry, dlg.m_Email);
-					Entry.LoadString(IDS_REG_CORPID);
-					WriteProfileString(Section, Entry, dlg.m_CorpId);
+					ret = resetPassword((char *)(LPCTSTR)dlg.m_Email, "LIC-westberg");
+				}
+				else
+				{
+					ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
+					if(ret == RESPONSE_OK)
+					{
+						//save off e-mail and corpid for next time
+						Entry.LoadString(IDS_REG_EMAIL);
+						WriteProfileString(Section, Entry, dlg.m_Email);
+						Entry.LoadString(IDS_REG_CORPID);
+						WriteProfileString(Section, Entry, dlg.m_CorpId);
+					}
 				}
 			break;
 			case IDCANCEL:
