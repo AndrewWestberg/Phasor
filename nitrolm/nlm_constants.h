@@ -3,7 +3,7 @@
  * Constants imported from NLMConstants.java
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_constants.h 6988 2008-10-28 21:31:57Z westbam $
+ * $Id: nlm_constants.h 7319 2008-12-31 21:02:35Z westbam $
  */
 #include "nlm_errors.h"
 
@@ -16,7 +16,7 @@
 #define NLV_ENC_VARS                57
 
 // TODO: make separate request and response versions?
-#define NITROLICENSE_HTTPVERSION 25 // http protocol version (client to server)
+#define NITROLICENSE_HTTPVERSION 26 // http protocol version (client to server)
 // indicates that this version is incompatible with any prior version
 #define NLHV_LAST_BREAK 4
 // version when market_source was added to license requests
@@ -64,6 +64,8 @@
 #define NLHV_SEND_BATCH 25
 // version after which manual license data is signed 
 #define NLHV_MANUAL_SIG 25
+// version when some new error codes were added (Dec 2008)
+#define NLHV_NEW_ERRORS_2 = 26;
 
 #define NITROLICENSE_HTTPVERSION_RETURN 1 // http protocol version (server to client)
 
@@ -84,6 +86,7 @@
 #define REQUEST_GETMANUAL			14
 #define REQUEST_GETUSERINFO			15
 #define REQUEST_GETPRODUCTS			16
+#define REQUEST_PURGEUSER			17
 #define REQUEST_SETUSERFILE			18
 #define REQUEST_LOGVARS				19
 #define REQUEST_GETAPPLOGIN			20
@@ -92,6 +95,8 @@
 #define REQUEST_GETLICENSE_DEFAULT	23
 #define REQUEST_CHANGE_PASSWORD		24
 #define REQUEST_SENDBATCH			25
+#define REQUEST_RESET_PASSWORD		26
+#define REQUEST_REFRESHLICENSE		27
 #define REQUEST_CONNTEST			99
 
 #define DEMO_INUSE          'U'
@@ -150,8 +155,11 @@
 #define VAR_TIMEOUT         "WH_TIMEOUT"
 #define VAR_SERIAL          "USER_SERIAL"
 #define VAR_AUTORENEW       "AUTORENEW"
+#define VAR_AUTOREFRESH		"AUTOREFRESH"
 #define VAR_RENEW_DAYS      "RENEW_DAYS"
 #define VAR_LKX_KEYS        "LKX_KEYS"
+
+#define VAR_LIB_PREFIX		"LKX_"
 
 // market_source prefixes
 #define RESELLER_PREFIX     "RES-"

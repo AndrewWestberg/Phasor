@@ -6,7 +6,7 @@
  * Function prototypes for NITROLM DLL exported functions.
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_commands.h 7135 2008-11-20 15:31:09Z westbam $
+ * $Id: nlm_commands.h 7319 2008-12-31 21:02:35Z westbam $
  */
 #ifdef __BORLANDC__
 #define EXTFUNC     _stdcall
@@ -219,10 +219,22 @@ EXPFUNC int EXTFUNC checkUsageCounter(char *product);
  *      char *product -- the product code
  * 
  * Returns:
- *      RESPONSE_OK if the increemnt succeeded.  Returns some other
+ *      RESPONSE_OK if the increment succeeded.  Returns some other
  *      error code if the license is invalid or an error occurs.
  */
 EXPFUNC int EXTFUNC incUsageCounter(char *product);
+
+/*
+ * readUsageCounter(char *product)
+ * Reads the usage counter for a product.
+ *
+ * Arguments:
+ *      char *product -- the product code
+ * 
+ * Returns:
+ *      the current value of the usage counter.  -1 if not set for this product.
+ */
+EXPFUNC int EXTFUNC readUsageCounter(char *product);
 
 /*
  * releaseLicense(char *product)
@@ -446,6 +458,17 @@ EXPFUNC LPPRODUCT EXTFUNC getLicensedProducts(int *list_length);
  *      A result code
  */
 EXPFUNC int EXTFUNC renewLicense(char *product, char *version, int days);
+
+/*
+ * This method will refresh the user's current license.  A refresh is like a renew, except that it does not extend the valid period of the license.
+ * It can be used to acquire the most current license information from the server, such as updated license variables or administrator-updated 
+ * expiration dates.
+ * 
+ * Arguments:
+ *		char *product - the application product
+ *		char *version - the product version
+ */
+EXPFUNC int EXTFUNC refreshLicense(char *product, char *version);
 
 /*
  * setProxy(char *host, int port, char *user, char *pwd)
@@ -752,6 +775,8 @@ EXPFUNC int EXTFUNC sendSurvey(char *reseller, LPNAMEVALUELIST data);
 
 EXPFUNC int EXTFUNC getSessionData(char *version, char *appid, LPNAMEVALUELIST *outVals);
 
+EXPFUNC LPNAMEVALUELIST freeSessionData(LPNAMEVALUELIST session);
+
 /**
  * gracefulShutdown()
  * Allows the dll to finish up any background batch processing of variables it might have been doing.
@@ -803,5 +828,27 @@ EXPFUNC int EXTFUNC testConnection1(int useProxy);
  * (use getResponseMessage() to get the message that corresponds to the return code).
  */
 EXPFUNC int EXTFUNC testConnection2(char *host, int port, char *user, char *password);
+
+/**
+ * Internal command to purge test users.  It's not capable of deleting actual nitrolm users
+ */
+EXPFUNC int EXTFUNC purgeUser(char *email);
+
+/**
+ * This method will allow the user to reset their password.  It will cause an email to be sent to the user that contains a link to the reset-password web page.
+ * <p>
+ * The market_source field has a dual purpose.  It can either 
+ * <ol>
+ * <li> contain freeform text indicating where the user heard of the software, or 
+ * <li> contain a special code to indicate that the user will be associated with a licensee or reseller even before they get a 
+ * license for any product.  The code will be LIC-<company code> for a licensee, or RES-<company code> for a reseller.  (For example, LIC-FRK-NOT)
+ * </ol>
+ * Besides associating the user with a particular licensee or reseller, using the special code will also let the server locate the 
+ * custom email templates, if any, that were defined for that licensee/reseller. 
+ * @param email The user's email address.
+ * @param market_source The user's or application's market_source.  The application can set its own special market_source value which will override the user's value for this one function.
+ * @return RESPONSE_RESET_SENT if the email was sent successfully; 
+ */
+EXPFUNC int EXTFUNC resetPassword(char *email, char *market_source);
 
 #endif //__NLM_COMMANDS_H__

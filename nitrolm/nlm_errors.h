@@ -3,7 +3,7 @@
  * Error constants and other useful constants for NITROLM DLL.
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_errors.h 6991 2008-10-30 19:10:33Z westbam $
+ * $Id: nlm_errors.h 7318 2008-12-31 18:59:23Z westbam $
  */
 
 #ifndef __NLM_ERRORS_H__
@@ -94,6 +94,8 @@
 #define RESPONSE_TOO_MANY_VARS 81
 #define RESPONSE_CANT_WRITE_FILE 82
 #define RESPONSE_BATCH_DONE 83
+#define RESPONSE_RESET_SENT 84
+#define RESPONSE_NO_LIC_PERIOD 85
 
 // connect test constants
 #define CONNECT_OK 500
@@ -105,6 +107,9 @@
 #define CONNECT_SVR_CLOSED 506
 #define CONNECT_NEED_LOGIN 507
 #define CONNECT_EXCEPT 508
+#define CONNECT_READ 509
+#define CONNECT_WRITE 510
+#define CONNECT_BAD_CHECKFILE 511
 
 // data values
 
