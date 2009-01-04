@@ -44,7 +44,6 @@ void CLoginDialog::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CLoginDialog, CDialog)
 	ON_BN_CLICKED(IDC_BUTTON_REGISTER, &CLoginDialog::OnBnClickedButtonRegister)
-	ON_BN_CLICKED(IDC_BUTTON1, &CLoginDialog::OnBnClickedButton1)
 	ON_BN_CLICKED(IDC_CHECK1, &CLoginDialog::OnBnClickedCheck1)
 END_MESSAGE_MAP()
 
@@ -71,13 +70,6 @@ BOOL CLoginDialog::OnInitDialog()
 	}
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// EXCEPTION: OCX Property Pages should return FALSE
-}
-
-void CLoginDialog::OnBnClickedButton1()
-{
-	//popup the tech support message dialog
-	CSupportDialog dlg;
-	dlg.DoModal();
 }
 
 void CLoginDialog::OnBnClickedCheck1()
