@@ -64,7 +64,6 @@
 				BrowseInformation="1"
 				WarningLevel="3"
 				SuppressStartupBanner="true"
-				CallingConvention="1"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"
@@ -210,7 +209,7 @@
 			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug"
+				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug&#x0D;&#x0A;"
 			/>
 		</Configuration>
 	</Configurations>
