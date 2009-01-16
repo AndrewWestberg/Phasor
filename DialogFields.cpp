@@ -86,7 +86,7 @@ void CDialogFields::DoDataExchange(CDataExchange* pDX)
 	if(pDX->m_bSaveAndValidate && action==1)
 	{
 		DDX_Text(pDX, IDC_EDIT_SYSPOWER, m_SysPower);
-//		DDV_MinMaxDouble(pDX, m_SysPower, 1., 75000.);
+		DDV_MinMaxDouble(pDX, m_SysPower, 1., 75000.);
 
         if(m_Ratio1==0 && 
            m_Ratio2==0 && 

@@ -457,52 +457,56 @@ double re,im;
 		}
 
 		//new matrices
-		//new matrices
-		for(i=0;i<14;i++)
-			for(j=0;j<9;j++)
-				for(k=0;k<9;k++)
+		if(!b_IsImporting && version >= 211)
+		{
+			for(i=0;i<14;i++)
+			{
+				for(j=0;j<9;j++)
+				{
+					for(k=0;k<9;k++)
+					{
+						ar >> re; ar >> im;
+						m_Phasor.ZMatrix[i][j][k].Setcomplex(re,im);
+						ar >> re; ar >> im;
+						m_Phasor.QMatrix[i][j][k].Setcomplex(re,im);
+						ar >> re; ar >> im;
+						m_Phasor.HMatrix[i][j][k].Setcomplex(re,im);
+						if(b_IsImporting || version < 211)
+						ar >> re; ar >> im;
+						m_Phasor.TMatrix[i][j][k].Setcomplex(re,im);
+					}
+				}
+			}
+			
+			for(i=0;i<4;i++)
+			{
+				//for(j=0;j < (version < 211 ? 151 : 601); j++) //nobody should have the release between 2.1.0 and 2.1.1 except dad
+				for(j=0;j < 601; j++)
 				{
 					ar >> re; ar >> im;
-					m_Phasor.ZMatrix[i][j][k].Setcomplex(re,im);
+					m_Phasor.TowerCurrent[i][j].Setcomplex(re,im);
 					ar >> re; ar >> im;
-					m_Phasor.QMatrix[i][j][k].Setcomplex(re,im);
-					ar >> re; ar >> im;
-					m_Phasor.HMatrix[i][j][k].Setcomplex(re,im);
-					ar >> re; ar >> im;
-					m_Phasor.TMatrix[i][j][k].Setcomplex(re,im);
+					m_Phasor.PrintedTowerCurrent[i][j].Setcomplex(re,im);
 				}
-		for(i=0;i<4;i++)
-		{
-			for(j=0;j < (version < 211 ? 151 : 601); j++)
-			{
-				ar >> re; ar >> im;
-				m_Phasor.TowerCurrent[i][j].Setcomplex(re,im);
-				ar >> re; ar >> im;
-				m_Phasor.PrintedTowerCurrent[i][j].Setcomplex(re,im);
 			}
-		}
 
-		if(version >= 211)
-		{
 			for(i=0;i<601;i++)
 			{
 				ar >> re; ar >> im;
 				m_Phasor.DetunedTowerCurrent[i].Setcomplex(re,im);
 			}
-		}
 
-		for(i=0;i<9;i++)
-		{
-			ar >> m_Phasor.NumberTriangles[i];
-		}
+			for(i=0;i<9;i++)
+			{
+				ar >> m_Phasor.NumberTriangles[i];
+			}
 
-		if(version >= 211)
-		{
 			for(i=1;i<=8;i++)
 			{
 				ar >> m_Phasor.VelocityFactor[i];
 			}
 		}
+
 	}
 }
 
