@@ -241,7 +241,9 @@ double re,im;
 
 		//new matrices
 		for(i=0;i<14;i++)
+		{
 			for(j=0;j<9;j++)
+			{
 				for(k=0;k<9;k++)
 				{
 					ar << m_Phasor.ZMatrix[i][j][k].getre();
@@ -253,7 +255,11 @@ double re,im;
 					ar << m_Phasor.TMatrix[i][j][k].getre();
 					ar << m_Phasor.TMatrix[i][j][k].getim();
 				}
+			}
+		}
+
 		for(i=0;i<4;i++)
+		{
 			for(j=0;j<601;j++)
 			{
 				ar << m_Phasor.TowerCurrent[i][j].getre();
@@ -261,6 +267,7 @@ double re,im;
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getre();
 				ar << m_Phasor.PrintedTowerCurrent[i][j].getim();
 			}
+		}
 
 		for(i=0;i<601;i++)
 		{
@@ -471,7 +478,6 @@ double re,im;
 						m_Phasor.QMatrix[i][j][k].Setcomplex(re,im);
 						ar >> re; ar >> im;
 						m_Phasor.HMatrix[i][j][k].Setcomplex(re,im);
-						if(b_IsImporting || version < 211)
 						ar >> re; ar >> im;
 						m_Phasor.TMatrix[i][j][k].Setcomplex(re,im);
 					}
