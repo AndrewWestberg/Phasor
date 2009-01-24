@@ -44,6 +44,7 @@
 #define IDI_FLAG                        159
 #define IDS_REG_SAMPLING                160
 #define IDD_DIALOG_ANALYSISFREQ         160
+#define IDD_DIALOG_TLINE_ADJUSTMENT     161
 #define IDD_DIALOG_LOGIN                162
 #define IDD_DIALOG_REGISTER             163
 #define IDD_DIALOG_SUPPORT              164
@@ -455,9 +456,13 @@
 #define IDC_MODEB                       1349
 #define IDC_EDIT_ANALYSIS_FREQ          1350
 #define IDC_BUTTON_REGISTER             1351
+#define IDC_EDIT_TLINE_PHASE1           1352
 #define IDC_EDIT_EMAIL                  1352
+#define IDC_EDIT_TLINE_PHASE2           1353
+#define IDC_STATIC_ANALYSIS_FREQ        1353
 #define IDC_EDIT_PASSWORD               1353
 #define IDC_EDIT_LASTNAME               1353
+#define IDC_EDIT_TLINE_PHASE3           1354
 #define IDC_EDIT_CORPID                 1354
 #define IDC_EDIT_FIRSTNAME              1354
 #define IDC_STATIC_ERROR                1355
@@ -474,6 +479,7 @@
 #define IDC_EDIT_STATE                  1361
 #define IDC_EDIT_COMPANY                1362
 #define IDC_EDIT_COUNTRY                1363
+#define IDC_STATIC_FOR_HARRIS           1364
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -497,7 +503,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        165
 #define _APS_NEXT_COMMAND_VALUE         32793
-#define _APS_NEXT_CONTROL_VALUE         1361
+#define _APS_NEXT_CONTROL_VALUE         1365
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

@@ -12,6 +12,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 /////////////////////////////////////////////////////////////////////////////
 // CDialogTeeDesign dialog
 
@@ -672,7 +674,12 @@ void CDialogTeeDesign::OnOK()
 	OnOutCap();
 	RealizeInductors();
 	if(title[1]=='h')
-		PushShuntCoil();
+	{
+		int tower=title[24]-48; //get tower # from title
+		int mode=title[31]-48;
+		if(p_Phasor->PDType[mode][tower] != "None")
+			PushShuntCoil();
+	}
 	for(int i=1;i<=3;i++)
 	{
         if(CapIndex[i]==999 || CapIndex[i]==-1)
@@ -693,7 +700,7 @@ double omega=2*4*atan(1.)*Frequency;
 
 	for(i=1;i<=3;i++)
 		IndIndex[i]=-1;
-	if(p_Phasor->getDatabase()==2) //pick one from Kintronics
+	if(p_Phasor->getDatabase()==2) //pick one from Kintronics/Harris
 	{
 		switch(title[1])
 		{
@@ -701,7 +708,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=356;i<=416;i++)//pick inleg inductor
+				for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -713,7 +720,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=356;i<=416;i++)//pick shuntleg inductor
+				for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -725,7 +732,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=211;i<=355;i++)//pick outleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -739,7 +746,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=356;i<=416;i++)//pick inlegleg inductor
+				for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inlegleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -751,7 +758,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=211;i<=355;i++)//pick shuntleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -763,7 +770,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=211;i<=355;i++)//pick outleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -777,7 +784,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=211;i<=355;i++)//pick inleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -789,7 +796,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=211;i<=355;i++)//pick shuntleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -801,7 +808,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=211;i<=355;i++)//pick outleg inductor
+				for(i=211;i<=(HARRIS?234:355);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -821,7 +828,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=525;i<=596;i++)//pick inleg inductor
+				for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -833,7 +840,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=525;i<=596;i++)//pick shuntleg inductor
+				for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -845,7 +852,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=417;i<=524;i++)//pick outleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -859,7 +866,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=525;i<=596;i++)//pick inlegleg inductor
+				for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inlegleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -871,7 +878,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=417;i<=524;i++)//pick shuntleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -883,7 +890,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=417;i<=524;i++)//pick outleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -897,7 +904,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=417;i<=524;i++)//pick shuntleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -909,7 +916,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=417;i<=524;i++)//pick shuntleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -921,7 +928,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=417;i<=524;i++)//pick shuntleg inductor
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -941,7 +948,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=664;i<=695;i++)//pick inleg inductor
+				for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -953,7 +960,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=664;i<=695;i++)//pick shuntleg inductor
+				for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -965,7 +972,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=597;i<=663;i++)//pick outleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -979,7 +986,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=664;i<=695;i++)//pick inlegleg inductor
+				for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inlegleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -991,7 +998,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=597;i<=663;i++)//pick shuntleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -1003,7 +1010,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=597;i<=663;i++)//pick outleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick outleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -1017,7 +1024,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[1]==16)
 				IndIndex[1]=0;
 			else
-				for(i=597;i<=663;i++)//pick shuntleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[1]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[1]*p_Phasor->getSafetyCurrent())
@@ -1029,7 +1036,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[2]==16)
 				IndIndex[2]=0;
 			else
-				for(i=597;i<=663;i++)//pick shuntleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[2]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[2]*p_Phasor->getSafetyCurrent())
@@ -1041,7 +1048,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[3]==16)
 				IndIndex[3]=0;
 			else
-				for(i=597;i<=663;i++)//pick shuntleg inductor
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick shuntleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>TeeInd[3]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>TeeCurrent[3]*p_Phasor->getSafetyCurrent())
@@ -1066,9 +1073,9 @@ double cur;
 
 	cur=sqrt(fabs(Power)/50)*1.73;
 
-	if(p_Phasor->getDatabase()==2) //pick one from Kintronics
+	if(p_Phasor->getDatabase()==2) //pick one from Kintronics/Harris
 	{
-		for(i=356;i<=416;i++)//pick inleg inductor
+		for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -1077,7 +1084,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>416)
+		if((HARRIS && i>240) || i>416)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);
@@ -1085,7 +1092,7 @@ double cur;
 	}
 	else if (p_Phasor->getDatabase()==3) //pick from Phasetek
 	{
-		for(i=525;i<=596;i++)//pick inleg inductor
+		for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -1094,7 +1101,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>596)
+		if((HARRIS && i>420) || i>596)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);
@@ -1102,7 +1109,7 @@ double cur;
 	}
 	else //pick from LBA
 	{
-		for(i=664;i<=695;i++)//pick inleg inductor
+		for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -1111,7 +1118,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>695)
+		if((HARRIS && i>519) || i>695)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);

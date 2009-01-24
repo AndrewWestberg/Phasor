@@ -23,6 +23,7 @@
 			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
 			UseOfMFC="1"
 			ATLMinimizesCRunTimeLibraryUsage="false"
+			CharacterSet="0"
 			>
 			<Tool
 				Name="VCPreBuildEventTool"
@@ -121,6 +122,7 @@
 			InheritedPropertySheets="$(VCInstallDir)VCProjectDefaults\UpgradeFromVC71.vsprops"
 			UseOfMFC="1"
 			ATLMinimizesCRunTimeLibraryUsage="false"
+			CharacterSet="0"
 			>
 			<Tool
 				Name="VCPreBuildEventTool"
@@ -489,6 +491,10 @@
 				</FileConfiguration>
 			</File>
 			<File
+				RelativePath=".\DialogTLineAdjust.cpp"
+				>
+			</File>
+			<File
 				RelativePath="DialogZeroDegPhaseDesign.cpp"
 				>
 				<FileConfiguration
@@ -829,6 +835,10 @@
 			</File>
 			<File
 				RelativePath="DialogTline.h"
+				>
+			</File>
+			<File
+				RelativePath=".\DialogTLineAdjust.h"
 				>
 			</File>
 			<File

@@ -12,6 +12,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 /////////////////////////////////////////////////////////////////////////////
 // CDialogPiDesign dialog
 
@@ -688,12 +690,12 @@ double omega=2*4*atan(1.)*Frequency;
 		IndIndex[i]=-1;
 	for(j=1;j<=2;j++)
 	{
-		if(p_Phasor->getDatabase()==2) //pick one from Kintronics
+		if(p_Phasor->getDatabase()==2) //pick one from Kintronics/Harris
 		{
 			if(index[j]==16)
 				IndIndex[j]=0;
 			else
-				for(i=356;i<=416;i++)//pick inleg inductor
+				for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>PiInd[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>PiCurrent[j]*p_Phasor->getSafetyCurrent())
@@ -708,7 +710,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[j]==16)
 				IndIndex[j]=0;
 			else
-				for(i=525;i<=596;i++)//pick inleg inductor
+				for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>PiInd[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>PiCurrent[j]*p_Phasor->getSafetyCurrent())
@@ -723,7 +725,7 @@ double omega=2*4*atan(1.)*Frequency;
 			if(index[j]==16)
 				IndIndex[j]=0;
 			else
-				for(i=664;i<=695;i++)//pick inleg inductor
+				for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>PiInd[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>PiCurrent[j]*p_Phasor->getSafetyCurrent())

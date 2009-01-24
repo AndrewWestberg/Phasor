@@ -14,6 +14,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 /////////////////////////////////////////////////////////////////////////////
 // CDialogPhasing dialog
 
@@ -774,13 +776,22 @@ int t=0;
 		m_uh.AddString("35");
 		m_uh.AddString("50");
 	}
-	else if(CoilDBase==2)//kintronics
+	else if(CoilDBase==2)//kintronics/harris
 	{
-		m_uh.AddString("20");
-		m_uh.AddString("25");
-		m_uh.AddString("35");
-		m_uh.AddString("40");
-		m_uh.AddString("50");
+		if(HARRIS)
+		{
+			m_uh.AddString("17");
+			m_uh.AddString("26");
+			m_uh.AddString("42");
+		}
+		else
+		{
+			m_uh.AddString("20");
+			m_uh.AddString("25");
+			m_uh.AddString("35");
+			m_uh.AddString("40");
+			m_uh.AddString("50");
+		}
 	}
 	else//phasetek
 	{
@@ -794,9 +805,62 @@ int t=0;
 	sprintf_s(s,5,"%d",uh);
 	if(BeenCalculated==FALSE || m_uh.FindString(-1,s)==CB_ERR)
 	{
-		uh=35;
+		if(HARRIS)
+		{
+			if(CoilDBase==2)
+			{
+				uh=42;
+				m_uh.SetCurSel(2);
+			}
+			else if(CoilDBase==1)
+			{
+				uh=35;
+				m_uh.SetCurSel(1);
+			}
+			else
+			{
+				uh=35;
+				m_uh.SetCurSel(2);
+			}
+		}
+		else
+		{
+			uh=35;
+		}
 		CalcInitialValues();	
 	}
+	
+	if(HARRIS)
+	{
+		switch(hipower)
+		{
+		case 1:
+			m_PDControl1.AddString("None");
+			break;
+		case 2:
+			m_PDControl2.AddString("None");
+			break;
+		case 3:
+			m_PDControl3.AddString("None");
+			break;
+		case 4:
+			m_PDControl4.AddString("None");
+			break;
+		case 5:
+			m_PDControl5.AddString("None");
+			break;
+		case 6:
+			m_PDControl6.AddString("None");
+			break;
+		case 7:
+			m_PDControl7.AddString("None");
+			break;
+		case 8:
+			m_PDControl8.AddString("None");
+			break;
+		}
+	}
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE
 }
@@ -848,6 +912,18 @@ char str[50];
 	{
 		switch(uh)
 		{
+		//harris
+		case 17:
+			m_uh.SetCurSel(0);
+		break;
+		case 26:
+			m_uh.SetCurSel(1);
+		break;
+		case 42:
+			m_uh.SetCurSel(2);
+		break;
+
+		//kintronic
 		case 20:
 			m_uh.SetCurSel(0);
 		break;
@@ -892,8 +968,10 @@ char str[50];
 		m_PDControl1.SetCurSel(0);
 	else if(m_PDType1=="Tee")
 		m_PDControl1.SetCurSel(1);
-	else
+	else if(m_PDType1=="PI")
 		m_PDControl1.SetCurSel(2);
+	else
+		m_PDControl1.SetCurSel(3);
 	sprintf_s(str,50,"%1.2f",m_PDPhase1);
 	SetDlgItemText(IDC_EDIT_PDPHASE1, str);
 	sprintf_s(str,50,"%1.2f",m_PShifter1);
@@ -908,7 +986,7 @@ char str[50];
 	SetDlgItemText(IDC_STATIC_POWER1, str);
 	sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[1].getim(),DriveCurrent[1].getre())*180/pi);
 	SetDlgItemText(IDC_STATIC_PHASE1, str);
-	if(m_PDType1=="Shunt")
+	if(m_PDType1=="Shunt" || m_PDType1=="None")
 	{
 		GetDlgItem(IDC_EDIT_PDPHASE1)->EnableWindow(FALSE);
 		GetDlgItem(IDC_EDIT_PSHIFTER1)->EnableWindow(TRUE);
@@ -945,8 +1023,10 @@ char str[50];
 			m_PDControl2.SetCurSel(0);
 		else if(m_PDType2=="Tee")
 			m_PDControl2.SetCurSel(1);
-		else
+		else if(m_PDType2=="PI")
 			m_PDControl2.SetCurSel(2);
+		else
+			m_PDControl2.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase2);
 		SetDlgItemText(IDC_EDIT_PDPHASE2, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter2);
@@ -961,7 +1041,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER2, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[2].getim(),DriveCurrent[2].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE2, str);
-		if(m_PDType2=="Shunt")
+		if(m_PDType2=="Shunt" || m_PDType2=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE2)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER2)->EnableWindow(TRUE);
@@ -998,8 +1078,10 @@ char str[50];
 			m_PDControl3.SetCurSel(0);
 		else if(m_PDType3=="Tee")
 			m_PDControl3.SetCurSel(1);
-		else
+		else if(m_PDType3=="PI")
 			m_PDControl3.SetCurSel(2);
+		else
+			m_PDControl3.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase3);
 		SetDlgItemText(IDC_EDIT_PDPHASE3, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter3);
@@ -1014,7 +1096,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER3, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[3].getim(),DriveCurrent[3].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE3, str);
-		if(m_PDType3=="Shunt")
+		if(m_PDType3=="Shunt" || m_PDType3=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE3)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER3)->EnableWindow(TRUE);
@@ -1051,8 +1133,10 @@ char str[50];
 			m_PDControl4.SetCurSel(0);
 		else if(m_PDType4=="Tee")
 			m_PDControl4.SetCurSel(1);
-		else
+		else if(m_PDType4=="PI")
 			m_PDControl4.SetCurSel(2);
+		else
+			m_PDControl4.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase4);
 		SetDlgItemText(IDC_EDIT_PDPHASE4, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter4);
@@ -1067,7 +1151,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER4, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[4].getim(),DriveCurrent[4].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE4, str);
-		if(m_PDType4=="Shunt")
+		if(m_PDType4=="Shunt" || m_PDType4=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE4)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER4)->EnableWindow(TRUE);
@@ -1104,8 +1188,10 @@ char str[50];
 			m_PDControl5.SetCurSel(0);
 		else if(m_PDType5=="Tee")
 			m_PDControl5.SetCurSel(1);
-		else
+		else if(m_PDType5=="PI")
 			m_PDControl5.SetCurSel(2);
+		else
+			m_PDControl5.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase5);
 		SetDlgItemText(IDC_EDIT_PDPHASE5, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter5);
@@ -1120,7 +1206,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER5, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[5].getim(),DriveCurrent[5].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE5, str);
-		if(m_PDType5=="Shunt")
+		if(m_PDType5=="Shunt" || m_PDType5=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE5)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER5)->EnableWindow(TRUE);
@@ -1157,8 +1243,10 @@ char str[50];
 			m_PDControl6.SetCurSel(0);
 		else if(m_PDType6=="Tee")
 			m_PDControl6.SetCurSel(1);
-		else
+		else if(m_PDType6=="PI")
 			m_PDControl6.SetCurSel(2);
+		else
+			m_PDControl6.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase6);
 		SetDlgItemText(IDC_EDIT_PDPHASE6, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter6);
@@ -1173,7 +1261,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER6, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[6].getim(),DriveCurrent[6].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE6, str);
-		if(m_PDType6=="Shunt")
+		if(m_PDType6=="Shunt" || m_PDType6=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE6)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER6)->EnableWindow(TRUE);
@@ -1210,8 +1298,10 @@ char str[50];
 			m_PDControl7.SetCurSel(0);
 		else if(m_PDType7=="Tee")
 			m_PDControl7.SetCurSel(1);
-		else
+		else if(m_PDType7=="PI")
 			m_PDControl7.SetCurSel(2);
+		else
+			m_PDControl7.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase7);
 		SetDlgItemText(IDC_EDIT_PDPHASE7, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter7);
@@ -1226,7 +1316,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER7, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[7].getim(),DriveCurrent[7].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE7, str);
-		if(m_PDType7=="Shunt")
+		if(m_PDType7=="Shunt" || m_PDType7=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE7)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER7)->EnableWindow(TRUE);
@@ -1263,8 +1353,10 @@ char str[50];
 			m_PDControl8.SetCurSel(0);
 		else if(m_PDType8=="Tee")
 			m_PDControl8.SetCurSel(1);
-		else
+		else if(m_PDType8=="PI")
 			m_PDControl8.SetCurSel(2);
+		else
+			m_PDControl8.SetCurSel(3);
 		sprintf_s(str,50,"%1.2f",m_PDPhase8);
 		SetDlgItemText(IDC_EDIT_PDPHASE8, str);
 		sprintf_s(str,50,"%1.2f",m_PShifter8);
@@ -1279,7 +1371,7 @@ char str[50];
 		SetDlgItemText(IDC_STATIC_POWER8, str);
 		sprintf_s(str,50,"%1.1f",atan2(DriveCurrent[8].getim(),DriveCurrent[8].getre())*180/pi);
 		SetDlgItemText(IDC_STATIC_PHASE8, str);
-		if(m_PDType8=="Shunt")
+		if(m_PDType8=="Shunt" || m_PDType8=="None")
 		{
 			GetDlgItem(IDC_EDIT_PDPHASE8)->EnableWindow(FALSE);
 			GetDlgItem(IDC_EDIT_PSHIFTER8)->EnableWindow(TRUE);
@@ -2367,6 +2459,12 @@ double prevphase=m_PDPhase2,hold,Pi=4*atan(1.0);
 		}
 		finpdz[2]=TowerPower[hipower]*50/TowerPower[2];
 	}//end tee
+	else if(m_PDType2=="None")
+	{
+		m_PDPhase2=0;
+		m_ACU2 = m_ACU2+prevphase;
+		finpdz[2]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2437,6 +2535,12 @@ double prevphase=m_PDPhase1,hold,Pi=4*atan(1.0);
 		}
 		finpdz[1]=TowerPower[hipower]*50/TowerPower[1];
 	}//end tee
+	else if(m_PDType1=="None")
+	{
+		m_PDPhase1=0;
+		m_ACU1 = m_ACU1+prevphase;
+		finpdz[1]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2507,6 +2611,12 @@ double prevphase=m_PDPhase3,hold,Pi=4*atan(1.0);
 		}
 		finpdz[3]=TowerPower[hipower]*50/TowerPower[3];
 	}//end tee
+	else if(m_PDType3=="None")
+	{
+		m_PDPhase3=0;
+		m_ACU3 = m_ACU3+prevphase;
+		finpdz[3]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2577,6 +2687,12 @@ double prevphase=m_PDPhase4,hold,Pi=4*atan(1.0);
 		}
 		finpdz[4]=TowerPower[hipower]*50/TowerPower[4];
 	}//end tee
+	else if(m_PDType4=="None")
+	{
+		m_PDPhase4=0;
+		m_ACU4 = m_ACU4+prevphase;
+		finpdz[4]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2647,6 +2763,12 @@ double prevphase=m_PDPhase5,hold,Pi=4*atan(1.0);
 		}
 		finpdz[5]=TowerPower[hipower]*50/TowerPower[5];
 	}//end tee
+	else if(m_PDType5=="None")
+	{
+		m_PDPhase5=0;
+		m_ACU5 = m_ACU5+prevphase;
+		finpdz[5]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2717,6 +2839,12 @@ double prevphase=m_PDPhase6,hold,Pi=4*atan(1.0);
 		}
 		finpdz[6]=TowerPower[hipower]*50/TowerPower[6];
 	}//end tee
+	else if(m_PDType6=="None")
+	{
+		m_PDPhase6=0;
+		m_ACU6 = m_ACU6+prevphase;
+		finpdz[6]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2787,6 +2915,12 @@ double prevphase=m_PDPhase7,hold,Pi=4*atan(1.0);
 		}
 		finpdz[7]=TowerPower[hipower]*50/TowerPower[7];
 	}//end tee
+	else if(m_PDType7=="None")
+	{
+		m_PDPhase7=0;
+		m_ACU7 = m_ACU7+prevphase;
+		finpdz[7]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2857,6 +2991,12 @@ double prevphase=m_PDPhase8,hold,Pi=4*atan(1.0);
 		}
 		finpdz[8]=TowerPower[hipower]*50/TowerPower[8];
 	}//end tee
+	else if(m_PDType8=="None")
+	{
+		m_PDPhase8=0;
+		m_ACU8 = m_ACU8+prevphase;
+		finpdz[8]=50;
+	}
 	for (i=1;i<=towers;i++)
 	{
 		if(FieldRatio[i]!=0)
@@ -2889,6 +3029,21 @@ void CDialogPhasing::OnCloseupUh()
 		break;
 		case 2:
 			uh=50;
+		break;
+		}
+	}
+	else if(CoilDBase==2 && HARRIS)
+	{
+		switch(m_uh.GetCurSel())
+		{
+		case 0:
+			uh=17;
+		break;
+		case 1:
+			uh=26;
+		break;
+		case 2:
+			uh=42;
 		break;
 		}
 	}

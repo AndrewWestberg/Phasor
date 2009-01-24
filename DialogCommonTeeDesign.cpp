@@ -12,6 +12,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 /////////////////////////////////////////////////////////////////////////////
 // CDialogCommonTeeDesign dialog
 
@@ -1136,14 +1138,14 @@ double cur[4];
 		IndIndex[i]=-1;
 	}
 
-	if(p_Phasor->getDatabase()==2) //pick one from Kintronics
+	if(p_Phasor->getDatabase()==2) //pick one from Kintronics or Harris
 	{
 		for(j=1;j<=3;j++)
 		{
 			if(index[j]==16 && index[j+3]==16)
 				IndIndex[j]=0;
 			else
-				for(i=211;i<=355;i++)//pick fixed inductors
+				for(i=211;i<=(HARRIS?234:355);i++)//pick fixed inductors
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>ind[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>cur[j]*p_Phasor->getSafetyCurrent())
@@ -1161,7 +1163,7 @@ double cur[4];
 			if(index[j]==16 && index[j+3]==16)
 				IndIndex[j]=0;
 			else
-				for(i=417;i<=524;i++)//pick fixed inductors
+				for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)//pick fixed inductors
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>ind[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>cur[j]*p_Phasor->getSafetyCurrent())
@@ -1179,7 +1181,7 @@ double cur[4];
 			if(index[j]==16 && index[j+3]==16)
 				IndIndex[j]=0;
 			else
-				for(i=597;i<=663;i++)//pick fixed inductors
+				for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)//pick fixed inductors
 				{
 					if(p_Phasor->m_ComponentList[i].Inductance>ind[j]*1.7 &&
 						p_Phasor->m_ComponentList[i].Current[1][1]>cur[j]*p_Phasor->getSafetyCurrent())

@@ -12,6 +12,8 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 /////////////////////////////////////////////////////////////////////////////
 // CDialogZeroDegPhaseDesign dialog
 
@@ -254,7 +256,7 @@ int i;
 IndIndex=0;
 	if(p_Phasor->getDatabase()==2) //pick one from Kintronics
 	{
-		for(i=356;i<=416;i++)//pick inleg inductor
+		for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>Ind*1.7 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>Current*p_Phasor->getSafetyCurrent())
@@ -266,7 +268,7 @@ IndIndex=0;
 	}
 	else if (p_Phasor->getDatabase()==3) //pick from Phasetek
 	{
-		for(i=525;i<=596;i++)//pick inleg inductor
+		for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>Ind*1.7 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>Current*p_Phasor->getSafetyCurrent())
@@ -278,7 +280,7 @@ IndIndex=0;
 	}
 	else //pick from LBA
 	{
-		for(i=664;i<=695;i++)//pick inleg inductor
+		for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>Ind*1.7 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>Current*p_Phasor->getSafetyCurrent())
@@ -362,7 +364,7 @@ double cur;
 
 	if(p_Phasor->getDatabase()==2) //pick one from Kintronics
 	{
-		for(i=356;i<=416;i++)//pick inleg inductor
+		for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -371,7 +373,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>416)
+		if((HARRIS && i>240) || i>416)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);
@@ -379,7 +381,7 @@ double cur;
 	}
 	else if (p_Phasor->getDatabase()==3) //pick from Phasetek
 	{
-		for(i=525;i<=596;i++)//pick inleg inductor
+		for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -388,7 +390,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>596)
+		if((HARRIS && i>420) || i>596)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);
@@ -396,7 +398,7 @@ double cur;
 	}
 	else //pick from LBA
 	{
-		for(i=664;i<=695;i++)//pick inleg inductor
+		for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 		{
 			if(p_Phasor->m_ComponentList[i].Inductance>=uh1 &&
 				p_Phasor->m_ComponentList[i].Current[1][1]>cur)
@@ -405,7 +407,7 @@ double cur;
 				break;
 			}
 		}
-		if(i>695)
+		if((HARRIS && i>519) || i>695)
 		{
 			p_Phasor->PushUnrealized(-1,uh1,cur,-1);
 			p_Phasor->Push(999);

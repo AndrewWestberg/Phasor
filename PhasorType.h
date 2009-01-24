@@ -29,6 +29,16 @@ public:
 										   // variable inductors start at 525-596 for Phasetek
 										   // fixed ind start at 597-663 for LBA
 										   // variable ind start at 664-695 for LBA
+//Harris component list
+//	CPhasorComponent m_ComponentList[520]; // capacitors start at 1-210. 
+//										   // fixed inductors start at 211-234 for Harris
+//										   // variable inductors start at 235-240 for Harris
+//										   // fixed inductors start at 241-348 for Phasetek
+//										   // variable inductors start at 349-420 for Phasetek
+//										   // fixed ind start at 421-487 for LBA
+//										   // variable ind start at 488-519 for LBA
+//
+
 	int PartsList[500]; //list starts at zero
 	int CurrentPart;
     BOOL towercoilFlags[500]; //list of which parts in the partslist are tower coils
@@ -64,6 +74,7 @@ public:
 	double TlineVelocity[4][9];
 	double TlinePhase[4][9];
 	double SystemPower[4];
+	double TLineAdjustment[4]; //adjustment for Harris
 	int Modes;
 	CString ModeName[4];
 	CString Call;

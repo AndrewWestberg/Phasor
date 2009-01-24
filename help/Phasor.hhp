@@ -1,6 +1,12 @@
 [OPTIONS]
+Compatibility=1.1 or later
+Compiled file=Phasor.chm
 Contents file=phasor.hhc
+Default topic=html\phas3mnn.htm
+Display compile progress=No
 Index file=Phasor.hhk
+Language=0x409 English (United States)
+
 
 [FILES]
 html\phas3mnn.htm
@@ -44,3 +50,7 @@ html\phas5qk3.htm
 html\phas8nqm.htm
 html\phas122b.htm
 html\phas8bw3.htm
+html\tlineadjust.htm
+
+[INFOTYPES]
+

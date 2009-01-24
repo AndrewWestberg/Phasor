@@ -16,6 +16,7 @@ static char THIS_FILE[]=__FILE__;
 using namespace std;
 
 long progresscount=0;
+extern BOOL HARRIS;
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
@@ -48,7 +49,7 @@ char str[300];
 
 	sprintf_s(str,"%s",AfxGetApp()->m_pszHelpFilePath);
 	str[strlen(AfxGetApp()->m_pszHelpFilePath)-10]=0;
-	strcat_s(str,300,"parts.dat");
+	strcat_s(str,300,HARRIS?"parts_h.dat":"parts.dat");
 	infile.open(str);
 	for(i=1;i<=210;i++)
 	{
@@ -78,7 +79,7 @@ char str[300];
 		m_ComponentList[i].Inductance=0;
 		m_ComponentList[i].Variable=FALSE;
 	}
-	for(i=211;i<=355;i++)
+	for(i=211;i<=(HARRIS?234:355);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -87,7 +88,7 @@ char str[300];
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Variable=FALSE;
 	}
-	for(i=356;i<=416;i++)
+	for(i=(HARRIS?234:356);i<=(HARRIS?240:416);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -96,7 +97,7 @@ char str[300];
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Variable=TRUE;
 	}
-	for(i=417;i<=524;i++)
+	for(i=(HARRIS?241:417);i<=(HARRIS?348:524);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -105,7 +106,7 @@ char str[300];
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Variable=FALSE;
 	}
-	for(i=525;i<=596;i++)
+	for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -114,7 +115,7 @@ char str[300];
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Variable=TRUE;
 	}
-	for(i=597;i<=663;i++)
+	for(i=(HARRIS?421:597);i<=(HARRIS?487:663);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -123,7 +124,7 @@ char str[300];
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Variable=FALSE;
 	}
-	for(i=664;i<=695;i++)
+	for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)
 	{
 		infile.getline(str,100,'\n');
 		m_ComponentList[i].Description[1]=str;
@@ -163,6 +164,7 @@ char str[300];
 		BusImped[i].Setcomplex(0.0,0.0);
 		hipower[i]=0;
 		uh[i]=35;
+		if(HARRIS) TLineAdjustment[i] = 0;
 		for(j=0;j<=3;j++)
 		{
 			CPTeeCap[i][j]=0.0;
@@ -1086,7 +1088,7 @@ int CPhasorType::Top()
 	return(PartsList[CurrentPart-1]);
 }
 
-int CPhasorType::getDatabase() // this function returns kintronics, phasetek, or Lba
+int CPhasorType::getDatabase() // this function returns kintronics/Harris, phasetek, or Lba
 {
 	return(m_CoilDBase);
 }
@@ -1106,6 +1108,26 @@ void CPhasorType::FileBuild()
 int i,j,k,l,m,n,f; //f is the file pointer
 double inc;
 Cmplx tempimp;
+
+//calculate tline lengths after adjustment
+double tlinelen[4][9];
+
+if(HARRIS)
+{
+	for(i=1;i<=Modes;i++)
+	{
+		for(j=1;j<=Towers;j++)
+		{
+			if(TowerPower[i][j] > 0) //add adjustment
+			{
+				tlinelen[i][j] = TlineLength[i][j] + (TLineAdjustment[i]/360)*(984/Frequency);
+			}
+			else //subtract adjustment
+				tlinelen[i][j] = TlineLength[i][j] - (TLineAdjustment[i]/360)*(984/Frequency);
+		}
+	}
+	//end adjustment of tline lengths
+}
 	
 	for(i=0;i<=3;i++)
 		for(j=0;j<=349;j++)
@@ -1123,7 +1145,7 @@ Cmplx tempimp;
 				{
 					sprintf_s(WCAP[i][f],"TL 50. 10 %d 100. 1.",j*100+50);f++;
 					sprintf_s(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
-						TlineVelocity[i][j],TlineLength[i][j]);f++;
+						TlineVelocity[i][j],HARRIS?tlinelen[i][j]:TlineLength[i][j]);f++;
 				}
 			}
 			for(j=1;j<=Towers;j++)
@@ -1186,7 +1208,7 @@ Cmplx tempimp;
 				if(FieldRatio[i][j]!=0)
 				{
 					sprintf_s(WCAP[i][f],"TL 50.0 %d %d %1.4f %1.4f",j*100+50,j*100+75,
-						TlineVelocity[i][j],TlineLength[i][j]);f++;
+						TlineVelocity[i][j],HARRIS?tlinelen[i][j]:TlineLength[i][j]);f++;
 				}
 			}
 			for(j=1;j<=Towers;j++)
@@ -1240,11 +1262,14 @@ Cmplx tempimp;
 			{
 				if(FieldRatio[i][j]==0)
 					continue;
-				if(PDType[i][j]=="Shunt")
+				if(PDType[i][j]=="Shunt" || (HARRIS && PDType[i][j]=="None"))
 				{
 					if(hipower[i]==j)
 					{
-						sprintf_s(WCAP[i][f],"L %d 100 0",uh[i]);f++;
+						if(PDType[i][j]!="None")
+						{
+							sprintf_s(WCAP[i][f],"L %d 100 0",uh[i]);f++;
+						}
 					}
 					else
 					{

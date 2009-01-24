@@ -23,6 +23,7 @@ static char THIS_FILE[] = __FILE__;
 
 //global vars
 BOOL b_IsImporting=FALSE;
+BOOL HARRIS=FALSE;
 
 /* C:\Development\WestbergConsulting\Projects\Phasor\nitrolm\920ScqM1rKHUVKwm6EZ8.ser (12/15/2008 11:08:32 AM)
    StartOffset: 00000000, EndOffset: 000000A1, Length: 000000A2 */
@@ -119,6 +120,31 @@ CString Key;
 
 	LoadStdProfileSettings();  // Load standard INI file options (including MRU)
 
+	//do nitrolm checking
+	//make sure we have a nitrolm license
+	addProductKey(PHASOR_PRODUCT, phasorKey, 162);
+	int ret = DoNitroLMLogin();
+	
+	if(ret != RESPONSE_OK)
+	{
+		return FALSE;
+	}
+
+	LPNAMEVALUE val = getCustomValue("", PHASOR_PRODUCT, "HARRIS");
+	if(val != NULL)
+	{
+		if(_strcmpi(val->value, "true")==0)
+			HARRIS = TRUE;
+		else
+			HARRIS = FALSE;
+
+		freeCustomValue(val);
+	}
+	else
+	{
+		HARRIS = FALSE;
+	}
+
 	// Register the application's document templates.  Document templates
 	//  serve as the connection between documents, frame windows and views.
 
@@ -142,16 +168,6 @@ CString Key;
 	m_pMainWnd->ShowWindow(SW_SHOW);
 	m_pMainWnd->UpdateWindow();
 
-	//do nitrolm checking
-	//make sure we have a nitrolm license
-	addProductKey(PHASOR_PRODUCT, phasorKey, 162);
-	int ret = DoNitroLMLogin();
-	
-	if(ret != RESPONSE_OK)
-	{
-		return FALSE;
-	}
-	
 CDialogRunOnce dlg;
 POSITION p=pDocTemplate->GetFirstDocPosition();
 	CPhasorDoc *pDoc=dynamic_cast<CPhasorDoc *>(pDocTemplate->GetNextDoc(p));

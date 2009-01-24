@@ -15,6 +15,7 @@ static char THIS_FILE[] = __FILE__;
 
 //global var link
 extern BOOL b_IsImporting;
+extern BOOL HARRIS;
 
 /////////////////////////////////////////////////////////////////////////////
 // CPhasorDoc
@@ -146,6 +147,8 @@ double re,im;
 			ar << m_Phasor.hipower[i];
 			ar << m_Phasor.SingleTower[i];
 			ar << m_Phasor.uh[i];
+			if(HARRIS)
+				ar << m_Phasor.TLineAdjustment[i];
 			for(j=1;j<=8;j++)
 			{
 				ar << PShifterDesigned[i][j];//these are [4][9] items
@@ -288,7 +291,13 @@ double re,im;
 	{
 		int version;
 		ar >> version;
-		if(version < 211)
+		if(version < 211 && HARRIS)
+		{
+			m_Phasor.AnalysisFrequency = version;
+			version = 210;
+			ar >> position;
+		}
+		else if(version < 211)
 		{
 			position = version;
 			version = 210;
@@ -335,6 +344,8 @@ double re,im;
 			ar >> m_Phasor.hipower[i];
 			ar >> m_Phasor.SingleTower[i];
 			ar >> m_Phasor.uh[i];
+			if(HARRIS)
+				ar >> m_Phasor.TLineAdjustment[i];
 			for(j=1;j<=8;j++)
 			{
 				ar >> PShifterDesigned[i][j];//these are [4][9] items
@@ -361,7 +372,7 @@ double re,im;
 				ar >> m_Phasor.uhtop[i][j];
 				ar >> m_Phasor.uhbottom[i][j];
 				ar >> m_Phasor.uhmutual[i][j];
-				if(b_IsImporting)
+				if(b_IsImporting || (HARRIS && version < 211))
 				{
 					for(k=1;k<=8;k++)
 					{
@@ -444,13 +455,14 @@ double re,im;
             ar >> m_Phasor.UnrealizedParts[i].voltage;
 			ar >> m_Phasor.ExcludePart[i];
         }
-		if(b_IsImporting)
+		if(b_IsImporting || (HARRIS && version < 211))
 		{
 			for(i=0;i<=3;i++)
 				for(j=0;j<=349;j++)
 					for(k=0;k<=254;k++)
 						ar >> m_Phasor.WCAP[i][j][k];
-			m_Phasor.AnalysisFrequency = 1;
+			if(!HARRIS) //we read in analysis freq above for HARRIS old version
+				m_Phasor.AnalysisFrequency = 1;
 			if(position == 64)
 				position = 65;
 		}
@@ -801,7 +813,7 @@ void CPhasorDoc::OnMyProperties()
 		Prefer.m_Accessories.m_CoilDatabase="1 :  LBA";
 	else
 		if(m_Phasor.m_CoilDBase==2)
-			Prefer.m_Accessories.m_CoilDatabase="2 :  Kintronics";
+			Prefer.m_Accessories.m_CoilDatabase=HARRIS?"2 :  Harris" : "2 :  Kintronics";
 		else
 			if(m_Phasor.m_CoilDBase==3)
 				Prefer.m_Accessories.m_CoilDatabase="3 :  Phasetek";
@@ -1457,6 +1469,7 @@ double omega;
 	CDialogCommonTeeDesign dlg10;
 	CDialogZeroDegPhaseDesign dlg11;
 	CDialogAnalysisFreq dlg12;
+	CDialogTLineAdjust dlg13;
 
 	BOOL cont=TRUE;
 	static int i,j;
@@ -1703,7 +1716,7 @@ double omega;
 				PShifterDesigned[1][1]=FALSE;
 			if (m_Phasor.FieldRatio[1][1]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][1]=="Shunt")
+				if (m_Phasor.PDType[1][1]=="Shunt" || m_Phasor.PDType[1][1]=="None")
 				{
 					if(m_Phasor.PShifter[1][1]==0)//design zero degree PShifter
 					{
@@ -1825,7 +1838,7 @@ double omega;
 				PShifterDesigned[1][2]=FALSE;
 			if (m_Phasor.FieldRatio[1][2]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][2]=="Shunt")
+				if (m_Phasor.PDType[1][2]=="Shunt" || m_Phasor.PDType[1][2]=="None")
 				{
 					if(m_Phasor.PShifter[1][2]==0)//design zero degree PShifter
 					{
@@ -1953,7 +1966,7 @@ double omega;
 				PShifterDesigned[1][3]=FALSE;
 			if (m_Phasor.FieldRatio[1][3]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][3]=="Shunt")
+				if (m_Phasor.PDType[1][3]=="Shunt" || m_Phasor.PDType[1][3]=="None")
 				{
 					if(m_Phasor.PShifter[1][3]==0)//design zero degree PShifter
 					{
@@ -2081,7 +2094,7 @@ double omega;
 				PShifterDesigned[1][4]=FALSE;
 			if (m_Phasor.FieldRatio[1][4]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][4]=="Shunt")
+				if (m_Phasor.PDType[1][4]=="Shunt" || m_Phasor.PDType[1][4]=="None")
 				{
 					if(m_Phasor.PShifter[1][4]==0)//design zero degree PShifter
 					{
@@ -2209,7 +2222,7 @@ double omega;
 				PShifterDesigned[1][5]=FALSE;
 			if (m_Phasor.FieldRatio[1][5]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][5]=="Shunt")
+				if (m_Phasor.PDType[1][5]=="Shunt" || m_Phasor.PDType[1][5]=="None")
 				{
 					if(m_Phasor.PShifter[1][5]==0)//design zero degree PShifter
 					{
@@ -2337,7 +2350,7 @@ double omega;
 				PShifterDesigned[1][6]=FALSE;
 			if (m_Phasor.FieldRatio[1][6]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][6]=="Shunt")
+				if (m_Phasor.PDType[1][6]=="Shunt" || m_Phasor.PDType[1][6]=="None")
 				{
 					if(m_Phasor.PShifter[1][6]==0)//design zero degree PShifter
 					{
@@ -2465,7 +2478,7 @@ double omega;
 				PShifterDesigned[1][7]=FALSE;
 			if (m_Phasor.FieldRatio[1][7]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][7]=="Shunt")
+				if (m_Phasor.PDType[1][7]=="Shunt" || m_Phasor.PDType[1][7]=="None")
 				{
 					if(m_Phasor.PShifter[1][7]==0)//design zero degree PShifter
 					{
@@ -2593,7 +2606,7 @@ double omega;
 				PShifterDesigned[1][8]=FALSE;
 			if (m_Phasor.FieldRatio[1][8]!=0 && !m_Phasor.SingleTower[1])
 			{
-				if (m_Phasor.PDType[1][8]=="Shunt")
+				if (m_Phasor.PDType[1][8]=="Shunt" || m_Phasor.PDType[1][8]=="None")
 				{
 					if(m_Phasor.PShifter[1][8]==0)//design zero degree PShifter
 					{
@@ -2737,7 +2750,7 @@ double omega;
 				PShifterDesigned[2][1]=FALSE;
 			if (m_Phasor.FieldRatio[2][1]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][1]=="Shunt")
+				if (m_Phasor.PDType[2][1]=="Shunt" || m_Phasor.PDType[2][1]=="None")
 				{
 					if(m_Phasor.PShifter[2][1]==0)//design zero degree PShifter
 					{
@@ -2839,7 +2852,7 @@ double omega;
 				PShifterDesigned[2][2]=FALSE;
 			if (m_Phasor.FieldRatio[2][2]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][2]=="Shunt")
+				if (m_Phasor.PDType[2][2]=="Shunt" || m_Phasor.PDType[2][2]=="None")
 				{
 					if(m_Phasor.PShifter[2][2]==0)//design zero degree PShifter
 					{
@@ -2946,7 +2959,7 @@ double omega;
 				PShifterDesigned[2][3]=FALSE;
 			if (m_Phasor.FieldRatio[2][3]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][3]=="Shunt")
+				if (m_Phasor.PDType[2][3]=="Shunt" || m_Phasor.PDType[2][3]=="None")
 				{
 					if(m_Phasor.PShifter[2][3]==0)//design zero degree PShifter
 					{
@@ -3053,7 +3066,7 @@ double omega;
 				PShifterDesigned[2][4]=FALSE;
 			if (m_Phasor.FieldRatio[2][4]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][4]=="Shunt")
+				if (m_Phasor.PDType[2][4]=="Shunt" || m_Phasor.PDType[2][4]=="None")
 				{
 					if(m_Phasor.PShifter[2][4]==0)//design zero degree PShifter
 					{
@@ -3160,7 +3173,7 @@ double omega;
 				PShifterDesigned[2][5]=FALSE;
 			if (m_Phasor.FieldRatio[2][5]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][5]=="Shunt")
+				if (m_Phasor.PDType[2][5]=="Shunt" || m_Phasor.PDType[2][5]=="None")
 				{
 					if(m_Phasor.PShifter[2][5]==0)//design zero degree PShifter
 					{
@@ -3267,7 +3280,7 @@ double omega;
 				PShifterDesigned[2][6]=FALSE;
 			if (m_Phasor.FieldRatio[2][6]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][6]=="Shunt")
+				if (m_Phasor.PDType[2][6]=="Shunt" || m_Phasor.PDType[2][6]=="None")
 				{
 					if(m_Phasor.PShifter[2][6]==0)//design zero degree PShifter
 					{
@@ -3374,7 +3387,7 @@ double omega;
 				PShifterDesigned[2][7]=FALSE;
 			if (m_Phasor.FieldRatio[2][7]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][7]=="Shunt")
+				if (m_Phasor.PDType[2][7]=="Shunt" || m_Phasor.PDType[2][7]=="None")
 				{
 					if(m_Phasor.PShifter[2][7]==0)//design zero degree PShifter
 					{
@@ -3481,7 +3494,7 @@ double omega;
 				PShifterDesigned[2][8]=FALSE;
 			if (m_Phasor.FieldRatio[2][8]!=0 && !m_Phasor.SingleTower[2] && m_Phasor.Modes>=2)
 			{
-				if (m_Phasor.PDType[2][8]=="Shunt")
+				if (m_Phasor.PDType[2][8]=="Shunt" || m_Phasor.PDType[2][8]=="None")
 				{
 					if(m_Phasor.PShifter[2][8]==0)//design zero degree PShifter
 					{
@@ -3605,7 +3618,7 @@ double omega;
 				PShifterDesigned[3][1]=FALSE;
 			if (m_Phasor.FieldRatio[3][1]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][1]=="Shunt")
+				if (m_Phasor.PDType[3][1]=="Shunt" || m_Phasor.PDType[3][1]=="None")
 				{
 					if(m_Phasor.PShifter[3][1]==0)//design zero degree PShifter
 					{
@@ -3679,7 +3692,7 @@ double omega;
 				PShifterDesigned[3][2]=FALSE;
 			if (m_Phasor.FieldRatio[3][2]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][2]=="Shunt")
+				if (m_Phasor.PDType[3][2]=="Shunt" || m_Phasor.PDType[3][2]=="None")
 				{
 					if(m_Phasor.PShifter[3][2]==0)//design zero degree PShifter
 					{
@@ -3757,7 +3770,7 @@ double omega;
 				PShifterDesigned[3][3]=FALSE;
 			if (m_Phasor.FieldRatio[3][3]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][3]=="Shunt")
+				if (m_Phasor.PDType[3][3]=="Shunt" || m_Phasor.PDType[3][3]=="None")
 				{
 					if(m_Phasor.PShifter[3][3]==0)//design zero degree PShifter
 					{
@@ -3835,7 +3848,7 @@ double omega;
 				PShifterDesigned[3][4]=FALSE;
 			if (m_Phasor.FieldRatio[3][4]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][4]=="Shunt")
+				if (m_Phasor.PDType[3][4]=="Shunt" || m_Phasor.PDType[3][4]=="None")
 				{
 					if(m_Phasor.PShifter[3][4]==0)//design zero degree PShifter
 					{
@@ -3913,7 +3926,7 @@ double omega;
 				PShifterDesigned[3][5]=FALSE;
 			if (m_Phasor.FieldRatio[3][5]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][5]=="Shunt")
+				if (m_Phasor.PDType[3][5]=="Shunt" || m_Phasor.PDType[3][5]=="None")
 				{
 					if(m_Phasor.PShifter[3][5]==0)//design zero degree PShifter
 					{
@@ -3991,7 +4004,7 @@ double omega;
 				PShifterDesigned[3][6]=FALSE;
 			if (m_Phasor.FieldRatio[3][6]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][6]=="Shunt")
+				if (m_Phasor.PDType[3][6]=="Shunt" || m_Phasor.PDType[3][6]=="None")
 				{
 					if(m_Phasor.PShifter[3][6]==0)//design zero degree PShifter
 					{
@@ -4069,7 +4082,7 @@ double omega;
 				PShifterDesigned[3][7]=FALSE;
 			if (m_Phasor.FieldRatio[3][7]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][7]=="Shunt")
+				if (m_Phasor.PDType[3][7]=="Shunt" || m_Phasor.PDType[3][7]=="None")
 				{
 					if(m_Phasor.PShifter[3][7]==0)//design zero degree PShifter
 					{
@@ -4147,7 +4160,7 @@ double omega;
 				PShifterDesigned[3][8]=FALSE;
 			if (m_Phasor.FieldRatio[3][8]!=0 && !m_Phasor.SingleTower[3] && m_Phasor.Modes>=3)
 			{
-				if (m_Phasor.PDType[3][8]=="Shunt")
+				if (m_Phasor.PDType[3][8]=="Shunt" || m_Phasor.PDType[3][8]=="None")
 				{
 					if(m_Phasor.PShifter[3][8]==0)//design zero degree PShifter
 					{
@@ -4220,7 +4233,17 @@ double omega;
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		
-		case 65: //do analysis frequency
+		case 65: 
+			if(HARRIS)
+			{
+				//do TLine Adjustments
+				i = DoDlg13(dlg13);
+			}
+			if(i==0) i=1;
+			position+=i;
+			break;
+
+		case 66: //do analysis frequency
 			dlg12.m_AnalysisFrequency = m_Phasor.AnalysisFrequency;
 			i = dlg12.DoModal();
 			if(i == IDOK)
@@ -4238,7 +4261,8 @@ double omega;
 			}
 			position += i;
 			break;
-		case 66: //do system analysis
+
+		case 67: //do system analysis
 			BeginWaitCursor();
 			m_Phasor.MmaDrive(pView->GetParentFrame()->m_hWnd);
 			m_Phasor.FileBuild();
@@ -4253,7 +4277,7 @@ double omega;
 
 		default:
 			i=0;
-			position=65;
+			position=66;
 			break;
 		}//end switch
 		
@@ -4439,13 +4463,34 @@ int CPhasorDoc::DoDlg11(CDialogZeroDegPhaseDesign &dlg11, double Frequency,
 		return 0;
 }
 
+int CPhasorDoc::DoDlg13(CDialogTLineAdjust &dlg13)
+{
+	dlg13.m_TLinePhase1 = m_Phasor.TLineAdjustment[1];
+	dlg13.m_TLinePhase2 = m_Phasor.TLineAdjustment[2];
+	dlg13.m_TLinePhase3 = m_Phasor.TLineAdjustment[3];
+	dlg13.p_Phasor = &m_Phasor;
+	
+	int i=dlg13.DoModal();
+	if(i!=IDCANCEL)
+		if(i==IDOK)
+		{
+			m_Phasor.TLineAdjustment[1] = dlg13.m_TLinePhase1;
+			m_Phasor.TLineAdjustment[2] = dlg13.m_TLinePhase2;
+			m_Phasor.TLineAdjustment[3] = dlg13.m_TLinePhase3;
+			return 1;
+		}
+		else
+			return -1;
+	else
+		return 0;
+}
 void CPhasorDoc::RealizeTowerCoil(double ind, double cur)
 {
 int i;
 int IndIndex=0;
-	if(m_Phasor.getDatabase()==2) //pick one from Kintronics
+	if(m_Phasor.getDatabase()==2) //pick one from Kintronics/Harris
 	{
-		for(i=356;i<=416;i++)//pick inleg inductor
+		for(i=(HARRIS?235:356);i<=(HARRIS?240:416);i++)//pick inleg inductor
 		{
 			if(m_Phasor.m_ComponentList[i].Inductance>ind &&
 				m_Phasor.m_ComponentList[i].Current[1][1]>cur*m_Phasor.getSafetyCurrent())
@@ -4457,7 +4502,7 @@ int IndIndex=0;
 	}
 	else if (m_Phasor.getDatabase()==3) //pick from Phasetek
 	{
-		for(i=525;i<=596;i++)//pick inleg inductor
+		for(i=(HARRIS?349:525);i<=(HARRIS?420:596);i++)//pick inleg inductor
 		{
 			if(m_Phasor.m_ComponentList[i].Inductance>ind &&
 				m_Phasor.m_ComponentList[i].Current[1][1]>cur*m_Phasor.getSafetyCurrent())
@@ -4469,7 +4514,7 @@ int IndIndex=0;
 	}
 	else //pick from LBA
 	{
-		for(i=664;i<=695;i++)//pick inleg inductor
+		for(i=(HARRIS?488:664);i<=(HARRIS?519:695);i++)//pick inleg inductor
 		{
 			if(m_Phasor.m_ComponentList[i].Inductance>ind &&
 				m_Phasor.m_ComponentList[i].Current[1][1]>cur*m_Phasor.getSafetyCurrent())

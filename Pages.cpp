@@ -11,6 +11,8 @@
 static char BASED_CODE THIS_FILE[] = __FILE__;
 #endif
 
+extern BOOL HARRIS;
+
 IMPLEMENT_DYNCREATE(CPropAccessories, CPropertyPage)
 IMPLEMENT_DYNCREATE(CPropDesign, CPropertyPage)
 IMPLEMENT_DYNCREATE(CPropPwrDivTypes, CPropertyPage)
@@ -264,9 +266,14 @@ BOOL CPropAccessories::OnInitDialog()
 	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
                   m_hWnd,IDD,96.0); // 96 is the DPI
 
+	//add strings here instead of from rc file
+	m_ComboCoilDBase.AddString("1 :  LBA");
+	m_ComboCoilDBase.AddString(HARRIS?"2 :  Harris":"2 :  Kintronics");
+	m_ComboCoilDBase.AddString("3 :  Phasetek");
+
 	if (m_CoilDatabase=="1 :  LBA")
 		m_ComboCoilDBase.SetCurSel(0);
-	else if(m_CoilDatabase=="2 :  Kintronics")
+	else if(m_CoilDatabase=="2 :  Kintronics" || m_CoilDatabase=="2 :  Harris")
 		m_ComboCoilDBase.SetCurSel(1);
 	else
 		m_ComboCoilDBase.SetCurSel(2);
