@@ -4,6 +4,7 @@ Source: nitrolm\nitrolm.dll; DestDir: {app}
 Source: PhasorProfessional\UpdateClient\PhasorProfessionalUpdate.exe; DestDir: {app}
 Source: help\Phasor.chm; DestDir: {app}
 Source: parts.dat; DestDir: {app}
+Source: parts_h.dat; DestDir: {app}
 [Setup]
 MinVersion=0,5.0.2195
 AppCopyright=Westberg Consulting 1999-2008

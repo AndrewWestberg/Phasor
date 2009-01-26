@@ -11,8 +11,11 @@
 
 class CPhasorView : public CScrollView
 {
-protected: // create from serialization only
+public:
 	CPhasorView();
+	virtual ~CPhasorView();
+
+protected: // create from serialization only
 	DECLARE_DYNCREATE(CPhasorView)
 
 // Attributes
@@ -29,17 +32,14 @@ public:
 	virtual void OnDraw(CDC* pDC);  // overridden to draw this view
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 	virtual void OnPrepareDC(CDC* pDC, CPrintInfo* pInfo = NULL);
-	protected:
 	virtual void OnInitialUpdate(); // called first time after construct
+	protected:
 	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	//}}AFX_VIRTUAL
 
-// Implementation
-public:
-	virtual ~CPhasorView();
 #ifdef _DEBUG
 	virtual void AssertValid() const;
 	virtual void Dump(CDumpContext& dc) const;
@@ -57,8 +57,6 @@ protected:
 private:
 	void MainAux(CDC *pDC, CString &label);
     void TowerCoil(CDC *pDC, char *label, CString& klabel, CString &modename);
-	void RealizeTowerCoilLabels();
-	void CountPart(CPhasorDoc *pDoc,int x, int num=1,char *comp=0);
 	void TCT(CDC *pDC);
 	void ACU(CDC *pDC, int c1, int l1, int c2, int l2, int c3, int l3, double phase);
 	void CommonACU(CDC *pDC,int c1, int c4, int l1,int c2, int c5, int l2, int c3, int c6, int l3, double phase1,double phase2);
@@ -96,12 +94,10 @@ private:
 	void OutCs(CDC *pDC, int x, int y, Cmplx &c);
 	void SSTextOut(CDC* pDC, CString data , CRect* drawRect, int justification);
 	void inc(CDC *pDC, int i);
-	void DrawView6(CPhasorDoc *pDoc, CDC *pDC);
 	void DrawView5(CPhasorDoc *pDoc, CDC *pDC);
 	void DrawView4(CPhasorDoc *pDoc, CDC *pDC);
 	void DrawView3(CPhasorDoc *pDoc, CDC *pDC);
 	void DrawView2(CPhasorDoc *pDoc, CDC *pDC);
-	void DrawView1(CPhasorDoc *pDoc, CDC *pDC);
 COLORREF black,red,green,blue,grey;
 CPen *blackPen;
 CPen *thinblackPen;
@@ -112,16 +108,16 @@ CPen *greyPen;
 CPen *blackdottedPen;
 CFont *myFont, *labelFont;
 CBrush *blackBrush, *whiteBrush;
-int y,x,maxpages,viewy,homeX,homeY,part;
+int y,x,maxpages,viewy,homeX,homeY;
 int height,width,currentpage,maxX,xpages,ypages;
-CString label;
 BOOL aflag,bflag; //aflag is for switches going to mode 2
 CPoint a,b;					 //bflag is for switches going to mode 3
+int part;
+CString label;
 struct counterstruct{
     CString Description;
     int count;
 }partcount[696];
-char towercoilLabels[16][5];
 HENHMETAFILE hMeta;
 HMETAFILE hMetaFile;
 };

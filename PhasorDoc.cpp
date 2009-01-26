@@ -4,6 +4,7 @@
 #include "Phasor.h"
 #include "PhasorDoc.h"
 #include "Properties.h"
+#include "DataView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -28,16 +29,16 @@ BEGIN_MESSAGE_MAP(CPhasorDoc, CDocument)
 	ON_COMMAND(ID_VIEW_VIEW2, OnViewView2)
 	ON_COMMAND(ID_VIEW_VIEW3, OnViewView3)
 	ON_COMMAND(ID_VIEW_VIEW4, OnViewView4)
+	ON_COMMAND(ID_VIEW_VIEW5, OnViewView5)
+	ON_COMMAND(ID_VIEW_VIEW6, OnViewView6)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW1, OnUpdateViewView1)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW2, OnUpdateViewView2)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW3, OnUpdateViewView3)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW4, OnUpdateViewView4)
-	ON_COMMAND(ID_PROPERTIES, OnMyProperties)
-	ON_COMMAND(ID_VIEW_VIEW5, OnViewView5)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW5, OnUpdateViewView5)
-	ON_COMMAND(ID_DO_WIZARD, OnDoWizard)
-	ON_COMMAND(ID_VIEW_VIEW6, OnViewView6)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_VIEW6, OnUpdateViewView6)
+	ON_COMMAND(ID_PROPERTIES, OnMyProperties)
+	ON_COMMAND(ID_DO_WIZARD, OnDoWizard)
 	ON_COMMAND(ID_WCAP, OnWcap)
 	ON_UPDATE_COMMAND_UI(ID_WCAP, OnUpdateWcap)
 	ON_COMMAND(ID_PLIST, OnPlist)
@@ -557,39 +558,48 @@ BOOL CPhasorDoc::OnOpenDocument(LPCTSTR lpszPathName)
 	return TRUE;
 }
 
+
 void CPhasorDoc::OnViewView1() 
 {
 	m_currentView=1;
+	((CPhasorApp*)AfxGetApp())->SwitchView(0);
+	((CDataView*)((CFrameWnd*)AfxGetMainWnd())->GetActiveView())->Refresh();
 	UpdateAllViews(NULL);
 }
 
 void CPhasorDoc::OnViewView2() 
 {
 	m_currentView=2;
+	((CPhasorApp*)AfxGetApp())->SwitchView(1);
 	UpdateAllViews(NULL);
 }
 
 void CPhasorDoc::OnViewView3() 
 {
 	m_currentView=3;
+	((CPhasorApp*)AfxGetApp())->SwitchView(1);
 	UpdateAllViews(NULL);
 }
 
 void CPhasorDoc::OnViewView4() 
 {
 	m_currentView=4;
+	((CPhasorApp*)AfxGetApp())->SwitchView(1);
 	UpdateAllViews(NULL);
 }
 
 void CPhasorDoc::OnViewView5() 
 {
 	m_currentView=5;
+	((CPhasorApp*)AfxGetApp())->SwitchView(1);
 	UpdateAllViews(NULL);
 }
 
 void CPhasorDoc::OnViewView6() 
 {
 	m_currentView=6;
+	((CPhasorApp*)AfxGetApp())->SwitchView(0);
+	((CDataView*)((CFrameWnd*)AfxGetMainWnd())->GetActiveView())->Refresh();
 	UpdateAllViews(NULL);
 }
 
@@ -4283,6 +4293,10 @@ double omega;
 		
 		if(i==0)
 			cont=FALSE;
+
+		if(m_currentView == 1 || m_currentView == 6)
+			((CDataView*)((CFrameWnd*)AfxGetMainWnd())->GetActiveView())->Refresh();
+
 	}//end while
 	m_currentView=1;
 	UpdateAllViews(NULL);//draw the views when we exit the wizard

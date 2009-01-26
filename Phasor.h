@@ -18,12 +18,14 @@
 // See Phasor.cpp for the implementation of this class
 //
 
+#define NUMVIEWS 2
+
 class CPhasorApp : public CWinApp
 {
 public:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	CPhasorApp();
-
+    CView * SwitchView( UINT nIndex );    // Switch between views
 
 // Overrides
 	// ClassWizard generated virtual function overrides
@@ -44,6 +46,11 @@ public:
 
 private:
 	int DoNitroLMLogin(const char *message=NULL);
+
+protected:
+    CView * m_pViews[NUMVIEWS];
+    // Index to current view
+    UINT m_nCurView;    
 
 public:
 	virtual int ExitInstance();

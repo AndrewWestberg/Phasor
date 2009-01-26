@@ -223,6 +223,10 @@
 			Filter="cpp;c;cxx;rc;def;r;odl;idl;hpj;bat"
 			>
 			<File
+				RelativePath=".\DataView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\DialogAnalysisFreq.cpp"
 				>
 			</File>
@@ -787,6 +791,10 @@
 			>
 			<File
 				RelativePath=".\Cmplx.h"
+				>
+			</File>
+			<File
+				RelativePath=".\DataView.h"
 				>
 			</File>
 			<File

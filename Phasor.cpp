@@ -7,6 +7,7 @@
 #include "MainFrm.h"
 #include "PhasorDoc.h"
 #include "PhasorView.h"
+#include "DataView.h"
 #include <math.h>
 #include "Splash.h"
 #include ".\phasor.h"
@@ -153,7 +154,7 @@ CString Key;
 		IDR_MAINFRAME,
 		RUNTIME_CLASS(CPhasorDoc),
 		RUNTIME_CLASS(CMainFrame),       // main SDI frame window
-		RUNTIME_CLASS(CPhasorView));
+		RUNTIME_CLASS(CDataView));
 	AddDocTemplate(pDocTemplate);
 
 	// Parse command line for standard shell commands, DDE, file open
@@ -163,6 +164,60 @@ CString Key;
 	// Dispatch commands specified on the command line
 	if (!ProcessShellCommand(cmdInfo))
 		return FALSE;
+
+    /*** Begin modification of default InitInstance ***/
+    
+    m_nCurView = 0;        // Save index of the currently active view class
+    
+    // Keep array of views as member of WinApp
+    
+    CView* pActiveView = ((CFrameWnd*) m_pMainWnd)->GetActiveView();
+
+    m_pViews[0] = pActiveView;
+    m_pViews[1] = (CView*) new CPhasorView;
+    
+    CDocument* pCurrentDoc =
+     ((CFrameWnd*) m_pMainWnd)->GetActiveDocument();
+    
+    // Initialize a CCreateContext to point to the active document.
+    // With this context, the new view is added to the document
+    // when the view is created in CView::OnCreate().
+    CCreateContext newContext;
+    newContext.m_pNewViewClass = NULL;
+    newContext.m_pNewDocTemplate = NULL;
+    newContext.m_pLastView = NULL;
+    newContext.m_pCurrentFrame = NULL;
+    newContext.m_pCurrentDoc = pCurrentDoc;
+    
+    // The ID of the initial active view is AFX_IDW_PANE_FIRST.
+    // Incrementing this value by one for additional views works
+    // in the standard document/view case but the technique cannot
+    // be extended for the CSplitterWnd case.
+    UINT viewID[2];
+    viewID[1] = AFX_IDW_PANE_FIRST + 1;
+    CRect rect(0, 0, 0, 0); // gets resized later
+    
+    // Need to cast pointers to have correct Create functions called
+	// CForm2 is CFormView::Create
+	for ( int nView=1; nView<NUMVIEWS; nView++ )
+    {
+        // Create the new view. In this example, the view persists for
+        // the life of the application. The application automatically
+        // deletes the view when the application is closed.
+        m_pViews[nView]->Create(NULL, NULL,
+				(AFX_WS_DEFAULT_VIEW & ~WS_VISIBLE),
+			// views are created with the style of AFX_WS_DEFAULT_VIEW
+			// In MFC 4.0, this is (WS_BORDER | WS_VISIBLE | WS_CHILD)
+		                rect, m_pMainWnd,
+				viewID[nView], &newContext);
+    }
+
+    // When a document template creates a view, the WM_INITIALUPDATE
+    // message is sent automatically. However, this code must
+    // explicitly send the message, as follows.
+    ((CPhasorView*)m_pViews[1])->OnInitialUpdate();
+    
+    /*** End modification of default InitInstance ***/
 
 	// The one and only window has been initialized, so show and update it.
 	m_pMainWnd->ShowWindow(SW_SHOW);
@@ -357,6 +412,9 @@ BOOL CAboutDlg::OnInitDialog()
 	dpi.Attach(AfxFindResourceHandle(IMAKEINTRESOURCE(IDD), RT_DIALOG),
                   m_hWnd,IDD,96.0); // 96 is the DPI
 
+	if(HARRIS)
+		SetDlgItemText(IDC_STATIC_FOR_HARRIS, "for Harris");
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// EXCEPTION: OCX Property Pages should return FALSE
 }
@@ -458,4 +516,36 @@ void CPhasorApp::CheckForUpdates(bool trayOnly)
     // Close process and thread handles. 
     CloseHandle( pi.hProcess );
     CloseHandle( pi.hThread );
+}
+
+CView* CPhasorApp::SwitchView( UINT nIndex )
+{
+    ASSERT( nIndex >=0 && nIndex < NUMVIEWS );
+    
+    CView* pNewView = m_pViews[nIndex];
+    
+    CView* pActiveView =
+    ((CFrameWnd*) m_pMainWnd)->GetActiveView();
+    
+    if ( !pActiveView )    // No currently active view
+        return NULL;
+    
+    if ( pNewView == pActiveView )    // Already there
+        return pActiveView;
+        
+    m_nCurView = nIndex;    // Store the new current view's index
+    
+    // exchange view window ID's so RecalcLayout() works
+    UINT temp = ::GetWindowLong(pActiveView->m_hWnd, GWL_ID);
+    ::SetWindowLong(pActiveView->m_hWnd, GWL_ID,
+          ::GetWindowLong(pNewView->m_hWnd, GWL_ID));
+    ::SetWindowLong(pNewView->m_hWnd, GWL_ID, temp);
+
+    // Display and update the new current view - hide the old one    
+    pActiveView->ShowWindow(SW_HIDE);
+    pNewView->ShowWindow(SW_SHOW);
+    ((CFrameWnd*) m_pMainWnd)->SetActiveView(pNewView);
+    ((CFrameWnd*) m_pMainWnd)->RecalcLayout();
+    pNewView->Invalidate();
+    return pActiveView;
 }

@@ -1037,8 +1037,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,1,1,9
- PRODUCTVERSION 2,1,1,9
+ FILEVERSION 2,1,1,10
+ PRODUCTVERSION 2,1,1,10
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1055,12 +1055,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Westberg Consulting"
             VALUE "FileDescription", "Phasor Professional"
-            VALUE "FileVersion", "2, 1, 1, 9"
+            VALUE "FileVersion", "2, 1, 1, 10"
             VALUE "InternalName", "Phasor"
             VALUE "LegalCopyright", "Copyright © 1998-2009"
             VALUE "OriginalFilename", "Phasor.EXE"
             VALUE "ProductName", "Phasor Application"
-            VALUE "ProductVersion", "2, 1, 1, 9"
+            VALUE "ProductVersion", "2, 1, 1, 10"
         END
     END
     BLOCK "VarFileInfo"

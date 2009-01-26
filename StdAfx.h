@@ -31,6 +31,7 @@
 
 #include "nlm_commands.h"
 #include "nlm_constants.h"
+#include <afxhtml.h>
 
 #define PHASOR_PRODUCT "920ScqM1rKHUVKwm6EZ8"
 #define PHASOR_VERSION "211"
