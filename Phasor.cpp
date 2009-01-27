@@ -15,6 +15,7 @@
 #include "LoginDialog.h"
 #include "RegisterDialog.h"
 #include "SupportDialog.h"
+#include "ProxyDialog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -248,6 +249,8 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 	if(ret != RESPONSE_OK)
 	{
 		CLoginDialog dlg;
+		CRegisterDialog dlg1;
+		CProxyDialog dlg2;
 		CString Section;
 		Section.LoadString(IDS_REG_SECTION);
 		CString Entry;
@@ -286,7 +289,6 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 			break;
 			case IDC_BUTTON_REGISTER:
 				//open up the user registration dialog
-				CRegisterDialog dlg1;
 				if(!dlg.m_Email.IsEmpty())
 					dlg1.m_Email = dlg.m_Email;
 				if(!dlg.m_Password.IsEmpty())
@@ -294,7 +296,20 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 				dlg_ret = dlg1.DoModal();
 				if(dlg_ret == IDCANCEL) //they clicked back to login
 					ret = -1;
+			break;
+			case IDC_BUTTON_PROXY:
+				//open the proxy settings dialog
+				dlg_ret = dlg2.DoModal();
+				if(dlg_ret == IDC_BUTTON_CLEAR)
+				{
+					clearProxy();
+				}
+				else if(dlg_ret == IDOK)
+				{
+					setProxy(dlg2.m_Host.GetBuffer(), dlg2.m_Port, dlg2.m_User.GetBuffer(), dlg2.m_Pass.GetBuffer());
+				}
 
+				ret = -1; //back to login screen now
 			break;
 		}
 	}

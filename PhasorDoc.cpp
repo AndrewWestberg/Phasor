@@ -4248,6 +4248,8 @@ double omega;
 			{
 				//do TLine Adjustments
 				i = DoDlg13(dlg13);
+				position+=i;
+				break;
 			}
 			if(i==0) i=1;
 			position+=i;

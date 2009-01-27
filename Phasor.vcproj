@@ -723,6 +723,10 @@
 				</FileConfiguration>
 			</File>
 			<File
+				RelativePath=".\ProxyDialog.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RegisterDialog.cpp"
 				>
 			</File>
@@ -887,6 +891,10 @@
 			</File>
 			<File
 				RelativePath="Properties.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ProxyDialog.h"
 				>
 			</File>
 			<File

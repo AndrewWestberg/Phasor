@@ -43,6 +43,14 @@ public:
 			sprintf_s(str, dstSize, "%1.2f + j%1.2f",re,im);
 		return(str);
 	}
+	char* getdetailedstring(char *str, size_t dstSize)
+	{
+		if(im<0.0)
+			sprintf_s(str, dstSize, "%1.6f - j%1.6f",re,-im);
+		else
+			sprintf_s(str, dstSize, "%1.6f + j%1.6f",re,im);
+		return(str);
+	}
 	friend Cmplx operator+(const Cmplx &l, const Cmplx &r)
 	{
 		return Cmplx(l.re + r.re, l.im + r.im); 

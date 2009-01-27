@@ -14,6 +14,7 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CDialogFields dialog
 
+extern BOOL HARRIS;
 
 CDialogFields::CDialogFields(CWnd* pParent /*=NULL*/)
 	: CDialog(CDialogFields::IDD, pParent)
@@ -86,7 +87,8 @@ void CDialogFields::DoDataExchange(CDataExchange* pDX)
 	if(pDX->m_bSaveAndValidate && action==1)
 	{
 		DDX_Text(pDX, IDC_EDIT_SYSPOWER, m_SysPower);
-		DDV_MinMaxDouble(pDX, m_SysPower, 1., 75000.);
+		if(!HARRIS)
+			DDV_MinMaxDouble(pDX, m_SysPower, 1., 75000.);
 
         if(m_Ratio1==0 && 
            m_Ratio2==0 && 

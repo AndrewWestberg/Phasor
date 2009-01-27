@@ -33,4 +33,5 @@ public:
 	afx_msg void OnBnClickedButton1();
 	afx_msg void OnBnClickedCheck1();
 	BOOL m_ForgotPassword;
+	afx_msg void OnBnClickedButtonProxy();
 };

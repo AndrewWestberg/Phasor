@@ -48,6 +48,7 @@
 #define IDD_DIALOG_LOGIN                162
 #define IDD_DIALOG_REGISTER             163
 #define IDD_DIALOG_SUPPORT              164
+#define IDD_DIALOG_PROXY                165
 #define IDC_EDIT_CALL                   1000
 #define IDC_EDIT_TOWERS                 1001
 #define IDC_EDIT_FREQUENCY              1002
@@ -476,10 +477,17 @@
 #define IDC_BUTTON_SEND                 1359
 #define IDC_EDIT_ZIP                    1360
 #define IDC_BUTTON1                     1360
+#define IDC_BUTTON_PROXY                1360
+#define IDC_BUTTON_CLEAR                1360
 #define IDC_EDIT_STATE                  1361
 #define IDC_EDIT_COMPANY                1362
 #define IDC_EDIT_COUNTRY                1363
 #define IDC_STATIC_FOR_HARRIS           1364
+#define IDC_EDIT_HOST                   1365
+#define IDC_EDIT_PORT                   1366
+#define IDC_EDIT_USER                   1367
+#define IDC_EDIT4                       1368
+#define IDC_EDIT_PASS                   1368
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -501,9 +509,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        165
+#define _APS_NEXT_RESOURCE_VALUE        166
 #define _APS_NEXT_COMMAND_VALUE         32793
-#define _APS_NEXT_CONTROL_VALUE         1365
+#define _APS_NEXT_CONTROL_VALUE         1369
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

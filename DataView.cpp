@@ -69,13 +69,13 @@ void CDataView::Refresh()
 	{
 		//data view
 		DrawView1(pDoc);
-		Refresh2(REFRESH_COMPLETELY);
+		Refresh2(REFRESH_NORMAL);
 	}
 	else if(pDoc->m_currentView == 6)
 	{
 		//parts list
 		DrawView6(pDoc);
-		Refresh2(REFRESH_COMPLETELY);
+		Refresh2(REFRESH_NORMAL);
 	}
 }
 
@@ -86,50 +86,50 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 	double Pi=4.0*atan(1.0);
 	char str[30];
 	FILE *f;
-	fopen_s(&f, fileName, "w");
+	fopen_s(&f, fileName, "wtcS");
 
-	fprintf(f, "<html>");
-	fprintf(f, "<head>");
-	fprintf(f, "<style type=\"text/css\">");
-	fprintf(f, "table {");
-	fprintf(f, "	font-family: 'Arial Unicode MS';");
-	fprintf(f, "	font-size: 12px;");
-	fprintf(f, "	border-width: 1px;");
-	fprintf(f, "	border-style: solid;");
-	fprintf(f, "	border-color: black;");
-	fprintf(f, "	border-collapse: collapse;");
-	fprintf(f, "	background-color: rgb(255, 255, 255);");
-	fprintf(f, "}");
-	fprintf(f, "table tr {");
-	fprintf(f, "	vertical-align:center;");
-	fprintf(f, "}");
-	fprintf(f, "table th {");
-	fprintf(f, "	text-align: center;");
-	fprintf(f, "	border-width: 1px;");
-	fprintf(f, "	padding: 2px;");
-	fprintf(f, "	border-style: solid;");
-	fprintf(f, "	border-color: gray;");
-	fprintf(f, "	background-color: rgb(243, 243, 255);");
-	fprintf(f, "}");
-	fprintf(f, "table td {");
-	fprintf(f, "	text-align: center;");
-	fprintf(f, "	border-width: 1px;");
-	fprintf(f, "	padding: 2px;");
-	fprintf(f, "	border-style: solid;");
-	fprintf(f, "	border-color: gray;");
-	fprintf(f, "	background-color: rgb(255, 255, 255);");
-	fprintf(f, "}");
-	fprintf(f, "</style>");
-	fprintf(f, "</head>");
-	fprintf(f, "<body>");
+	fprintf(f, "<html>\n");
+	fprintf(f, "<head>\n");
+	fprintf(f, "<style type=\"text/css\">\n");
+	fprintf(f, "table {\n");
+	fprintf(f, "	font-family: 'Arial Unicode MS';\n");
+	fprintf(f, "	font-size: 12px;\n");
+	fprintf(f, "	border-width: 1px;\n");
+	fprintf(f, "	border-style: solid;\n");
+	fprintf(f, "	border-color: black;\n");
+	fprintf(f, "	border-collapse: collapse;\n");
+	fprintf(f, "	background-color: rgb(255, 255, 255);\n");
+	fprintf(f, "}\n");
+	fprintf(f, "table tr {\n");
+	fprintf(f, "	vertical-align:center;\n");
+	fprintf(f, "}\n");
+	fprintf(f, "table th {\n");
+	fprintf(f, "	text-align: center;\n");
+	fprintf(f, "	border-width: 1px;\n");
+	fprintf(f, "	padding: 2px;\n");
+	fprintf(f, "	border-style: solid;\n");
+	fprintf(f, "	border-color: gray;\n");
+	fprintf(f, "	background-color: rgb(243, 243, 255);\n");
+	fprintf(f, "}\n");
+	fprintf(f, "table td {\n");
+	fprintf(f, "	text-align: center;\n");
+	fprintf(f, "	border-width: 1px;\n");
+	fprintf(f, "	padding: 2px;\n");
+	fprintf(f, "	border-style: solid;\n");
+	fprintf(f, "	border-color: gray;\n");
+	fprintf(f, "	background-color: rgb(255, 255, 255);\n");
+	fprintf(f, "}\n");
+	fprintf(f, "</style>\n");
+	fprintf(f, "</head>\n");
+	fprintf(f, "<body>\n");
 	if(pDoc->m_Phasor.Call != "")
 	{
 		//Station information
-		fprintf(f, "<p><table>");
-		fprintf(f, "<tr><th colspan=3>STATION INFORMATION</th></tr>");
-		fprintf(f, "<tr><th>Call Letters</th><th>No. Towers</th><th>Frequency</th></tr>");
-		fprintf(f, "<tr><td>%s</td><td>%d</td><td>%1.4f</td></tr>", pDoc->m_Phasor.Call, pDoc->m_Phasor.Towers, pDoc->m_Phasor.Frequency);
-		fprintf(f, "</table></p>");
+		fprintf(f, "<p><table>\n");
+		fprintf(f, "<tr><th colspan=3>STATION INFORMATION</th></tr>\n");
+		fprintf(f, "<tr><th>Call Letters</th><th>No. Towers</th><th>Frequency</th></tr>\n");
+		fprintf(f, "<tr><td>%s</td><td>%d</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.Call, pDoc->m_Phasor.Towers, pDoc->m_Phasor.Frequency);
+		fprintf(f, "</table></p>\n");
 
 		//Tower information
 		BOOL flag=TRUE;
@@ -145,30 +145,30 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 			}
 			if(flag)//do Tower Information
 			{
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=7>TOWER INFORMATION</th></tr>");
-				fprintf(f, "<tr>");
-				fprintf(f, "<th>&nbsp;</th>");
-				fprintf(f, "<th>Tower Height (&#176;)</th>");
-				fprintf(f, "<th>Spacing (&#176;)</th>");
-				fprintf(f, "<th>Orientation</th>");
-				fprintf(f, "<th>Face Width (in.)</th>");
-				fprintf(f, "<th>Radius (in.)</th>");
-				fprintf(f, "<th>Velocity Factor</th>");
-				fprintf(f, "</tr>");
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=7>TOWER INFORMATION</th></tr>\n");
+				fprintf(f, "<tr>\n");
+				fprintf(f, "<th>&nbsp;</th>\n");
+				fprintf(f, "<th>Tower Height (&#176;)</th>\n");
+				fprintf(f, "<th>Spacing (&#176;)</th>\n");
+				fprintf(f, "<th>Orientation</th>\n");
+				fprintf(f, "<th>Face Width (in.)</th>\n");
+				fprintf(f, "<th>Radius (in.)</th>\n");
+				fprintf(f, "<th>Velocity Factor</th>\n");
+				fprintf(f, "</tr>\n");
 				for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 				{
-					fprintf(f, "<tr>");
-					fprintf(f, "<th>Tower %d</th>", i);
-					fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.Height[i]);
-					fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.Spacing[i]);
-					fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.Orientation[i]);
-					fprintf(f, "<td>%1.4f / %1.4f</td>", pDoc->m_Phasor.FaceWidth[i], pDoc->m_Phasor.TopFaceWidth[i]);
-					fprintf(f, "<td>%1.4f / %1.4f</td>", pDoc->m_Phasor.FaceWidth[i]*0.4618802, pDoc->m_Phasor.TopFaceWidth[i]*0.4618802);
-					fprintf(f, "<td>%1.6f</td>", pDoc->m_Phasor.VelocityFactor[i]);
-					fprintf(f, "</tr>");
+					fprintf(f, "<tr>\n");
+					fprintf(f, "<th>Tower %d</th>\n", i);
+					fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.Height[i]);
+					fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.Spacing[i]);
+					fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.Orientation[i]);
+					fprintf(f, "<td>%1.4f / %1.4f</td>\n", pDoc->m_Phasor.FaceWidth[i], pDoc->m_Phasor.TopFaceWidth[i]);
+					fprintf(f, "<td>%1.4f / %1.4f</td>\n", pDoc->m_Phasor.FaceWidth[i]*0.4618802, pDoc->m_Phasor.TopFaceWidth[i]*0.4618802);
+					fprintf(f, "<td>%1.6f</td>\n", pDoc->m_Phasor.VelocityFactor[i]);
+					fprintf(f, "</tr>\n");
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 			}//end printing tower information
 
 			//print out the z-matrix
@@ -192,10 +192,10 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 
 			if(flag)
 			{
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=3>MATRIX INFORMATION</th></tr>");
-				fprintf(f, "<tr><th>&nbsp;</th><th>Impedance<br/>(other towers open)</th>");
-				fprintf(f, "<th>Impedance<br/>(other towers shorted)</th></tr>");
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=3>MATRIX INFORMATION</th></tr>\n");
+				fprintf(f, "<tr><th>&nbsp;</th><th>Impedance<br/>(other towers open)</th>\n");
+				fprintf(f, "<th>Impedance<br/>(other towers shorted)</th></tr>\n");
 
 				for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 				{
@@ -203,46 +203,46 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 					{
 						if(i==j)
 						{
-							fprintf(f, "<tr>");
-							fprintf(f, "<th>Tower %d</th>", i);
-							fprintf(f, "<td>%s</td>", Cmplx(pDoc->m_Phasor.ZMatrix[7][i][j] / 2.0).getstring(str, 30));
-							fprintf(f, "<td>%s</td>", Cmplx(1.0 / pDoc->m_Phasor.YMatrix[7][i][j] / 2.0).getstring(str, 30));
-							fprintf(f, "</tr>");
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<th>Tower %d</th>\n", i);
+							fprintf(f, "<td>%s</td>\n", Cmplx(pDoc->m_Phasor.ZMatrix[7][i][j] / 2.0).getstring(str, 30));
+							fprintf(f, "<td>%s</td>\n", Cmplx(1.0 / pDoc->m_Phasor.YMatrix[7][i][j] / 2.0).getstring(str, 30));
+							fprintf(f, "</tr>\n");
 						}
 					}
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 			}
 			
 			//detuned tower currents
 			if(pDoc->m_Phasor.Towers > 1 && flag)
 			{
 				//print out the detuned tower currents
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th>DETUNED TOWER CURRENTS</th></tr>");
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th>DETUNED TOWER CURRENTS</th></tr>\n");
 				mm = 0;
 				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					fprintf(f, "<tr><td></td></tr>");
-					fprintf(f, "<tr>");
-					fprintf(f, "<th>Tower %d</th>", j);
-					fprintf(f, "</tr>");
-					fprintf(f, "<tr>");
-					fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>", 0.0, 0.0, pDoc->m_Phasor.Height[j]);
-					fprintf(f, "</tr>");
+					fprintf(f, "<tr><td></td></tr>\n");
+					fprintf(f, "<tr>\n");
+					fprintf(f, "<th>Tower %d</th>\n", j);
+					fprintf(f, "</tr>\n");
+					fprintf(f, "<tr>\n");
+					fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>\n", 0.0, 0.0, pDoc->m_Phasor.Height[j]);
+					fprintf(f, "</tr>\n");
 					subtractor = pDoc->m_Phasor.Height[j] / ((pDoc->m_Phasor.NumberTriangles[j]+1)/2);
 					twrht = pDoc->m_Phasor.Height[j] - subtractor;
 					for(k=1;k<=(pDoc->m_Phasor.NumberTriangles[j]+1)/2;k++)
 					{
 						Cmplx tmp = pDoc->m_Phasor.DetunedTowerCurrent[k+mm];
-						fprintf(f, "<tr>");
-						fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>", tmp.getre(), tmp.getim(), twrht);
-						fprintf(f, "</tr>");
+						fprintf(f, "<tr>\n");
+						fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>\n", tmp.getre(), tmp.getim(), twrht);
+						fprintf(f, "</tr>\n");
 						twrht = twrht - subtractor;
 					}
 					mm = mm + pDoc->m_Phasor.NumberTriangles[j];
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 			}
 
 			//print new matrix stuff
@@ -250,92 +250,92 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 			{
 				//print new matrix stuff
 				//print ZMatrix carrier
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=%d>ZMatrix</th></tr>", pDoc->m_Phasor.Towers);
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=%d>ZMatrix</th></tr>\n", pDoc->m_Phasor.Towers);
 				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					fprintf(f, "<tr>");
+					fprintf(f, "<tr>\n");
 					for(k=1;k<=pDoc->m_Phasor.Towers;k++)
 					{
-						fprintf(f, "<td>%s</td>", Cmplx(pDoc->m_Phasor.ZMatrix[7][j][k] / 2.0).getstring(str, 30));
+						fprintf(f, "<td>%s</td>\n", Cmplx(pDoc->m_Phasor.ZMatrix[7][j][k] / 2.0).getstring(str, 30));
 					}
-					fprintf(f, "</tr>");
+					fprintf(f, "</tr>\n");
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 
 				//print YMatrix carrier
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=%d>YMatrix</th></tr>", pDoc->m_Phasor.Towers);
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=%d>YMatrix</th></tr>\n", pDoc->m_Phasor.Towers);
 				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					fprintf(f, "<tr>");
+					fprintf(f, "<tr>\n");
 					for(k=1;k<=pDoc->m_Phasor.Towers;k++)
 					{
-						fprintf(f, "<td>%s</td>", Cmplx(pDoc->m_Phasor.YMatrix[7][j][k] * 2.0).getstring(str, 30));
+						fprintf(f, "<td>%s</td>\n", Cmplx(pDoc->m_Phasor.YMatrix[7][j][k] * 2.0).getdetailedstring(str, 30));
 					}
-					fprintf(f, "</tr>");
+					fprintf(f, "</tr>\n");
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 
 				//print HMatrix carrier
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=%d>HMatrix - [I] = [H] X [F]</th></tr>", pDoc->m_Phasor.Towers);
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=%d>HMatrix - [I] = [H] X [F]</th></tr>\n", pDoc->m_Phasor.Towers);
 				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					fprintf(f, "<tr>");
+					fprintf(f, "<tr>\n");
 					for(k=1;k<=pDoc->m_Phasor.Towers;k++)
 					{
-						fprintf(f, "<td>%s</td>", pDoc->m_Phasor.HMatrix[7][j][k].getstring(str, 30));
+						fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.HMatrix[7][j][k].getdetailedstring(str, 30));
 					}
-					fprintf(f, "</tr>");
+					fprintf(f, "</tr>\n");
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 
 				//print HMatrix inverse carrier
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th colspan=%d>HMatrix-inverse - [F] = [H]<sup>-1</sup> X [I]</th></tr>", pDoc->m_Phasor.Towers);
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th colspan=%d>HMatrix-inverse - [F] = [H]<sup>-1</sup> X [I]</th></tr>\n", pDoc->m_Phasor.Towers);
 				for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 				{
-					fprintf(f, "<tr>");
+					fprintf(f, "<tr>\n");
 					for(k=1;k<=pDoc->m_Phasor.Towers;k++)
 					{
-						fprintf(f, "<td>%s</td>", pDoc->m_Phasor.TMatrix[7][j][k].getstring(str, 30));
+						fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.TMatrix[7][j][k].getdetailedstring(str, 30));
 					}
-					fprintf(f, "</tr>");
+					fprintf(f, "</tr>\n");
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 
 				//print tower currents
-				fprintf(f, "<p><table>");
-				fprintf(f, "<tr><th>TOWER CURRENTS</th></tr>");
+				fprintf(f, "<p><table>\n");
+				fprintf(f, "<tr><th>TOWER CURRENTS</th></tr>\n");
 				for(i=1;i<=pDoc->m_Phasor.Modes;i++)
 				{
-					fprintf(f, "<tr><td></td></tr>");
-					fprintf(f, "<tr><td><strong>Mode %d</strong></td></tr>", i);
+					fprintf(f, "<tr><td></td></tr>\n");
+					fprintf(f, "<tr><td><strong>Mode %d</strong></td></tr>\n", i);
 					mm = 0;
 					for(j=1;j<=pDoc->m_Phasor.Towers;j++)
 					{
-						fprintf(f, "<tr><td></td></tr>");
-						fprintf(f, "<tr>");
-						fprintf(f, "<td><strong>Tower %d</strong></td>", j);
-						fprintf(f, "</tr>");
-						fprintf(f, "<tr>");
-						fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>", 0.0, 0.0, pDoc->m_Phasor.Height[j]);
-						fprintf(f, "</tr>");
+						fprintf(f, "<tr><td></td></tr>\n");
+						fprintf(f, "<tr>\n");
+						fprintf(f, "<td><strong>Tower %d</strong></td>\n", j);
+						fprintf(f, "</tr>\n");
+						fprintf(f, "<tr>\n");
+						fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>\n", 0.0, 0.0, pDoc->m_Phasor.Height[j]);
+						fprintf(f, "</tr>\n");
 						subtractor = pDoc->m_Phasor.Height[j] / ((pDoc->m_Phasor.NumberTriangles[j]+1)/2);
 						twrht = pDoc->m_Phasor.Height[j] - subtractor;
 						for(k=1;k<=(pDoc->m_Phasor.NumberTriangles[j]+1)/2;k++)
 						{
 							Cmplx tmp = pDoc->m_Phasor.PrintedTowerCurrent[i][k+mm];
-							fprintf(f, "<tr>");
-							fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>", tmp.getre(), tmp.getim(), twrht);
-							fprintf(f, "</tr>");
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<td>%12.6f > %12.6f      - %6.2f&#176 above ground</td>\n", tmp.getre(), tmp.getim(), twrht);
+							fprintf(f, "</tr>\n");
 							twrht = twrht - subtractor;
 						}
 						mm = mm + pDoc->m_Phasor.NumberTriangles[j];
 					}
 				}
-				fprintf(f, "</table></p>");
+				fprintf(f, "</table></p>\n");
 			} //end new matrix stuff
 
 			//print field information
@@ -352,21 +352,21 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 				}
 				if(flag)//do field information
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=3>FIELD INFORMATION - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>&nbsp;</th><th>Field Ratio</th><th>Field Phase</th>");
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=3>FIELD INFORMATION - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>&nbsp;</th><th>Field Ratio</th><th>Field Phase</th>\n");
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
 						if(pDoc->m_Phasor.FieldRatio[j][i] != 0)
 						{
-							fprintf(f, "<tr>");
-							fprintf(f, "<th>Tower %d</th>", i);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.FieldRatio[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.FieldPhase[j][i]);
-							fprintf(f, "</tr>");
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<th>Tower %d</th>\n", i);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldRatio[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldPhase[j][i]);
+							fprintf(f, "</tr>\n");
 						}
 					}
-					fprintf(f, "</table></p>");
+					fprintf(f, "</table></p>\n");
 				}
 			}//end modes loop
 
@@ -384,26 +384,26 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 				}
 				if(flag)
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=6>TOWER DRIVE INFORMATION - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>&nbsp;</th><th>Field Ratios</th><th>Field Phase</th><th>Drive Imped. (&#8486;)</th><th>Current</th><th>Power (W)</th></tr>");
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=6>TOWER DRIVE INFORMATION - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>&nbsp;</th><th>Field Ratios</th><th>Field Phase</th><th>Drive Imped. (&#8486;)</th><th>Current</th><th>Power (W)</th></tr>\n");
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
 						if(pDoc->m_Phasor.FieldRatio[j][i]!=0)
 						{
-							fprintf(f, "<tr>");
-							fprintf(f, "<th>Tower %d</th>", i);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.FieldRatio[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.FieldPhase[j][i]);
-							fprintf(f, "<td>%s</td>", pDoc->m_Phasor.DriveImpedance[j][i].getstring(str, 30));
-							fprintf(f, "<td>%1.2f &#8737; %1.2f</td>",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<th>Tower %d</th>\n", i);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldRatio[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldPhase[j][i]);
+							fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.DriveImpedance[j][i].getstring(str, 30));
+							fprintf(f, "<td>%1.2f &#8737; %1.2f</td>\n",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
 								atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
 										pDoc->m_Phasor.DriveCurrent[j][i].getre())*180/Pi);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.TowerPower[j][i]);
-							fprintf(f, "</tr>");
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TowerPower[j][i]);
+							fprintf(f, "</tr>\n");
 						}
 					}
-					fprintf(f, "</table></p>");
+					fprintf(f, "</table></p>\n");
 				}//end if flag
 			}//end tower drive information
 
@@ -420,30 +420,30 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 				}
 				if(flag)
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=5>TRANSMISSION LINE INFORMATION - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=5>TRANSMISSION LINE INFORMATION - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
 					if(HARRIS)
 					{
 						if(pDoc->m_Phasor.TLineAdjustment[j] != 0)
 						{
-							fprintf(f, "<tr><td colspan=5>(Transmission Lines Adjusted %1.1f&#176;)</td></tr>",pDoc->m_Phasor.TLineAdjustment[j]);
+							fprintf(f, "<tr><td colspan=5>(Transmission Lines Adjusted %1.1f&#176;)</td></tr>\n",pDoc->m_Phasor.TLineAdjustment[j]);
 						}
 					}
-					fprintf(f, "<tr><th>&nbsp;</th><th>Length (ft.)</th><th>% Velocity</th><th>Z<sub>0</sub></th><th>Phase</th></tr>");
+					fprintf(f, "<tr><th>&nbsp;</th><th>Length (ft.)</th><th>% Velocity</th><th>Z<sub>0</sub></th><th>Phase</th></tr>\n");
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
 						if(pDoc->m_Phasor.FieldRatio[j][i]!=0)
 						{
-							fprintf(f, "<tr>");
-							fprintf(f, "<th>Tower %d</th>", i);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.TlineLength[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.TlineVelocity[j][i]);
-							fprintf(f, "<td>%1.4f</td>", 50.0);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.TlinePhase[j][i]);
-							fprintf(f, "</tr>");
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<th>Tower %d</th>\n", i);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TlineLength[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TlineVelocity[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", 50.0);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TlinePhase[j][i]);
+							fprintf(f, "</tr>\n");
 						}
 					}
-					fprintf(f, "</table></p>");
+					fprintf(f, "</table></p>\n");
 				}
 			}//end tline stuff
 
@@ -461,25 +461,25 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 				}
 				if(flag)
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=6>SYSTEM PHASING INFORMATION - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>&nbsp;</th><th>PD Type</th><th>PD Phase</th><th>PShifter</th><th>ACU Phase</th><th>I Phase</th></tr>");
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=6>SYSTEM PHASING INFORMATION - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>&nbsp;</th><th>PD Type</th><th>PD Phase</th><th>PShifter</th><th>ACU Phase</th><th>I Phase</th></tr>\n");
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
 						if(pDoc->m_Phasor.FieldRatio[j][i]!=0)
 						{
-							fprintf(f, "<tr>");
-							fprintf(f, "<th>Tower %d</th>", i);
-							fprintf(f, "<td>%s</td>", pDoc->m_Phasor.PDType[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.PDPhase[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.PShifter[j][i]);
-							fprintf(f, "<td>%1.4f</td>", pDoc->m_Phasor.ACU[j][i]);
-							fprintf(f, "<td>%1.4f</td>", atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
+							fprintf(f, "<tr>\n");
+							fprintf(f, "<th>Tower %d</th>\n", i);
+							fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.PDType[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.PDPhase[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.PShifter[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.ACU[j][i]);
+							fprintf(f, "<td>%1.4f</td>\n", atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
 								pDoc->m_Phasor.DriveCurrent[j][i].getre())*180/(4*atan(1.)));
-							fprintf(f, "</tr>");
+							fprintf(f, "</tr>\n");
 						}
 					}
-					fprintf(f, "</table></p>");
+					fprintf(f, "</table></p>\n");
 				}//end if(flag)
 			}//end system phasing
 
@@ -488,15 +488,15 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 			{
 				if(pDoc->CPTeeDesigned[j])
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=4>COMMON POINT TEE - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>");
-					fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.CPTeeReactance[j][1], pDoc->m_Phasor.CPTeeReactance[j][2], pDoc->m_Phasor.CPTeeReactance[j][3]);
-					fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.CPTeeInd[j][1], pDoc->m_Phasor.CPTeeInd[j][2], pDoc->m_Phasor.CPTeeInd[j][3]);
-					fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>", pDoc->m_Phasor.CPTeeCap[j][1], pDoc->m_Phasor.CPTeeCap[j][2], pDoc->m_Phasor.CPTeeCap[j][3]);
-					fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.CPTeeCurrent[j][1], pDoc->m_Phasor.CPTeeCurrent[j][2], pDoc->m_Phasor.CPTeeCurrent[j][3]);
-					fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.CPTeeVoltage[j][1], pDoc->m_Phasor.CPTeeVoltage[j][2], pDoc->m_Phasor.CPTeeVoltage[j][3]);
-					fprintf(f, "</table></p>");
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=4>COMMON POINT TEE - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>\n");
+					fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.CPTeeReactance[j][1], pDoc->m_Phasor.CPTeeReactance[j][2], pDoc->m_Phasor.CPTeeReactance[j][3]);
+					fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.CPTeeInd[j][1], pDoc->m_Phasor.CPTeeInd[j][2], pDoc->m_Phasor.CPTeeInd[j][3]);
+					fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>\n", pDoc->m_Phasor.CPTeeCap[j][1], pDoc->m_Phasor.CPTeeCap[j][2], pDoc->m_Phasor.CPTeeCap[j][3]);
+					fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.CPTeeCurrent[j][1], pDoc->m_Phasor.CPTeeCurrent[j][2], pDoc->m_Phasor.CPTeeCurrent[j][3]);
+					fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.CPTeeVoltage[j][1], pDoc->m_Phasor.CPTeeVoltage[j][2], pDoc->m_Phasor.CPTeeVoltage[j][3]);
+					fprintf(f, "</table></p>\n");
 				}
 				for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 				{
@@ -506,63 +506,63 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 						{
 							if(pDoc->m_Phasor.PShifter[j][i]==0) //zero degree pshifter
 							{
-								fprintf(f, "<p><table>");
-								fprintf(f, "<tr><th colspan=2>ZERO DEGREE PHASE SHIFTER - Tower %d - %s</th></tr>", i, pDoc->m_Phasor.ModeName[j]);
-								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td></tr>", pDoc->m_Phasor.PSCap[j][i][1]);
-								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td></tr>", pDoc->m_Phasor.PSInd[j][i][1]);
-								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td></tr>", pDoc->m_Phasor.PSCurrent[j][i][1]);
-								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td></tr>", pDoc->m_Phasor.PSVoltage[j][i][1]);
-								fprintf(f, "</table></p>");
+								fprintf(f, "<p><table>\n");
+								fprintf(f, "<tr><th colspan=2>ZERO DEGREE PHASE SHIFTER - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);
+								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td></tr>\n", pDoc->m_Phasor.PSCap[j][i][1]);
+								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSInd[j][i][1]);
+								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSCurrent[j][i][1]);
+								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSVoltage[j][i][1]);
+								fprintf(f, "</table></p>\n");
 							}
 							else //tee network for shunt divider
 							{
-								fprintf(f, "<p><table>");
-								fprintf(f, "<tr><th colspan=4>PHASE SHIFTER - Tower %d - %s</th></tr>", i, pDoc->m_Phasor.ModeName[j]);
-								fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>");
-								fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PSReactance[j][i][1], pDoc->m_Phasor.PSReactance[j][i][2], pDoc->m_Phasor.PSReactance[j][i][3]);
-								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PSInd[j][i][1], pDoc->m_Phasor.PSInd[j][i][2], pDoc->m_Phasor.PSInd[j][i][3]);
-								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>", pDoc->m_Phasor.PSCap[j][i][1], pDoc->m_Phasor.PSCap[j][i][2], pDoc->m_Phasor.PSCap[j][i][3]);
-								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PSCurrent[j][i][1], pDoc->m_Phasor.PSCurrent[j][i][2], pDoc->m_Phasor.PSCurrent[j][i][3]);
-								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PSVoltage[j][i][1], pDoc->m_Phasor.PSVoltage[j][i][2], pDoc->m_Phasor.PSVoltage[j][i][3]);
-								fprintf(f, "</table></p>");
+								fprintf(f, "<p><table>\n");
+								fprintf(f, "<tr><th colspan=4>PHASE SHIFTER - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);
+								fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>\n");
+								fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSReactance[j][i][1], pDoc->m_Phasor.PSReactance[j][i][2], pDoc->m_Phasor.PSReactance[j][i][3]);
+								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSInd[j][i][1], pDoc->m_Phasor.PSInd[j][i][2], pDoc->m_Phasor.PSInd[j][i][3]);
+								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>\n", pDoc->m_Phasor.PSCap[j][i][1], pDoc->m_Phasor.PSCap[j][i][2], pDoc->m_Phasor.PSCap[j][i][3]);
+								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSCurrent[j][i][1], pDoc->m_Phasor.PSCurrent[j][i][2], pDoc->m_Phasor.PSCurrent[j][i][3]);
+								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PSVoltage[j][i][1], pDoc->m_Phasor.PSVoltage[j][i][2], pDoc->m_Phasor.PSVoltage[j][i][3]);
+								fprintf(f, "</table></p>\n");
 							}
 						}//end if shunt
 						else if(pDoc->m_Phasor.PDType[j][i]=="PI")//pi network
 						{
-							fprintf(f, "<p><table>");
-							fprintf(f, "<tr><th colspan=3>PI NETWORK - Tower %d - %s</th></tr>", i, pDoc->m_Phasor.ModeName[j]);
-							fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Output Leg</th></tr>");
-							fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDReactance[j][i][1], pDoc->m_Phasor.PDReactance[j][i][2]);
-							fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDInd[j][i][1], pDoc->m_Phasor.PDInd[j][i][2]);
-							fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td></tr>", pDoc->m_Phasor.PDCap[j][i][1], pDoc->m_Phasor.PDCap[j][i][2]);
-							fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDCurrent[j][i][1], pDoc->m_Phasor.PDCurrent[j][i][2]);
-							fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDVoltage[j][i][1], pDoc->m_Phasor.PDVoltage[j][i][2]);
-							fprintf(f, "</table></p>");
+							fprintf(f, "<p><table>\n");
+							fprintf(f, "<tr><th colspan=3>PI NETWORK - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);
+							fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Output Leg</th></tr>\n");
+							fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDReactance[j][i][1], pDoc->m_Phasor.PDReactance[j][i][2]);
+							fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDInd[j][i][1], pDoc->m_Phasor.PDInd[j][i][2]);
+							fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td></tr>\n", pDoc->m_Phasor.PDCap[j][i][1], pDoc->m_Phasor.PDCap[j][i][2]);
+							fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDCurrent[j][i][1], pDoc->m_Phasor.PDCurrent[j][i][2]);
+							fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDVoltage[j][i][1], pDoc->m_Phasor.PDVoltage[j][i][2]);
+							fprintf(f, "</table></p>\n");
 						}
 						else if(!pDoc->m_Phasor.SingleTower[j])//do a regular tee network
 						{
-								fprintf(f, "<p><table>");
-								fprintf(f, "<tr><th colspan=4>TEE POWER DIVIDER - Tower %d - %s</th></tr>", i, pDoc->m_Phasor.ModeName[j]);
-								fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>");
-								fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDReactance[j][i][1], pDoc->m_Phasor.PDReactance[j][i][2], pDoc->m_Phasor.PDReactance[j][i][3]);
-								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDInd[j][i][1], pDoc->m_Phasor.PDInd[j][i][2], pDoc->m_Phasor.PDInd[j][i][3]);
-								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>", pDoc->m_Phasor.PDCap[j][i][1], pDoc->m_Phasor.PDCap[j][i][2], pDoc->m_Phasor.PDCap[j][i][3]);
-								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDCurrent[j][i][1], pDoc->m_Phasor.PDCurrent[j][i][2], pDoc->m_Phasor.PDCurrent[j][i][3]);
-								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.PDVoltage[j][i][1], pDoc->m_Phasor.PDVoltage[j][i][2], pDoc->m_Phasor.PDVoltage[j][i][3]);
-								fprintf(f, "</table></p>");
+								fprintf(f, "<p><table>\n");
+								fprintf(f, "<tr><th colspan=4>TEE POWER DIVIDER - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);
+								fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>\n");
+								fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDReactance[j][i][1], pDoc->m_Phasor.PDReactance[j][i][2], pDoc->m_Phasor.PDReactance[j][i][3]);
+								fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDInd[j][i][1], pDoc->m_Phasor.PDInd[j][i][2], pDoc->m_Phasor.PDInd[j][i][3]);
+								fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>\n", pDoc->m_Phasor.PDCap[j][i][1], pDoc->m_Phasor.PDCap[j][i][2], pDoc->m_Phasor.PDCap[j][i][3]);
+								fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDCurrent[j][i][1], pDoc->m_Phasor.PDCurrent[j][i][2], pDoc->m_Phasor.PDCurrent[j][i][3]);
+								fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.PDVoltage[j][i][1], pDoc->m_Phasor.PDVoltage[j][i][2], pDoc->m_Phasor.PDVoltage[j][i][3]);
+								fprintf(f, "</table></p>\n");
 						}
 					}//end if pshifter is designed
 					if(pDoc->ACUDesigned[j][i])
 					{
-						fprintf(f, "<p><table>");
-						fprintf(f, "<tr><th colspan=4>ACU - Tower %d - %s</th></tr>", i, pDoc->m_Phasor.ModeName[j]);
-						fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>");
-						fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.ACUReactance[j][i][1], pDoc->m_Phasor.ACUReactance[j][i][2], pDoc->m_Phasor.ACUReactance[j][i][3]);
-						fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.ACUInd[j][i][1], pDoc->m_Phasor.ACUInd[j][i][2], pDoc->m_Phasor.ACUInd[j][i][3]);
-						fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>", pDoc->m_Phasor.ACUCap[j][i][1], pDoc->m_Phasor.ACUCap[j][i][2], pDoc->m_Phasor.ACUCap[j][i][3]);
-						fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.ACUCurrent[j][i][1], pDoc->m_Phasor.ACUCurrent[j][i][2], pDoc->m_Phasor.ACUCurrent[j][i][3]);
-						fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>", pDoc->m_Phasor.ACUVoltage[j][i][1], pDoc->m_Phasor.ACUVoltage[j][i][2], pDoc->m_Phasor.ACUVoltage[j][i][3]);
-						fprintf(f, "</table></p>");
+						fprintf(f, "<p><table>\n");
+						fprintf(f, "<tr><th colspan=4>ACU - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);
+						fprintf(f, "<tr><th>&nbsp;</th><th>Input Leg</th><th>Shunt Leg</th><th>Output Leg</th></tr>\n");
+						fprintf(f, "<tr><th>Reactance(&#8486;)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.ACUReactance[j][i][1], pDoc->m_Phasor.ACUReactance[j][i][2], pDoc->m_Phasor.ACUReactance[j][i][3]);
+						fprintf(f, "<tr><th>Inductance(&#181;H)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.ACUInd[j][i][1], pDoc->m_Phasor.ACUInd[j][i][2], pDoc->m_Phasor.ACUInd[j][i][3]);
+						fprintf(f, "<tr><th>Capacitance(&#181;F)</th><td>%1.6f</td><td>%1.6f</td><td>%1.6f</td></tr>\n", pDoc->m_Phasor.ACUCap[j][i][1], pDoc->m_Phasor.ACUCap[j][i][2], pDoc->m_Phasor.ACUCap[j][i][3]);
+						fprintf(f, "<tr><th>Current(RMS Amps)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.ACUCurrent[j][i][1], pDoc->m_Phasor.ACUCurrent[j][i][2], pDoc->m_Phasor.ACUCurrent[j][i][3]);
+						fprintf(f, "<tr><th>Cap. Volts(RMS)</th><td>%1.4f</td><td>%1.4f</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.ACUVoltage[j][i][1], pDoc->m_Phasor.ACUVoltage[j][i][2], pDoc->m_Phasor.ACUVoltage[j][i][3]);
+						fprintf(f, "</table></p>\n");
 					}
 				}//end for(i)
 			}//end network design
@@ -572,22 +572,22 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 				//Do Impedance Bandwidth
 				for(j=1;j<=pDoc->m_Phasor.Modes;j++)
 				{
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=3>IMPEDANCE BANDWIDTH - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>Frequency</th><th>Common Point Impedance</th><th>VSWR</th></tr>");
-					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>", pDoc->m_Phasor.Frequency-0.005*(1+pDoc->m_Phasor.AnalysisFrequency), pDoc->m_Phasor.CPImped[j][1].getstring(str, 30), pDoc->m_Phasor.vswr[j][1]);
-					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>", pDoc->m_Phasor.Frequency, pDoc->m_Phasor.CPImped[j][2].getstring(str, 30), pDoc->m_Phasor.vswr[j][2]);
-					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>", pDoc->m_Phasor.Frequency+0.005*(1+pDoc->m_Phasor.AnalysisFrequency), pDoc->m_Phasor.CPImped[j][3].getstring(str, 30), pDoc->m_Phasor.vswr[j][3]);
-					fprintf(f, "</table></p>");
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=3>IMPEDANCE BANDWIDTH - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>Frequency</th><th>Common Point Impedance</th><th>VSWR</th></tr>\n");
+					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.Frequency-0.005*(1+pDoc->m_Phasor.AnalysisFrequency), pDoc->m_Phasor.CPImped[j][1].getstring(str, 30), pDoc->m_Phasor.vswr[j][1]);
+					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.Frequency, pDoc->m_Phasor.CPImped[j][2].getstring(str, 30), pDoc->m_Phasor.vswr[j][2]);
+					fprintf(f, "<tr><td>%1.4f</td><td>%s</td><td>%1.4f</td></tr>\n", pDoc->m_Phasor.Frequency+0.005*(1+pDoc->m_Phasor.AnalysisFrequency), pDoc->m_Phasor.CPImped[j][3].getstring(str, 30), pDoc->m_Phasor.vswr[j][3]);
+					fprintf(f, "</table></p>\n");
 
 					//Do Frequency Field Ratio Information
-					fprintf(f, "<p><table>");
-					fprintf(f, "<tr><th colspan=4>FIELD RATIOS - %s</th></tr>", pDoc->m_Phasor.ModeName[j]);
-					fprintf(f, "<tr><th>&nbsp;</th><th>-%1.3f MHz</th><th>Carrier</th><th>+%1.3f MHz</th></tr>",0.005*(1+pDoc->m_Phasor.AnalysisFrequency), 0.005*(1+pDoc->m_Phasor.AnalysisFrequency)); 
+					fprintf(f, "<p><table>\n");
+					fprintf(f, "<tr><th colspan=4>FIELD RATIOS - %s</th></tr>\n", pDoc->m_Phasor.ModeName[j]);
+					fprintf(f, "<tr><th>&nbsp;</th><th>-%1.3f MHz</th><th>Carrier</th><th>+%1.3f MHz</th></tr>\n",0.005*(1+pDoc->m_Phasor.AnalysisFrequency), 0.005*(1+pDoc->m_Phasor.AnalysisFrequency)); 
 
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
-						fprintf(f, "<tr><th>Tower %d</th><td>%1.2f &#8737; %1.2f</td><td>%1.2f &#8737; %1.2f</td><td>%1.2f &#8737; %1.2f</td></tr>",
+						fprintf(f, "<tr><th>Tower %d</th><td>%1.2f &#8737; %1.2f</td><td>%1.2f &#8737; %1.2f</td><td>%1.2f &#8737; %1.2f</td></tr>\n",
 							i,
 							abs(pDoc->m_Phasor.FreqFieldRatio[j][1][i]),
 							atan2(pDoc->m_Phasor.FreqFieldRatio[j][1][i].getim(),
@@ -599,14 +599,15 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 							atan2(pDoc->m_Phasor.FreqFieldRatio[j][3][i].getim(),
 								  pDoc->m_Phasor.FreqFieldRatio[j][3][i].getre())*180/Pi);
 					}//end i
-					fprintf(f, "</table></p>");
+					fprintf(f, "</table></p>\n");
 				}//end j loop
 			}//end phasor completed
 		} //end towers > 0
 	} //end call letters defined
-	fprintf(f, "</body>");
-	fprintf(f, "</html>");
+	fprintf(f, "</body>\n");
+	fprintf(f, "</html>\n");
 
+	fflush(f);
 	fclose(f);
 }
 
@@ -620,22 +621,22 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 void CDataView::DrawView6(CPhasorDoc *pDoc)
 {
 	FILE *f;
-	fopen_s(&f, fileName, "w");
+	fopen_s(&f, fileName, "wtcS");
 
-	fprintf(f, "<html>");
-	fprintf(f, "<head>");
-	fprintf(f, "<style type=\"text/css\">");
-	fprintf(f, "h3 {");
-	fprintf(f, "	font-family: 'Arial Unicode MS';");
-	fprintf(f, "	font-size: 16px;");
-	fprintf(f, "}");
-	fprintf(f, "body {");
-	fprintf(f, "	font-family: 'Arial Unicode MS';");
-	fprintf(f, "	font-size: 12px;");
-	fprintf(f, "}");
-	fprintf(f, "</style>");
-	fprintf(f, "</head>");
-	fprintf(f, "<body>");
+	fprintf(f, "<html>\n");
+	fprintf(f, "<head>\n");
+	fprintf(f, "<style type=\"text/css\">\n");
+	fprintf(f, "h3 {\n");
+	fprintf(f, "	font-family: 'Arial Unicode MS';\n");
+	fprintf(f, "	font-size: 16px;\n");
+	fprintf(f, "}\n");
+	fprintf(f, "body {\n");
+	fprintf(f, "	font-family: 'Arial Unicode MS';\n");
+	fprintf(f, "	font-size: 12px;\n");
+	fprintf(f, "}\n");
+	fprintf(f, "</style>\n");
+	fprintf(f, "</head>\n");
+	fprintf(f, "<body>\n");
 
     RealizeTowerCoilLabels();//label all parts that are tower coils
     part=0; //reset the parts list
@@ -652,8 +653,8 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
 		pDoc->PLIST[i][0]=0;
     }
 
-	fprintf(f, "<p>");
-	fprintf(f, "<h3>Bill of Materials for %s</h3>", pDoc->m_Phasor.Call);
+	fprintf(f, "<p>\n");
+	fprintf(f, "<h3>Bill of Materials for %s</h3>\n", pDoc->m_Phasor.Call);
     sprintf_s(str,400,"Bill of Materials for %s",pDoc->m_Phasor.Call);
 	sprintf_s(pDoc->PLIST[p],str);p++;
     part=0;
@@ -681,7 +682,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                         sprintf_s(str,400,"%s  %s",
                             getC(label,i,FALSE,FALSE),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
-						fprintf(f, "%s<br/>", str);
+						fprintf(f, "%s<br/>\n", str);
 						sprintf_s(pDoc->PLIST[p],str);p++;
                         CountPart(pDoc,x,i);
                     }
@@ -690,7 +691,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                         sprintf_s(str,400,"%s  %s",
                             getC(label,i,FALSE,TRUE),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
-						fprintf(f, "%s<br/>", str);
+						fprintf(f, "%s<br/>\n", str);
 						sprintf_s(pDoc->PLIST[p],str);p++;
                         CountPart(pDoc,x,i);
                     }
@@ -699,7 +700,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                         sprintf_s(str,400,"%s  %s",
                             getC(label),
                             pDoc->m_Phasor.m_ComponentList[x].Description[i]);
-						fprintf(f, "%s<br/>", str);
+						fprintf(f, "%s<br/>\n", str);
 						sprintf_s(pDoc->PLIST[p],str);p++;
                         CountPart(pDoc,x,i);
                     }
@@ -714,7 +715,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                 pDoc->m_Phasor.UnrealizedParts[part].cap,
                 pDoc->m_Phasor.UnrealizedParts[part].current,
                 pDoc->m_Phasor.UnrealizedParts[part].voltage);
-			fprintf(f, "%s<br/>", str);
+			fprintf(f, "%s<br/>\n", str);
 			sprintf_s(pDoc->PLIST[p],str);p++;
 			CountPart(pDoc,0,0,str);
         }
@@ -724,7 +725,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                 pDoc->m_Phasor.UnrealizedParts[part].cap,
                 pDoc->m_Phasor.UnrealizedParts[part].current,
                 pDoc->m_Phasor.UnrealizedParts[part].voltage);
-			fprintf(f, "%s<br/>", str);
+			fprintf(f, "%s<br/>\n", str);
 			sprintf_s(pDoc->PLIST[p],str);p++;
 			CountPart(pDoc,0,0,str);
 		}
@@ -744,7 +745,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
             sprintf_s(str,400,"%s  %s",
                 getL(label),
                 pDoc->m_Phasor.m_ComponentList[x].Description[1]);
-			fprintf(f, "%s<br/>", str);
+			fprintf(f, "%s<br/>\n", str);
 			sprintf_s(pDoc->PLIST[p],str);p++;
             CountPart(pDoc,x);
         }
@@ -755,7 +756,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                 sprintf_s(str,400,"%s  User Defined Inductor %1.3fµH %1.3f Amps",getL(label),
                     pDoc->m_Phasor.UnrealizedParts[part].ind,
                     pDoc->m_Phasor.UnrealizedParts[part].current);
-				fprintf(f, "%s<br/>", str);
+				fprintf(f, "%s<br/>\n", str);
 				sprintf_s(pDoc->PLIST[p],str);p++;
 				CountPart(pDoc,0,0,str);
             }
@@ -780,7 +781,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
             {
                 sprintf_s(str,400,"%s  %s",towercoilLabels[ptr],
                     pDoc->m_Phasor.m_ComponentList[x].Description[1]);
-				fprintf(f, "%s<br/>", str);
+				fprintf(f, "%s<br/>\n", str);
 				sprintf_s(pDoc->PLIST[p],str);p++;
                 CountPart(pDoc,x);
                 ptr++;
@@ -790,7 +791,7 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
                 sprintf_s(str,400,"%s  User Defined Inductor %1.3fµH %1.3f Amps",towercoilLabels[ptr],
                     pDoc->m_Phasor.UnrealizedParts[part].ind,
                     pDoc->m_Phasor.UnrealizedParts[part].current);
-				fprintf(f, "%s<br/>", str);
+				fprintf(f, "%s<br/>\n", str);
 				sprintf_s(pDoc->PLIST[p],str);p++;
 				CountPart(pDoc,0,0,str);
                 ptr++;
@@ -798,10 +799,10 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
         }
         part++;
     }
-	fprintf(f, "</p>");
+	fprintf(f, "</p>\n");
 
-	fprintf(f, "<p>");
-	fprintf(f, "<h3>Part Inventory Count</h3>");
+	fprintf(f, "<p>\n");
+	fprintf(f, "<h3>Part Inventory Count</h3>\n");
 	sprintf_s(pDoc->PLIST[p],"Part Inventory Count");p++;
 
     i=0;
@@ -809,14 +810,15 @@ void CDataView::DrawView6(CPhasorDoc *pDoc)
     {
         sprintf_s(str,400,"%d  %s",partcount[i].count,
             partcount[i].Description);
-		fprintf(f, "%s<br/>", str);
+		fprintf(f, "%s<br/>\n", str);
 		sprintf_s(pDoc->PLIST[p],str);p++;
 	    i++;
     }//while
-	fprintf(f, "</p>");
+	fprintf(f, "</p>\n");
 
-	fprintf(f, "</body>");
-	fprintf(f, "</html>");
+	fprintf(f, "</body>\n");
+	fprintf(f, "</html>\n");
+	fflush(f);
 	fclose(f);
 }
 
