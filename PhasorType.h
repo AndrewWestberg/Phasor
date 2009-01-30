@@ -131,8 +131,8 @@ public:
 	double ACUReactance[4][9][4];
 	char WCAP[4][650][255]; //three files 350 lines each.  Each line is 255 characters.
 	int hipower[4];
-	int xval[4][4][361];
-	int yval[4][4][361];
+	float xval[4][4][361]; //changed to float in 2.1.1.11
+	float yval[4][4][361]; //changed to float in 2.1.1.11
 	double uhtop[4][9];
 	double uhbottom[4][9];
 	double uhmutual[4][9];

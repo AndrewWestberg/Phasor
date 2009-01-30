@@ -51,13 +51,8 @@ void CDataView::OnInitialUpdate()
 {
 	CHtmlView::OnInitialUpdate();
 
-	char filePath[500];
-	GetTempPath(500, filePath);
-	GetTempFileName(filePath, "phasor_", 0, fileName);
-	strcat_s(fileName, 500, ".htm");
-
-	DrawView1((CPhasorDoc*)GetDocument());
-	Navigate2(fileName);
+	Refresh();
+	Navigate2(fileName, 0x2|0x4|0x8);
 }
 
 void CDataView::Refresh()
@@ -65,17 +60,26 @@ void CDataView::Refresh()
 	CPhasorDoc* pDoc = (CPhasorDoc*)GetDocument();
 	ASSERT_VALID(pDoc);
 
+	char filePath[500];
+
+	if(strncmp(filePath, "phasor", 6) != 0)
+	{
+		GetTempPath(500, filePath);
+		GetTempFileName(filePath, "phasor_", 0, fileName);
+		strcat_s(fileName, 500, ".htm");
+	}
+
 	if(pDoc->m_currentView == 1)
 	{
 		//data view
 		DrawView1(pDoc);
-		Refresh2(REFRESH_NORMAL);
+		Navigate2(fileName, 0x2|0x4|0x8);
 	}
 	else if(pDoc->m_currentView == 6)
 	{
 		//parts list
 		DrawView6(pDoc);
-		Refresh2(REFRESH_NORMAL);
+		Navigate2(fileName, 0x2|0x4|0x8);
 	}
 }
 
@@ -85,6 +89,7 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 	double subtractor, twrht;
 	double Pi=4.0*atan(1.0);
 	char str[30];
+
 	FILE *f;
 	fopen_s(&f, fileName, "wtcS");
 
@@ -121,7 +126,7 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 	fprintf(f, "}\n");
 	fprintf(f, "</style>\n");
 	fprintf(f, "</head>\n");
-	fprintf(f, "<body>\n");
+	fprintf(f, "<body><div align=center>\n");
 	if(pDoc->m_Phasor.Call != "")
 	{
 		//Station information
@@ -604,7 +609,7 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 			}//end phasor completed
 		} //end towers > 0
 	} //end call letters defined
-	fprintf(f, "</body>\n");
+	fprintf(f, "</div></body>\n");
 	fprintf(f, "</html>\n");
 
 	fflush(f);

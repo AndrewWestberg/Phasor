@@ -59,6 +59,8 @@ public:
 	afx_msg void OnHelpCheckforupdates();
 private:
 	void CheckForUpdates(bool trayOnly);
+	GdiplusStartupInput gdiplusStartupInput;
+	ULONG_PTR gdiplusToken;
 };
 
 

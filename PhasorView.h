@@ -92,12 +92,10 @@ private:
 	void OutD(CDC *pDC, int x, int y, double d, double d1, BOOL Cap=FALSE);
 	void OutC(CDC *pDC, int x, int y, Cmplx &c);
 	void OutCs(CDC *pDC, int x, int y, Cmplx &c);
-	void SSTextOut(CDC* pDC, CString data , CRect* drawRect, int justification);
-	void inc(CDC *pDC, int i);
 	void DrawView5(CPhasorDoc *pDoc, CDC *pDC);
-	void DrawView4(CPhasorDoc *pDoc, CDC *pDC);
-	void DrawView3(CPhasorDoc *pDoc, CDC *pDC);
-	void DrawView2(CPhasorDoc *pDoc, CDC *pDC);
+	void DrawView4(CPhasorDoc *pDoc, Graphics &g);
+	void DrawView3(CPhasorDoc *pDoc, Graphics &g);
+	void DrawView2(CPhasorDoc *pDoc, Graphics &g);
 COLORREF black,red,green,blue,grey;
 CPen *blackPen;
 CPen *thinblackPen;

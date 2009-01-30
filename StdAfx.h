@@ -36,4 +36,9 @@
 #define PHASOR_PRODUCT "920ScqM1rKHUVKwm6EZ8"
 #define PHASOR_VERSION "211"
 
+#include <gdiplus.h>
+
+using namespace Gdiplus;
+#pragma comment(lib, "gdiplus.lib")
+
 #endif // !defined(AFX_STDAFX_H__ECEAE047_D76C_11D0_9CB7_4C4307C10000__INCLUDED_)

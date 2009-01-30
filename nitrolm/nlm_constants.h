@@ -3,7 +3,7 @@
  * Constants imported from NLMConstants.java
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_constants.h 7319 2008-12-31 21:02:35Z westbam $
+ * $Id: nlm_constants.h 7500 2009-01-29 16:38:21Z westbam $
  */
 #include "nlm_errors.h"
 
@@ -16,7 +16,7 @@
 #define NLV_ENC_VARS                57
 
 // TODO: make separate request and response versions?
-#define NITROLICENSE_HTTPVERSION 26 // http protocol version (client to server)
+#define NITROLICENSE_HTTPVERSION 27 // http protocol version (client to server)
 // indicates that this version is incompatible with any prior version
 #define NLHV_LAST_BREAK 4
 // version when market_source was added to license requests
@@ -167,6 +167,11 @@
 
 #define MAX_UPLOAD_SIZE		4194304
 #define MAX_LOGQUEUE_SIZE   1048576
+
+#define CLIENT_TYPE_JAVA    'J'
+#define CLIENT_TYPE_C       'C'
+#define CLIENT_TYPE_FLEX    'F'
+#define CLIENT_TYPE_WEBSITE 'W'
 
 
 #endif //__NLM_CONSTANTS_H__

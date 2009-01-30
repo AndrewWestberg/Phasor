@@ -6,7 +6,7 @@
  * Function prototypes for NITROLM DLL exported functions.
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_commands.h 7319 2008-12-31 21:02:35Z westbam $
+ * $Id: nlm_commands.h 7500 2009-01-29 16:38:21Z westbam $
  */
 #ifdef __BORLANDC__
 #define EXTFUNC     _stdcall
@@ -565,9 +565,10 @@ EXPFUNC int EXTFUNC getLicenseDefault(char *email, char *password, char *company
  *		char *market_source - where the user got/downloaded the product from. could be a reseller's name. if used for reseller, should be equal to "LIC-"+reseller_name
  *		char *company - corporate id where this user will be retrieving licenses from
  *		char *version - product version the user used while registering
+ *		char *regSource - text string containing information about where this user creation is happening.  It gets sent in the notification e-mails.
  *		LPNAMEVALUELIST extraData - name/value pairs for any extra user data you want stored along with this user
  */
-EXPFUNC int EXTFUNC createUser(char *email, char *password, char *firstName, char *lastName,char *phone,char *address1, char *address2, char *city, char *state, char *zip, char *country, char *user_company, char *market_source, char *company, char *version, LPNAMEVALUELIST extraData);
+EXPFUNC int EXTFUNC createUser(char *email, char *password, char *firstName, char *lastName,char *phone,char *address1, char *address2, char *city, char *state, char *zip, char *country, char *user_company, char *market_source, char *company, char *version, char *regSource, LPNAMEVALUELIST extraData);
 
 /**
  * changePassword(char *email, char *oldpwd, char *newpwd, char *newpwd2)

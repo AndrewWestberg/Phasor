@@ -122,6 +122,9 @@ CString Key;
 
 	LoadStdProfileSettings();  // Load standard INI file options (including MRU)
 
+	//setup GDI+
+	GdiplusStartup(&gdiplusToken, &gdiplusStartupInput, NULL);
+
 	//do nitrolm checking
 	//make sure we have a nitrolm license
 	addProductKey(PHASOR_PRODUCT, phasorKey, 162);
@@ -438,6 +441,9 @@ int CPhasorApp::ExitInstance()
 {
 	//shutdown the nitrolm dll gracefully
 	gracefulShutdown();
+
+	//shutdown GDI+
+	GdiplusShutdown(gdiplusToken);
 
 	return CWinApp::ExitInstance();
 }

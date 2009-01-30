@@ -1946,8 +1946,8 @@ Cmplx dumb,contribution;
 					contribution=contribution+dumb;
 				}//i loop
 				magcontribution=sqrt(pow(contribution.getre(),2)+pow(contribution.getim(),2));
-				xval[m][j][direction] =     Round(1.1*cos((90-direction)*Pi/180)*magcontribution/maximum*200*sqrt(area[2]/area[j]))+340;
-				yval[m][j][direction] = -1*(Round(1.1*sin((90-direction)*Pi/180)*magcontribution/maximum*200*sqrt(area[2]/area[j]))+260);
+				xval[m][j][direction] =(float)     (1.1*cos((90-direction)*Pi/180)*magcontribution/maximum*200*sqrt(area[2]/area[j])+340);
+				yval[m][j][direction] =(float) (-1*(1.1*sin((90-direction)*Pi/180)*magcontribution/maximum*200*sqrt(area[2]/area[j])+260));
 				yval[m][j][direction]=yval[m][j][direction]-2*(260+yval[m][j][direction]);
 			}
 		}

@@ -12,7 +12,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-#define VERSION 211;
+#define VERSION 21111;
 
 //global var link
 extern BOOL b_IsImporting;
@@ -423,8 +423,21 @@ double re,im;
 				}
 				for(k=1;k<=360;k++)
 				{
-					ar >> m_Phasor.xval[i][j][k];
-					ar >> m_Phasor.yval[i][j][k];
+					if(version <= 211)
+					{
+						//old versions used integers for pattern plot drawings
+						int tmp;
+						ar >> tmp;
+						m_Phasor.xval[i][j][k] =(float)tmp;
+						ar >> tmp;
+						m_Phasor.yval[i][j][k] =(float)tmp;
+					}
+					else
+					{
+						//newer versions use floating point values
+						ar >> m_Phasor.xval[i][j][k];
+						ar >> m_Phasor.yval[i][j][k];
+					}
 				}
 			}
 		}
@@ -1486,7 +1499,10 @@ double omega;
 	if(PhasorCompleted)//if we are done, we start at 64 and work backwards
 		i=-1;
 	PhasorCompleted=FALSE;
-	m_currentView=1;
+
+	//switch to data view
+	OnViewView1();
+
 	if(position>1)
 		omega=8*atan(1.)*m_Phasor.Frequency;
 	UpdateAllViews(NULL);
