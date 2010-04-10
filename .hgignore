@@ -1,0 +1,5 @@
+glob:Debug
+glob:Release
+glob:Phasor.ncb
+glob:Phasor.suo
+glob:*.user

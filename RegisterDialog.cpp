@@ -74,7 +74,7 @@ END_MESSAGE_MAP()
 void CRegisterDialog::OnOK()
 {
 	UpdateData(TRUE);
-	int ret = createUser((char *)(LPCTSTR)m_Email, (char *)(LPCTSTR)m_Password, (char *)(LPCTSTR)m_Firstname, (char *)(LPCTSTR)m_Lastname, (char *)(LPCTSTR)m_Phone, (char *)(LPCTSTR)m_Address1, (char *)(LPCTSTR)m_Address2, (char *)(LPCTSTR)m_City, (char *)(LPCTSTR)m_State, (char *)(LPCTSTR)m_Zip, (char *)(LPCTSTR)m_Country, (char *)(LPCTSTR)m_Company, "LIC-westberg", "", PHASOR_VERSION, "Phasor Professional", NULL);
+	int ret = createUser((char *)(LPCTSTR)m_Email, (char *)(LPCTSTR)m_Password, (char *)(LPCTSTR)m_Firstname, (char *)(LPCTSTR)m_Lastname, (char *)(LPCTSTR)m_Phone, (char *)(LPCTSTR)m_Address1, (char *)(LPCTSTR)m_Address2, (char *)(LPCTSTR)m_City, (char *)(LPCTSTR)m_State, (char *)(LPCTSTR)m_Zip, (char *)(LPCTSTR)m_Country, (char *)(LPCTSTR)m_Company, "LIC-westberg", "", PHASOR_VERSION, "Phasor Professional", CONFIRM_MAIL_LINKONLY, NULL);
 
 	AfxMessageBox(getErrorText(ret), MB_ICONINFORMATION | MB_OK);
 

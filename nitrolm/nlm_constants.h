@@ -2,13 +2,15 @@
  * NLM_CONSTANTS.H
  * Constants imported from NLMConstants.java
  *
- * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_constants.h 7500 2009-01-29 16:38:21Z westbam $
+ * Copyright 2010 Simplified Logic, Inc.  All Rights Reserved.
+ * Author: Andrew Westberg
  */
-#include "nlm_errors.h"
 
 #ifndef __NLM_CONSTANTS_H__
 #define __NLM_CONSTANTS_H__
+
+#include "nlm_errors.h"
+#include "common_defs.h"
 
 // versioning
 #define NITROLICENSE_LICENSEVERSION 57
@@ -16,19 +18,19 @@
 #define NLV_ENC_VARS                57
 
 // TODO: make separate request and response versions?
-#define NITROLICENSE_HTTPVERSION 27 // http protocol version (client to server)
+#define NITROLICENSE_HTTPVERSION 33 // http protocol version (client to server)
 // indicates that this version is incompatible with any prior version
 #define NLHV_LAST_BREAK 4
 // version when market_source was added to license requests
-#define NLHV_DEMO_MKTSRC 5 
+#define NLHV_DEMO_MKTSRC 5
 // version when multiple-product support was added to requests and responses
 #define NLHV_MULTI_PRODUCT 6
 #define NLHV_USAGE_CTR 6
 // version when extra payload was added to return messages
 #define NLHV_EXTRA_RETURN 7
-// version when separate return version NITROLICENSE_HTTPVERSION_RETURN was added 
+// version when separate return version NITROLICENSE_HTTPVERSION_RETURN was added
 #define NLHV_RETURN_VER 7
-// version when "No more licenses" is _not_ returned when company never had licenses 
+// version when "No more licenses" is _not_ returned when company never had licenses
 #define NLHV_CO_LIC_CHECK 7
 // version when extra data was allowed on the New User function
 #define NLHV_EXTRA_REG_DATA 8
@@ -62,14 +64,33 @@
 #define NLHV_HTTPS_ENCRYPT 24
 // version when batch var logging was added
 #define NLHV_SEND_BATCH 25
-// version after which manual license data is signed 
+// version after which manual license data is signed
 #define NLHV_MANUAL_SIG 25
 // version when some new error codes were added (Dec 2008)
-#define NLHV_NEW_ERRORS_2 = 26;
+#define NLHV_NEW_ERRORS_2 26
+// version when client type was added to requests
+#define NLHV_SEND_CLIENT_TYPE 27
+// version when registration source was added to registration
+#define NLHV_REG_SOURCE 27
+// version when max demos check was added to get license
+#define NLHV_MAX_DEMOS 28
+// version when encoding type (base64/binary) was added to requests
+#define NLHV_ENCODING_TYPE 29
+// version when demo approval was added
+#define NLHV_DEMO_APPROVAL 30
+// version when confirmation type parameter was added to registration
+#define NLHV_REG_CONF_TYPE 31
+// version when the extend-product function was added
+#define NLHV_EXTEND_PROD_FUNC 32
+// version when child licenses / product bundles were added
+#define NLHV_BUNDLES 33
+// version when the return from REQUEST_KEY becomes encrypted
+#define NLHV_ENCRYPT_GETKEY 33
+
 
 #define NITROLICENSE_HTTPVERSION_RETURN 1 // http protocol version (server to client)
 
-// requests 
+// requests
 #define REQUEST_GETLICENSE			1
 #define REQUEST_RENEWLICENSE		2
 #define REQUEST_RELEASELICENSE		3
@@ -97,6 +118,8 @@
 #define REQUEST_SENDBATCH			25
 #define REQUEST_RESET_PASSWORD		26
 #define REQUEST_REFRESHLICENSE		27
+#define REQUEST_PRODUCT_KEY_PRIVATE	28
+#define REQUEST_EXTEND_PRODUCT		29
 #define REQUEST_CONNTEST			99
 
 #define DEMO_INUSE          'U'
@@ -138,6 +161,7 @@
 #define PRODUCT_GETKEY      "getkey"
 #define PRODUCT_GETMSGS     "getmsgs"
 #define PRODUCT_NOPRODUCT   "noproduct"
+#define PRODUCT_JAVAENCRYPTOR "BtXDiTMEIrTvMSsq9Lr0"
 
 // special values
 #define VAR_MAX_EXEC        "MAX_EXEC"
@@ -168,10 +192,45 @@
 #define MAX_UPLOAD_SIZE		4194304
 #define MAX_LOGQUEUE_SIZE   1048576
 
+#define MAX_BUNDLE_SIZE		255 // because bundle ID is one byte
+
 #define CLIENT_TYPE_JAVA    'J'
 #define CLIENT_TYPE_C       'C'
 #define CLIENT_TYPE_FLEX    'F'
 #define CLIENT_TYPE_WEBSITE 'W'
 
+#define CONFIRM_MAIL_BOTH		0
+#define CONFIRM_MAIL_LINKONLY	1
+#define CONFIRM_MAIL_CODEONLY	2
+#define CONFIRM_MAIL_AUTO		3763
+
+#define CLIENT_ENCODING_BASE64 '6'
+#define CLIENT_ENCODING_BINARY 'D'
+
+#define ENCODE_MESSAGE 0 //don't encode.  just send binary
+
+// license types
+#define LOCK_DEMO           'D'
+#define LOCK_FLOATING       'F'
+#define LOCK_FIXED          'L'
+#define LOCK_QUEUED         'Q'
+
+// variable types
+#define CUSTOM_INT          'i'
+#define CUSTOM_LONG         'l'
+#define CUSTOM_STRING       's'
+#define CUSTOM_BOOL         'b'
+#define CUSTOM_CHAR         'c'
+#define CUSTOM_DOUBLE       'd'
+#define CUSTOM_MAP          'm'
+#define CUSTOM_BINARY       'y'
+#define CUSTOM_ARRAY        'a'
+#define CUSTOM_KEYVAL		'k' //special list type
+#define CUSTOM_VOID			'v' //special list type
+
+const char *responseToString(int response);
+BOOL isReservedProduct(const char *product);
+BOOL isReservedVariable(const char *varname);
+BOOL isInitialVariable(const char *varname);
 
 #endif //__NLM_CONSTANTS_H__

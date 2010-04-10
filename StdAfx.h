@@ -34,7 +34,7 @@
 #include <afxhtml.h>
 
 #define PHASOR_PRODUCT "920ScqM1rKHUVKwm6EZ8"
-#define PHASOR_VERSION "211"
+#define PHASOR_VERSION "212"
 
 #include <gdiplus.h>
 

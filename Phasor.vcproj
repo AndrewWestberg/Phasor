@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="8.00"
+	Version="9.00"
 	Name="Phasor"
 	ProjectGUID="{FECAF612-A436-4907-BBF1-0079317887E1}"
 	RootNamespace="Phasor"
 	Keyword="MFCProj"
+	TargetFrameworkVersion="131072"
 	>
 	<Platforms>
 		<Platform
@@ -24,6 +25,7 @@
 			UseOfMFC="1"
 			ATLMinimizesCRunTimeLibraryUsage="false"
 			CharacterSet="0"
+			WholeProgramOptimization="1"
 			>
 			<Tool
 				Name="VCPreBuildEventTool"
@@ -49,7 +51,6 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="2"
-				InlineFunctionExpansion="2"
 				AdditionalIncludeDirectories="./nitrolm"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS"
 				StringPooling="true"
@@ -84,8 +85,11 @@
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
 				AdditionalLibraryDirectories="./nitrolm"
+				EnableUAC="false"
 				ProgramDatabaseFile=".\Release/Phasor.pdb"
 				SubSystem="2"
+				RandomizedBaseAddress="1"
+				DataExecutionPrevention="0"
 				TargetMachine="1"
 			/>
 			<Tool
@@ -107,11 +111,8 @@
 				Name="VCAppVerifierTool"
 			/>
 			<Tool
-				Name="VCWebDeploymentTool"
-			/>
-			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Release&#x0D;&#x0A;copy .\parts.dat .\Release&#x0D;&#x0A;"
+				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Release&#x0D;&#x0A;copy .\parts.dat .\Release&#x0D;&#x0A;copy .\parts_h.dat .\Release&#x0D;&#x0A;"
 			/>
 		</Configuration>
 		<Configuration
@@ -186,6 +187,8 @@
 				GenerateDebugInformation="true"
 				ProgramDatabaseFile=".\Debug/Phasor.pdb"
 				SubSystem="2"
+				RandomizedBaseAddress="1"
+				DataExecutionPrevention="0"
 				TargetMachine="1"
 			/>
 			<Tool
@@ -207,11 +210,8 @@
 				Name="VCAppVerifierTool"
 			/>
 			<Tool
-				Name="VCWebDeploymentTool"
-			/>
-			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug&#x0D;&#x0A;"
+				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug&#x0D;&#x0A;copy .\parts_h.dat .\Debug&#x0D;&#x0A;"
 			/>
 		</Configuration>
 	</Configurations>

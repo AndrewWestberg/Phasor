@@ -3,7 +3,7 @@
  * Error constants and other useful constants for NITROLM DLL.
  *
  * Copyright 2007-2008 Simplified Logic, Inc.  All Rights Reserved.
- * $Id: nlm_errors.h 7318 2008-12-31 18:59:23Z westbam $
+ * $Id: nlm_errors.h 8902 2009-10-22 20:39:16Z westbam $
  */
 
 #ifndef __NLM_ERRORS_H__
@@ -96,6 +96,14 @@
 #define RESPONSE_BATCH_DONE 83
 #define RESPONSE_RESET_SENT 84
 #define RESPONSE_NO_LIC_PERIOD 85
+#define RESPONSE_EXCEEDED_MAX_DEMOS 86
+#define RESPONSE_NO_NEW_DEMO 87
+#define RESPONSE_MISSING_LINKMGR 88
+#define RESPONSE_PROD_NOT_IN_POOL 89
+#define RESPONSE_PROD_STILL_VALID 90
+#define RESPONSE_PROD_NOT_VALID 91
+#define RESPONSE_PROD_NO_VALID_UNTIL 92
+#define RESPONSE_LICENSE_IS_BUNDLE 93
 
 // connect test constants
 #define CONNECT_OK 500
@@ -110,26 +118,5 @@
 #define CONNECT_READ 509
 #define CONNECT_WRITE 510
 #define CONNECT_BAD_CHECKFILE 511
-
-// data values
-
-// license types
-#define LOCK_DEMO           'D'
-#define LOCK_FLOATING       'F'
-#define LOCK_FIXED          'L'
-#define LOCK_QUEUED         'Q'
-
-// variable types
-#define CUSTOM_INT          'i'
-#define CUSTOM_LONG         'l'
-#define CUSTOM_STRING       's'
-#define CUSTOM_BOOL         'b'
-#define CUSTOM_CHAR         'c'
-#define CUSTOM_DOUBLE       'd'
-#define CUSTOM_MAP          'm'
-#define CUSTOM_BINARY       'y'
-#define CUSTOM_ARRAY        'a'
-#define CUSTOM_KEYVAL		'k' //special list type
-#define CUSTOM_VOID			'v' //special list type
 
 #endif //__NLM_ERRORS_H__

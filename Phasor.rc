@@ -214,8 +214,8 @@ CAPTION "About Phasor"
 FONT 8, "Microsoft Sans Serif", 0, 0, 0x1
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
-    LTEXT           "Phasor Professional 2.1.1.12",IDC_STATIC,40,10,119,8,SS_NOPREFIX
-    LTEXT           "Copyright © 1998-2009",IDC_STATIC,40,25,119,8
+    LTEXT           "Phasor Professional 2.1.1.13",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "Copyright © 1998-2010",IDC_STATIC,40,25,119,8
     DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
     LTEXT           "",IDC_STATIC_FOR_HARRIS,40,17,119,8
 END
@@ -1056,8 +1056,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,1,1,12
- PRODUCTVERSION 2,1,1,12
+ FILEVERSION 2,1,1,13
+ PRODUCTVERSION 2,1,1,13
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1074,12 +1074,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Westberg Consulting"
             VALUE "FileDescription", "Phasor Professional"
-            VALUE "FileVersion", "2, 1, 1, 12"
+            VALUE "FileVersion", "2, 1, 1, 13"
             VALUE "InternalName", "Phasor"
-            VALUE "LegalCopyright", "Copyright © 1998-2009"
+            VALUE "LegalCopyright", "Copyright © 1998-2010"
             VALUE "OriginalFilename", "Phasor.EXE"
             VALUE "ProductName", "Phasor Application"
-            VALUE "ProductVersion", "2, 1, 1, 12"
+            VALUE "ProductVersion", "2, 1, 1, 13"
         END
     END
     BLOCK "VarFileInfo"

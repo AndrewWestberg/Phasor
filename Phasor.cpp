@@ -276,7 +276,7 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 				}
 				else
 				{
-					ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 30, "LIC-westberg", FALSE);
+					ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 90, "LIC-westberg", FALSE);
 					if(ret == RESPONSE_OK)
 					{
 						//save off e-mail and corpid for next time
@@ -318,15 +318,18 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 	}
 	else
 	{
-		//we have a valid license.  try to push it out another 30 days
-		renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 30);
+		//we have a valid license.  try to push it out another 90 days
+		ret = renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 90);
 
-		LicenseData *ld = getLicenseInfo(PHASOR_PRODUCT);
-		if(ld->daysleft < 7)
-		{
-			AfxMessageBox("You have less than 7 days remaining on this license.\nContact tech support to extend your license.", MB_ICONEXCLAMATION | MB_OK);
-		}
-		ld = freeLicenseInfo(ld);
+        if(ret == RESPONSE_OK)
+        {
+		    LicenseData *ld = getLicenseInfo(PHASOR_PRODUCT);
+		    if(ld->daysleft < 20)
+		    {
+			    AfxMessageBox("You have less than 20 days remaining on this license.\nContact tech support to extend your license.", MB_ICONEXCLAMATION | MB_OK);
+		    }
+		    ld = freeLicenseInfo(ld);
+        }
 	}
 
 	//recurse until we get either a valid signon or a cancel
