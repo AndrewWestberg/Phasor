@@ -394,19 +394,16 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 					fprintf(f, "<tr><th>&nbsp;</th><th>Field Ratios</th><th>Field Phase</th><th>Drive Imped. (&#8486;)</th><th>Current</th><th>Power (W)</th></tr>\n");
 					for(i=1;i<=pDoc->m_Phasor.Towers;i++)
 					{
-						if(pDoc->m_Phasor.FieldRatio[j][i]!=0)
-						{
-							fprintf(f, "<tr>\n");
-							fprintf(f, "<th>Tower %d</th>\n", i);
-							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldRatio[j][i]);
-							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldPhase[j][i]);
-							fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.DriveImpedance[j][i].getstring(str, 30));
-							fprintf(f, "<td>%1.2f &#8737; %1.2f</td>\n",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
-								atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
-										pDoc->m_Phasor.DriveCurrent[j][i].getre())*180/Pi);
-							fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TowerPower[j][i]);
-							fprintf(f, "</tr>\n");
-						}
+						fprintf(f, "<tr>\n");
+						fprintf(f, "<th>Tower %d</th>\n", i);
+						fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldRatio[j][i]);
+						fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.FieldPhase[j][i]);
+						fprintf(f, "<td>%s</td>\n", pDoc->m_Phasor.DriveImpedance[j][i].getstring(str, 30));
+						fprintf(f, "<td>%1.2f &#8737; %1.2f</td>\n",abs(pDoc->m_Phasor.DriveCurrent[j][i]),
+							atan2(pDoc->m_Phasor.DriveCurrent[j][i].getim(),
+									pDoc->m_Phasor.DriveCurrent[j][i].getre())*180/Pi);
+						fprintf(f, "<td>%1.4f</td>\n", pDoc->m_Phasor.TowerPower[j][i]);
+						fprintf(f, "</tr>\n");
 					}
 					fprintf(f, "</table></p>\n");
 				}//end if flag
