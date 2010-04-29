@@ -156,6 +156,10 @@ int VerifyEmbeddedSignature(LPCWSTR pwszSourceFile, char *outmessage)
                 "or timestamp errors.\n");
             return -1;
 
+		case CERT_E_CHAINING:
+			sprintf_s(outmessage, 512, "A certificate chain could not be built to a trusted root authority.\n");
+			return -1;
+
         default:
             // The UI was disabled in dwUIChoice or the admin policy 
             // has disabled user trust. lStatus contains the 
@@ -347,7 +351,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	}
 	BOOL worked = SetCurrentDirectory(inputDir);
 	int success = VerifyEmbeddedSignature(L"nitrolm.dll", outmessage);
-	if(success)
+	if(success > 0)
 		int success = VerifyCertificate(L"nitrolm.dll", outmessage);
 
 	if(success <= 0)

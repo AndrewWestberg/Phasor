@@ -276,7 +276,7 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 				}
 				else
 				{
-					ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 90, "LIC-westberg", FALSE);
+					ret = getLicense((char *)(LPCTSTR)dlg.m_Email, (char *)(LPCTSTR)dlg.m_Password, (char *)(LPCTSTR)dlg.m_CorpId, PHASOR_PRODUCT, PHASOR_VERSION, "L", 365, "LIC-westberg", FALSE);
 					if(ret == RESPONSE_OK)
 					{
 						//save off e-mail and corpid for next time
@@ -318,8 +318,8 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 	}
 	else
 	{
-		//we have a valid license.  try to push it out another 90 days
-		ret = renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 90);
+		//we have a valid license.  try to push it out another 365 days
+		ret = renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 365);
 
         if(ret == RESPONSE_OK)
         {
@@ -453,13 +453,13 @@ int CPhasorApp::ExitInstance()
 
 void CPhasorApp::OnFileReleaselicense()
 {
-	int ret = AfxMessageBox("Releasing this license allows you to re-use it on another computer.\nDo you want to schedule this license to be released at midnight tonight?", MB_ICONEXCLAMATION | MB_YESNO);
+	int ret = AfxMessageBox("Releasing this license allows you to re-use it on another computer.\nDo you want to immediately release this license?", MB_ICONEXCLAMATION | MB_YESNO);
 	if(ret == IDYES)
 	{
 		ret = releaseLicense(PHASOR_PRODUCT, PHASOR_VERSION, FALSE);
 		if(ret == RESPONSE_RELEASED)
 		{
-			ret = AfxMessageBox("License has been scheduled for Release.  The application will now close.", MB_ICONEXCLAMATION | MB_OK);
+			ret = AfxMessageBox("License has been Released.  The application will now close.", MB_ICONEXCLAMATION | MB_OK);
 		
 			//shutdown the nitrolm dll gracefully
 			gracefulShutdown();
