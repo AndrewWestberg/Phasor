@@ -13,13 +13,11 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// English (United States) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
-#ifdef _WIN32
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 #pragma code_page(1252)
-#endif //_WIN32
 
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
@@ -83,7 +81,7 @@ IDB_SPLASH              BITMAP                  "setup.bmp"
 // Toolbar
 //
 
-IDR_MAINFRAME TOOLBAR  17, 18
+IDR_MAINFRAME TOOLBAR 17, 18
 BEGIN
     BUTTON      ID_FILE_NEW
     BUTTON      ID_FILE_OPEN
@@ -113,7 +111,7 @@ END
 // Menu
 //
 
-IDR_MAINFRAME MENU 
+IDR_MAINFRAME MENU
 BEGIN
     POPUP "&File"
     BEGIN
@@ -180,7 +178,7 @@ END
 // Accelerator
 //
 
-IDR_MAINFRAME ACCELERATORS 
+IDR_MAINFRAME ACCELERATORS
 BEGIN
     VK_F1,          ID_CONTEXT_HELP,        VIRTKEY, SHIFT, NOINVERT
     "W",            ID_DO_WIZARD,           VIRTKEY, CONTROL, NOINVERT
@@ -214,7 +212,7 @@ CAPTION "About Phasor"
 FONT 8, "Microsoft Sans Serif", 0, 0, 0x1
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
-    LTEXT           "Phasor Professional 2.1.1.13",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "Phasor Professional 2.1.1.14",IDC_STATIC,40,10,119,8,SS_NOPREFIX
     LTEXT           "Copyright © 1998-2010",IDC_STATIC,40,25,119,8
     DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
     LTEXT           "",IDC_STATIC_FOR_HARRIS,40,17,119,8
@@ -1056,8 +1054,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,1,1,13
- PRODUCTVERSION 2,1,1,13
+ FILEVERSION 2,1,1,14
+ PRODUCTVERSION 2,1,1,14
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1074,12 +1072,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Westberg Consulting"
             VALUE "FileDescription", "Phasor Professional"
-            VALUE "FileVersion", "2, 1, 1, 13"
+            VALUE "FileVersion", "2.1.1.14"
             VALUE "InternalName", "Phasor"
             VALUE "LegalCopyright", "Copyright © 1998-2010"
             VALUE "OriginalFilename", "Phasor.EXE"
             VALUE "ProductName", "Phasor Application"
-            VALUE "ProductVersion", "2, 1, 1, 13"
+            VALUE "ProductVersion", "2.1.1.14"
         END
     END
     BLOCK "VarFileInfo"
@@ -1095,7 +1093,7 @@ END
 //
 
 #ifdef APSTUDIO_INVOKED
-GUIDELINES DESIGNINFO 
+GUIDELINES DESIGNINFO
 BEGIN
     IDD_ABOUTBOX, DIALOG
     BEGIN
@@ -1779,20 +1777,20 @@ END
 // String Table
 //
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     IDR_MAINFRAME           "Phasor\n\nPhasor\nPhasor Document (*.phs)\n.phs\nPhasor.Document\nPhasor Document"
     IDS_REG_KEY             "Phasor21"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     AFX_IDS_APP_TITLE       "Phasor"
     AFX_IDS_IDLEMESSAGE     "For Help, press F1"
     AFX_IDS_HELPMODEMESSAGE "Select an object on which to get Help"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_INDICATOR_EXT        "EXT"
     ID_INDICATOR_CAPS       "CAP"
@@ -1802,7 +1800,7 @@ BEGIN
     ID_INDICATOR_REC        "REC"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_FILE_NEW             "Create a new document\nNew"
     ID_FILE_OPEN            "Open an existing document\nOpen"
@@ -1815,7 +1813,7 @@ BEGIN
     ID_FILE_PRINT_PREVIEW   "Display full pages\nPrint Preview"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_VIEW_VIEW1           "Switch to Data View\nData View"
     ID_VIEW_VIEW2           "Switch to Pattern Plot for Mode 1\nPattern Plot Mode 1"
@@ -1827,7 +1825,7 @@ BEGIN
     ID_VIEW_VIEW5           "Switch to Schematic\nSchematic Plot"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
     ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
@@ -1838,7 +1836,7 @@ BEGIN
     ID_HELP                 "Display help for current task or command\nHelp"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_FILE_MRU_FILE1       "Open this document"
     ID_FILE_MRU_FILE2       "Open this document"
@@ -1858,18 +1856,18 @@ BEGIN
     ID_FILE_MRU_FILE16      "Open this document"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
     ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_EDIT_CLEAR           "Erase the selection\nErase"
     ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
@@ -1884,13 +1882,13 @@ BEGIN
     ID_EDIT_REDO            "Redo the previously undone action\nRedo"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
     ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     AFX_IDS_SCSIZE          "Change the window size"
     AFX_IDS_SCMOVE          "Change the window position"
@@ -1901,18 +1899,18 @@ BEGIN
     AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     AFX_IDS_SCRESTORE       "Restore the window to normal size"
     AFX_IDS_SCTASKLIST      "Activate Task List"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     AFX_IDS_PREVIEW_CLOSE   "Close print preview mode\nCancel Preview"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     IDS_PROPSHT_CAPTION1    "Phasor Professional 2.1.1 Properties"
     IDS_REG_SIDEBAND        "SideBand"
@@ -1922,7 +1920,7 @@ BEGIN
     IDS_REG_CPB             "CommonPointBridge"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     IDS_REG_CPTEE           "CommonPointTee"
     IDS_REG_IMPEDVARIATION  "ImpedVariation"
@@ -1938,19 +1936,19 @@ BEGIN
     IDS_REG_CORPID          "CorpId"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     IDS_REG_SAMPLING        "Sampling"
 END
 
-STRINGTABLE 
+STRINGTABLE
 BEGIN
     ID_WCAP                 "Save WCAP Analysis Files"
     ID_SAVE_METAFILE        "Save Current drawing to a windows Metafile"
     ID_FILE_IMPORTPP2       "Import a Phasor saved with the previous version."
 END
 
-#endif    // English (U.S.) resources
+#endif    // English (United States) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

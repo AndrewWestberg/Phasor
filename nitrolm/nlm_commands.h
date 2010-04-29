@@ -891,11 +891,9 @@ EXPFUNC int EXTFUNC purgeUser(const char *email);
 EXPFUNC int EXTFUNC resetPassword(const char *email, const char *market_source);
 
 /**
- * This method initializes the Nitro-LM environment and optionally disables the background process responsible for AutoRenew
- * and asynchronous variable logging
- * @param disableBackgroundProcessing if TRUE, disables any background thread processing
+ * This method starts a background responsible for AutoRenew and and asynchronous variable logging.  If not called, then processing happens in the main thread.
  */
-EXPFUNC void EXTFUNC initializeNitroLM(BOOL disableBackgroundProcessing);
+EXPFUNC void EXTFUNC enableBackgroundProcessing();
 
 /**
  * Verify that the requested application is allowed to be run remotely (used for Nitromation applications only).  To be valid, 
