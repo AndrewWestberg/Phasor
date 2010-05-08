@@ -321,15 +321,18 @@ int CPhasorApp::DoNitroLMLogin(const char *message)
 		//we have a valid license.  try to push it out another 365 days
 		ret = renewLicense(PHASOR_PRODUCT, PHASOR_VERSION, 365);
 
-        if(ret == RESPONSE_OK)
+        if(ret == RESPONSE_OK || ret == RESPONSE_NO_CONNECT)
         {
 		    LicenseData *ld = getLicenseInfo(PHASOR_PRODUCT);
 		    if(ld->daysleft < 20)
 		    {
-			    AfxMessageBox("You have less than 20 days remaining on this license.\nContact tech support to extend your license.", MB_ICONEXCLAMATION | MB_OK);
+			    AfxMessageBox("You have less than 20 days remaining on this license.\nContact tech support to extend your license.\nsupport@westbergconsulting.com", MB_ICONEXCLAMATION | MB_OK);
 		    }
 		    ld = freeLicenseInfo(ld);
         }
+
+        //we know validate succeeded above, so make sure we're still ok regardless of what happened with renewLicense
+        ret = RESPONSE_OK;
 	}
 
 	//recurse until we get either a valid signon or a cancel
