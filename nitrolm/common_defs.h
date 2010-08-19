@@ -74,6 +74,7 @@ typedef int BOOL;
 #define VAL_PROXY1      "12"
 #define VAL_PROXY2      "13"
 #define VAL_PROXY3      "14"
+#define VAL_PROXY4      "15"
 #define VAL_MESSAGES    "messages"
 #define VAL_PARENTS		"narration"
 #define VAL_CHILDREN	"atherton"

@@ -254,6 +254,7 @@ EXPFUNC int EXTFUNC readUsageCounter(const char *product);
  *      char *product -- the product code
  *		char *version -- the application version
  *		BOOL serveronly -- only release on the server-side
+ *      BOOL forceImmediate -- immediately release a checkout license instead of scheduling for midnight UTC
  *
  * Returns:
  *      RESPONSE_RELEASED if the release was successful.  Returns some other
@@ -491,6 +492,7 @@ EXPFUNC int EXTFUNC refreshLicense(const char *product, const char *version);
 EXPFUNC void EXTFUNC setProxy(const char *host, int port, const char *user, const char *pwd);
 EXPFUNC void EXTFUNC clearProxy();
 EXPFUNC void EXTFUNC enableProxy(BOOL enable);
+EXPFUNC void EXTFUNC setNonProxyHosts(const char *nonProxyHosts);
 
 /*
  * getMessages(char *email, char *version, int days, LPMESSAGELIST outMsgs)

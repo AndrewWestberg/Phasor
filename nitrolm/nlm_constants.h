@@ -18,7 +18,7 @@
 #define NLV_ENC_VARS                57
 
 // TODO: make separate request and response versions?
-#define NITROLICENSE_HTTPVERSION 33 // http protocol version (client to server)
+#define NITROLICENSE_HTTPVERSION 34 // http protocol version (client to server)
 // indicates that this version is incompatible with any prior version
 #define NLHV_LAST_BREAK 4
 // version when market_source was added to license requests
@@ -86,6 +86,8 @@
 #define NLHV_BUNDLES 33
 // version when the return from REQUEST_KEY becomes encrypted
 #define NLHV_ENCRYPT_GETKEY 33
+// version when you're allowed to force the immediate release of a checkout license
+#define NLHV_FORCE_RELEASE 34
 
 
 #define NITROLICENSE_HTTPVERSION_RETURN 1 // http protocol version (server to client)
