@@ -554,7 +554,7 @@ void CDataView::DrawView1(CPhasorDoc *pDoc)
 								fprintf(f, "</table></p>\n");
 						}
 					}//end if pshifter is designed
-					if(pDoc->ACUDesigned[j][i])
+					if(pDoc->ACUDesigned[j][i] && pDoc->m_Phasor.FieldRatio[j][i]!=0)
 					{
 						fprintf(f, "<p><table>\n");
 						fprintf(f, "<tr><th colspan=4>ACU - Tower %d - %s</th></tr>\n", i, pDoc->m_Phasor.ModeName[j]);

@@ -7,7 +7,7 @@ Source: parts.dat; DestDir: {app}
 Source: parts_h.dat; DestDir: {app}
 [Setup]
 MinVersion=0,5.0.2195
-AppCopyright=Westberg Consulting 1999-2010
+AppCopyright=Westberg Consulting 1999-2011
 AppName=Phasor Professional
 AppVerName=Phasor Professional 2.1.1
 LicenseFile=C:\Development\WestbergConsulting\Projects\Phasor\legal\license.txt
@@ -29,7 +29,7 @@ VersionInfoVersion=2.1.1
 VersionInfoCompany=Westberg Consulting
 VersionInfoDescription=Phasor Professional Install
 VersionInfoTextVersion=2.1.1
-VersionInfoCopyright=Westberg Consulting 1999-2010
+VersionInfoCopyright=Westberg Consulting 1999-2011
 Compression=lzma/ultra
 WizardImageFile=compiler:wizmodernimage-IS.bmp
 WizardSmallImageFile=compiler:wizmodernsmallimage-IS.bmp

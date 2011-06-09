@@ -1856,6 +1856,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[3][1]/m_Phasor.DriveImpedance[3][1].getre()));
                 }
 			}
+			else
+			{
+				ACUDesigned[1][1]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		
@@ -1983,6 +1987,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[3][2].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[3][2]/m_Phasor.DriveImpedance[3][2].getre()));
                 }
+			}
+			else
+			{
+				ACUDesigned[1][2]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -2112,6 +2120,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[3][3]/m_Phasor.DriveImpedance[3][3].getre()));
                 }
 			}
+			else
+			{
+				ACUDesigned[1][3]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -2239,6 +2251,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[3][4].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[3][4]/m_Phasor.DriveImpedance[3][4].getre()));
                 }
+			}
+			else
+			{
+				ACUDesigned[1][4]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -2368,6 +2384,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[3][5]/m_Phasor.DriveImpedance[3][5].getre()));
                 }
 			}
+			else
+			{
+				ACUDesigned[1][5]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -2495,6 +2515,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[3][6].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[3][6]/m_Phasor.DriveImpedance[3][6].getre()));
                 }
+			}
+			else
+			{
+				ACUDesigned[1][6]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -2624,6 +2648,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[3][7]/m_Phasor.DriveImpedance[3][7].getre()));
                 }
 			}
+			else
+			{
+				ACUDesigned[1][7]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -2752,6 +2780,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[3][8]/m_Phasor.DriveImpedance[3][8].getre()));
                 }
 			}
+			else
+			{
+				ACUDesigned[1][8]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		case 31:
@@ -2870,6 +2902,10 @@ double omega;
                     }                    
                 }
 			}
+			else
+			{
+				ACUDesigned[2][1]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		
@@ -2976,6 +3012,10 @@ double omega;
 					        sqrt(m_Phasor.TowerPower[3][2]/m_Phasor.DriveImpedance[3][2].getre()));
                     }                    
                 }
+			}
+			else
+			{
+				ACUDesigned[2][2]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -3084,6 +3124,10 @@ double omega;
                     }                    
                 }
 			}
+			else
+			{
+				ACUDesigned[2][3]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -3190,6 +3234,10 @@ double omega;
 					        sqrt(m_Phasor.TowerPower[3][4]/m_Phasor.DriveImpedance[3][4].getre()));
                     }                    
                 }
+			}
+			else
+			{
+				ACUDesigned[2][4]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -3298,6 +3346,10 @@ double omega;
                     }                    
                 }
 			}
+			else
+			{
+				ACUDesigned[2][5]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -3404,6 +3456,10 @@ double omega;
 					        sqrt(m_Phasor.TowerPower[3][6]/m_Phasor.DriveImpedance[3][6].getre()));
                     }                    
                 }
+			}
+			else
+			{
+				ACUDesigned[2][6]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -3512,6 +3568,10 @@ double omega;
                     }                    
                 }
 			}
+			else
+			{
+				ACUDesigned[2][7]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -3619,6 +3679,10 @@ double omega;
                     }                    
                 }
 			}
+			else
+			{
+				ACUDesigned[2][8]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -3710,6 +3774,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[2][1]/m_Phasor.DriveImpedance[2][1].getre()));
 			    }
 			}
+			else
+			{
+				ACUDesigned[3][1]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 		
@@ -3787,6 +3855,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[2][2].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[2][2]/m_Phasor.DriveImpedance[2][2].getre()));
 			    }
+			}
+			else
+			{
+				ACUDesigned[3][2]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -3866,6 +3938,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[2][3]/m_Phasor.DriveImpedance[2][3].getre()));
 			    }
 			}
+			else
+			{
+				ACUDesigned[3][3]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -3943,6 +4019,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[2][4].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[2][4]/m_Phasor.DriveImpedance[2][4].getre()));
 			    }
+			}
+			else
+			{
+				ACUDesigned[3][4]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -4022,6 +4102,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[2][5]/m_Phasor.DriveImpedance[2][5].getre()));
 			    }
 			}
+			else
+			{
+				ACUDesigned[3][5]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -4099,6 +4183,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[2][6].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[2][6]/m_Phasor.DriveImpedance[2][6].getre()));
 			    }
+			}
+			else
+			{
+				ACUDesigned[3][6]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
@@ -4178,6 +4266,10 @@ double omega;
 					    sqrt(m_Phasor.TowerPower[2][7]/m_Phasor.DriveImpedance[2][7].getre()));
 			    }
 			}
+			else
+			{
+				ACUDesigned[3][7]=FALSE;
+			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
 
@@ -4255,6 +4347,10 @@ double omega;
 				    RealizeTowerCoil(1.5*-m_Phasor.DriveImpedance[2][8].getim()/omega,
 					    sqrt(m_Phasor.TowerPower[2][8]/m_Phasor.DriveImpedance[2][8].getre()));
 			    }
+			}
+			else
+			{
+				ACUDesigned[3][8]=FALSE;
 			}
 			position+=i; UpdateAllViews(NULL);
 			break;	
