@@ -491,6 +491,7 @@ void CPhasorApp::OnHelpCheckforupdates()
 
 void CPhasorApp::CheckForUpdates(bool trayOnly)
 {
+#ifdef NDEBUG
 	STARTUPINFO si;
     PROCESS_INFORMATION pi;
 
@@ -543,6 +544,7 @@ void CPhasorApp::CheckForUpdates(bool trayOnly)
     // Close process and thread handles. 
     CloseHandle( pi.hProcess );
     CloseHandle( pi.hThread );
+#endif
 }
 
 CView* CPhasorApp::SwitchView( UINT nIndex )

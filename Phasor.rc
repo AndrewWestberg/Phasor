@@ -68,6 +68,13 @@ IDR_MAINFRAME           ICON                    "res\\Phasor.ico"
 IDR_PHASORTYPE          ICON                    "res\\PhasorDoc.ico"
 IDI_FLAG                ICON                    "res\\icon1.ico"
 
+//////////////////////////////////////////////////////////////////////////////
+//
+// Cursor
+//
+
+IDC_ZOOMCURSOR          CURSOR  DISCARDABLE     "res\\zoomcurs.cur"
+
 /////////////////////////////////////////////////////////////////////////////
 //
 // Bitmap
@@ -99,6 +106,10 @@ BEGIN
     BUTTON      ID_VIEW_VIEW3
     BUTTON      ID_VIEW_VIEW4
     BUTTON      ID_VIEW_VIEW5
+	SEPARATOR
+	BUTTON		ID_VIEW_ZOOMIN
+	BUTTON		ID_VIEW_ZOOMOUT
+	BUTTON		ID_VIEW_ZOOMFULL
     SEPARATOR
     BUTTON      ID_DO_WIZARD
     SEPARATOR

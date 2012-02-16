@@ -9,7 +9,9 @@
 #pragma once
 #endif // _MSC_VER >= 1000
 
-class CPhasorView : public CScrollView
+#include "ZoomView.h"
+
+class CPhasorView : public CZoomView
 {
 public:
 	CPhasorView();
@@ -52,6 +54,11 @@ protected:
 	//{{AFX_MSG(CPhasorView)
 	afx_msg void OnEditCopy();
 	afx_msg void OnSaveMetafile();
+	afx_msg void OnViewZoomin();
+	afx_msg void OnViewZoomout();
+	afx_msg void OnViewZoomfull();
+	afx_msg void OnUpdateViewZoomin(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateViewZoomout(CCmdUI* pCmdUI);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 private:

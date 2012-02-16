@@ -488,6 +488,7 @@
 #define IDC_EDIT_USER                   1367
 #define IDC_EDIT4                       1368
 #define IDC_EDIT_PASS                   1368
+#define IDC_ZOOMCURSOR					1369
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -503,6 +504,9 @@
 #define ID_FILE_RELEASELICENSE          32790
 #define ID_HELP_CONTACTSUPPORT          32791
 #define ID_HELP_CHECKFORUPDATES         32792
+#define ID_VIEW_ZOOMIN					31793
+#define ID_VIEW_ZOOMOUT					31794
+#define ID_VIEW_ZOOMFULL				31795
 
 // Next default values for new objects
 // 
@@ -510,8 +514,8 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        166
-#define _APS_NEXT_COMMAND_VALUE         32793
-#define _APS_NEXT_CONTROL_VALUE         1369
+#define _APS_NEXT_COMMAND_VALUE         32796
+#define _APS_NEXT_CONTROL_VALUE         1370
 #define _APS_NEXT_SYMED_VALUE           119
 #endif
 #endif

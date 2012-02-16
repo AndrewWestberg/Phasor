@@ -111,6 +111,9 @@
     <ClCompile Include="SupportDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ZoomView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Phasor.rc">
@@ -222,6 +225,9 @@
     </ClInclude>
     <ClInclude Include="nitrolm\nlm_errors.h">
       <Filter>Header Files\nitrolm</Filter>
+    </ClInclude>
+    <ClInclude Include="ZoomView.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

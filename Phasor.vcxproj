@@ -346,6 +346,7 @@ copy .\parts_h.dat .\Debug
       <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</BrowseInformation>
     </ClCompile>
     <ClCompile Include="SupportDialog.cpp" />
+    <ClCompile Include="ZoomView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Phasor.rc" />
@@ -386,6 +387,7 @@ copy .\parts_h.dat .\Debug
     <ClInclude Include="nitrolm\nlm_commands.h" />
     <ClInclude Include="nitrolm\nlm_constants.h" />
     <ClInclude Include="nitrolm\nlm_errors.h" />
+    <ClInclude Include="ZoomView.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="res\icon1.ico" />
