@@ -124,6 +124,9 @@
 #define REQUEST_EXTEND_PRODUCT		29
 #define REQUEST_CONNTEST			99
 
+#define REQUEST_CONFIRM				990
+#define REQUEST_SURVEY				991
+
 #define DEMO_INUSE          'U'
 #define DEMO_RENEW          'R'
 #define DEMO_APPROVED       'A'

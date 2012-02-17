@@ -15,12 +15,20 @@
 #define EXPFUNC
 #elif defined(__GNUC__)
 #define EXTFUNC
+#ifdef __cplusplus
 #define EXPFUNC	    extern "C"
+#else
+#define EXPFUNC
+#endif
 #else
 #define EXTFUNC __stdcall
 
 #ifdef NITROLM_DLL_EXPORTS
+#ifdef __cplusplus
 #define EXPFUNC     extern "C"
+#else
+#define EXPFUNC 
+#endif
 #else
 #define EXPFUNC     extern "C" __declspec(dllimport)
 #endif

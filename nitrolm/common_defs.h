@@ -9,7 +9,14 @@
 
 //common types
 #ifdef _WIN32
-#define NULL				0
+/* Define NULL pointer value */
+#ifndef NULL
+#ifdef __cplusplus
+#define NULL    0
+#else
+#define NULL    ((void *)0)
+#endif
+#endif
 #endif
 
 #ifdef __GNUC__
@@ -20,6 +27,7 @@
 typedef unsigned char		BYTE;
 #ifdef _WIN32
 typedef __int64				JLONG;
+#define strtok_r(s,d,p) strtok_s(s,d,p)
 #elif defined(__GNUC__)
 typedef long long			JLONG;
 #endif
@@ -54,6 +62,8 @@ typedef int BOOL;
 #define LV_PRODUCT    "product"
 #define LV_LOCKTYPE   "locktype"
 #define LV_EXPIRES    "expires"
+#define LV_DAYSLEFT   "daysleft"
+#define LV_HOURSLEFT  "hoursleft"
 #define LV_CUSTOM     "custom_vals"
 
 #define ROOT_KEY        "Software/JavaSoft/Prefs/com/simplifiedlogic/nitrolicense"
@@ -80,5 +90,6 @@ typedef int BOOL;
 #define VAL_CHILDREN	"atherton"
 #define VAL_ALPHA9		"vegas_baby"
 #define VAL_QUEUE		"smashing"
+#define VAL_DBLOCATION	"urinal_midget"
 
 #define MAX_VALUE_LENGTH    8192
