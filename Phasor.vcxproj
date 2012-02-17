@@ -346,7 +346,6 @@ copy .\parts_h.dat .\Debug
       <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</BrowseInformation>
     </ClCompile>
     <ClCompile Include="SupportDialog.cpp" />
-    <ClCompile Include="TrueColorToolBar.cpp" />
     <ClCompile Include="ZoomView.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -388,7 +387,6 @@ copy .\parts_h.dat .\Debug
     <ClInclude Include="nitrolm\nlm_commands.h" />
     <ClInclude Include="nitrolm\nlm_constants.h" />
     <ClInclude Include="nitrolm\nlm_errors.h" />
-    <ClInclude Include="TrueColorToolBar.h" />
     <ClInclude Include="ZoomView.h" />
   </ItemGroup>
   <ItemGroup>

@@ -114,9 +114,6 @@
     <ClCompile Include="ZoomView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="TrueColorToolBar.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Phasor.rc">
@@ -230,9 +227,6 @@
       <Filter>Header Files\nitrolm</Filter>
     </ClInclude>
     <ClInclude Include="ZoomView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TrueColorToolBar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
