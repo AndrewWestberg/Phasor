@@ -90,30 +90,30 @@ IDB_SPLASH              BITMAP                  "setup.bmp"
 
 IDR_MAINFRAME TOOLBAR 17, 18
 BEGIN
-	BUTTON	ID_FILE_NEW
-	BUTTON	ID_FILE_OPEN
-	BUTTON	ID_FILE_SAVE
-	SEPARATOR
-	BUTTON	ID_FILE_PRINT
-	SEPARATOR
-	BUTTON	ID_EDIT_CUT
-	BUTTON	ID_EDIT_COPY
-	BUTTON	ID_EDIT_PASTE
-	SEPARATOR
-	BUTTON	ID_VIEW_VIEW1
-	BUTTON	ID_VIEW_VIEW6
-	BUTTON	ID_VIEW_VIEW2
-	BUTTON	ID_VIEW_VIEW3
-	BUTTON	ID_VIEW_VIEW4
-	BUTTON	ID_VIEW_VIEW5
-	SEPARATOR
-	BUTTON	ID_VIEW_ZOOMIN
-	BUTTON	ID_VIEW_ZOOMOUT
-	BUTTON	ID_VIEW_ZOOMFULL
-	SEPARATOR
-	BUTTON	ID_DO_WIZARD
-	SEPARATOR
-	BUTTON	ID_APP_ABOUT
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_FILE_SAVE
+    SEPARATOR
+    BUTTON      ID_FILE_PRINT
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      ID_VIEW_VIEW1
+    BUTTON      ID_VIEW_VIEW6
+    BUTTON      ID_VIEW_VIEW2
+    BUTTON      ID_VIEW_VIEW3
+    BUTTON      ID_VIEW_VIEW4
+    BUTTON      ID_VIEW_VIEW5
+    SEPARATOR
+    BUTTON      ID_VIEW_ZOOMIN
+    BUTTON      ID_VIEW_ZOOMOUT
+    BUTTON      ID_VIEW_ZOOMFULL
+    SEPARATOR
+    BUTTON      ID_DO_WIZARD
+    SEPARATOR
+    BUTTON      ID_APP_ABOUT
 END
 
 
@@ -223,8 +223,8 @@ CAPTION "About Phasor"
 FONT 8, "Microsoft Sans Serif", 0, 0, 0x1
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
-    LTEXT           "Phasor Professional 2.1.1.16",IDC_STATIC,40,10,119,8,SS_NOPREFIX
-    LTEXT           "Copyright © 1998-2010",IDC_STATIC,40,25,119,8
+    LTEXT           "Phasor Professional 2.1.1.17",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "Copyright © 1998-2012",IDC_STATIC,40,25,119,8
     DEFPUSHBUTTON   "OK",IDOK,178,7,32,14,WS_GROUP
     LTEXT           "",IDC_STATIC_FOR_HARRIS,40,17,119,8
 END
@@ -1065,8 +1065,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,1,1,16
- PRODUCTVERSION 2,1,1,16
+ FILEVERSION 2,1,1,17
+ PRODUCTVERSION 2,1,1,17
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1083,12 +1083,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Westberg Consulting"
             VALUE "FileDescription", "Phasor Professional"
-            VALUE "FileVersion", "2.1.1.16"
+            VALUE "FileVersion", "2.1.1.17"
             VALUE "InternalName", "Phasor"
-            VALUE "LegalCopyright", "Copyright © 1998-2010"
+            VALUE "LegalCopyright", "Copyright © 1998-2012"
             VALUE "OriginalFilename", "Phasor.EXE"
             VALUE "ProductName", "Phasor Application"
-            VALUE "ProductVersion", "2.1.1.16"
+            VALUE "ProductVersion", "2.1.1.17"
         END
     END
     BLOCK "VarFileInfo"
@@ -1830,13 +1830,17 @@ BEGIN
     ID_VIEW_VIEW2           "Switch to Pattern Plot for Mode 1\nPattern Plot Mode 1"
     ID_VIEW_VIEW3           "Switch to Pattern Plot for Mode 2\nPattern Plot Mode 2"
     ID_VIEW_VIEW4           "Switch to Pattern Plot for Mode 3\nPattern Plot Mode 3"
-	ID_VIEW_ZOOMIN			"Zoom In\nZoom In"
-	ID_VIEW_ZOOMOUT			"Zoom Out\nZoom Out"
-	ID_VIEW_ZOOMFULL		"Zoom to Fit\nZoom to Fit"
     ID_DO_WIZARD            "Start Design Wizard\nDesign Wizard (Ctrl + W)"
     ID_PROPERTIES           "Edit Global Phasor Professional Properties"
     ID_VIEW_VIEW6           "Switch to  Bill of Materials View\nBill of Materials"
     ID_VIEW_VIEW5           "Switch to Schematic\nSchematic Plot"
+END
+
+STRINGTABLE
+BEGIN
+    ID_VIEW_ZOOMIN          "Zoom In\nZoom In"
+    ID_VIEW_ZOOMOUT         "Zoom Out\nZoom Out"
+    ID_VIEW_ZOOMFULL        "Zoom to Fit\nZoom to Fit"
 END
 
 STRINGTABLE
