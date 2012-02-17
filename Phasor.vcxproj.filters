@@ -114,6 +114,9 @@
     <ClCompile Include="ZoomView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="TrueColorToolBar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Phasor.rc">
@@ -229,6 +232,9 @@
     <ClInclude Include="ZoomView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TrueColorToolBar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="res\icon1.ico">
@@ -331,5 +337,8 @@
       <Filter>Help Files</Filter>
     </None>
     <None Include="ReadMe.txt" />
+    <None Include="res\zoomcurs.cur">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
 </Project>
