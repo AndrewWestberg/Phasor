@@ -114,6 +114,7 @@ void CPhasorView::OnDraw(CDC* pDC)
 
 	Graphics g(pDC->m_hDC);
 	g.SetSmoothingMode(SmoothingModeAntiAlias);
+	g.SetPageUnit(UnitPixel);
 
 	pOldFont=pDC->SelectObject(myFont); //select font;
 	switch(pDoc->m_currentView)
