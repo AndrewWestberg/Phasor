@@ -7,3 +7,4 @@ glob:Phasor.sdf
 syntax: glob
 Phasor.opensdf
 ipch
+ReleaseHarris*
