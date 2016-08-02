@@ -9,9 +9,6 @@
       <UniqueIdentifier>{1b259591-0850-4e63-923b-122dcbc78520}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl</Extensions>
     </Filter>
-    <Filter Include="Header Files\nitrolm">
-      <UniqueIdentifier>{c3ac193e-95b8-4a23-b690-002ff1dc8342}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{b3060c86-9c0b-4d2b-b2ac-b59334bf7ef8}</UniqueIdentifier>
       <Extensions>ico;cur;bmp;dlg;rc2;rct;bin;cnt;rtf;gif;jpg;jpeg;jpe</Extensions>
@@ -66,9 +63,6 @@
     <ClCompile Include="DialogZeroDegPhaseDesign.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="LoginDialog.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="MainFrm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -96,9 +90,6 @@
     <ClCompile Include="ProxyDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="RegisterDialog.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="setdpi.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -106,9 +97,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StdAfx.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="SupportDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ZoomView.cpp">
@@ -169,9 +157,6 @@
     <ClInclude Include="DialogZeroDegPhaseDesign.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="LoginDialog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="MainFrm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -199,9 +184,6 @@
     <ClInclude Include="ProxyDialog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="RegisterDialog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -213,18 +195,6 @@
     </ClInclude>
     <ClInclude Include="StdAfx.h">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SupportDialog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="nitrolm\nlm_commands.h">
-      <Filter>Header Files\nitrolm</Filter>
-    </ClInclude>
-    <ClInclude Include="nitrolm\nlm_constants.h">
-      <Filter>Header Files\nitrolm</Filter>
-    </ClInclude>
-    <ClInclude Include="nitrolm\nlm_errors.h">
-      <Filter>Header Files\nitrolm</Filter>
     </ClInclude>
     <ClInclude Include="ZoomView.h">
       <Filter>Header Files</Filter>

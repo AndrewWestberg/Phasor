@@ -1,13 +1,12 @@
 [Files]
 Source: C:\Development\WestbergConsulting\Projects\Phasor\Release\Phasor.exe; DestDir: {app}
-Source: nitrolm\nitrolm.dll; DestDir: {app}
 Source: PhasorProfessional\UpdateClient\PhasorProfessionalUpdate.exe; DestDir: {app}
 Source: help\Phasor.chm; DestDir: {app}
 Source: parts.dat; DestDir: {app}
 Source: parts_h.dat; DestDir: {app}
 [Setup]
 MinVersion=0,5.0.2195
-AppCopyright=Westberg Consulting 1999-2012
+AppCopyright=Westberg Consulting 1999-2015
 AppName=Phasor Professional
 AppVerName=Phasor Professional 2.1.1
 LicenseFile=C:\Development\WestbergConsulting\Projects\Phasor\legal\license.txt
@@ -29,7 +28,7 @@ VersionInfoVersion=2.1.1
 VersionInfoCompany=Westberg Consulting
 VersionInfoDescription=Phasor Professional Install
 VersionInfoTextVersion=2.1.1
-VersionInfoCopyright=Westberg Consulting 1999-2012
+VersionInfoCopyright=Westberg Consulting 1999-2015
 Compression=lzma/Ultra
 WizardImageFile=compiler:wizmodernimage-IS.bmp
 WizardSmallImageFile=compiler:wizmodernsmallimage-IS.bmp

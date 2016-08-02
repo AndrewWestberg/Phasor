@@ -44,9 +44,6 @@ public:
 	DECLARE_MESSAGE_MAP()
 	afx_msg void OnFileImportpp2();
 
-private:
-	int DoNitroLMLogin(const char *message=NULL);
-
 protected:
     CView * m_pViews[NUMVIEWS];
     // Index to current view
@@ -54,8 +51,6 @@ protected:
 
 public:
 	virtual int ExitInstance();
-	afx_msg void OnFileReleaselicense();
-	afx_msg void OnHelpContactsupport();
 	afx_msg void OnHelpCheckforupdates();
 private:
 	void CheckForUpdates(bool trayOnly);

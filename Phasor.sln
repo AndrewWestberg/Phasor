@@ -1,17 +1,23 @@
 Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual C++ Express 2010
+# Visual Studio 2010
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Phasor", "Phasor.vcxproj", "{FECAF612-A436-4907-BBF1-0079317887E1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
+		DebugHarris|Win32 = DebugHarris|Win32
 		Release|Win32 = Release|Win32
+		ReleaseHarris|Win32 = ReleaseHarris|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{FECAF612-A436-4907-BBF1-0079317887E1}.Debug|Win32.ActiveCfg = Debug|Win32
 		{FECAF612-A436-4907-BBF1-0079317887E1}.Debug|Win32.Build.0 = Debug|Win32
+		{FECAF612-A436-4907-BBF1-0079317887E1}.DebugHarris|Win32.ActiveCfg = DebugHarris|Win32
+		{FECAF612-A436-4907-BBF1-0079317887E1}.DebugHarris|Win32.Build.0 = DebugHarris|Win32
 		{FECAF612-A436-4907-BBF1-0079317887E1}.Release|Win32.ActiveCfg = Release|Win32
 		{FECAF612-A436-4907-BBF1-0079317887E1}.Release|Win32.Build.0 = Release|Win32
+		{FECAF612-A436-4907-BBF1-0079317887E1}.ReleaseHarris|Win32.ActiveCfg = ReleaseHarris|Win32
+		{FECAF612-A436-4907-BBF1-0079317887E1}.ReleaseHarris|Win32.Build.0 = ReleaseHarris|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

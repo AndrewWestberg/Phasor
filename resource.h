@@ -45,9 +45,7 @@
 #define IDS_REG_SAMPLING                160
 #define IDD_DIALOG_ANALYSISFREQ         160
 #define IDD_DIALOG_TLINE_ADJUSTMENT     161
-#define IDD_DIALOG_LOGIN                162
 #define IDD_DIALOG_REGISTER             163
-#define IDD_DIALOG_SUPPORT              164
 #define IDD_DIALOG_PROXY                165
 #define IDC_EDIT_CALL                   1000
 #define IDC_EDIT_TOWERS                 1001
@@ -127,7 +125,6 @@
 #define IDC_EDIT_PHASE8                 1084
 #define IDC_TOWERS                      1085
 #define IDC_CHECK1                      1086
-#define IDC_CHECK_FORGOT                1086
 #define IDC_CHECK2                      1087
 #define IDC_CHECK1_1                    1087
 #define IDC_CHECK3                      1088
@@ -456,28 +453,20 @@
 #define IDC_MODEA                       1348
 #define IDC_MODEB                       1349
 #define IDC_EDIT_ANALYSIS_FREQ          1350
-#define IDC_BUTTON_REGISTER             1351
 #define IDC_EDIT_TLINE_PHASE1           1352
 #define IDC_EDIT_EMAIL                  1352
 #define IDC_EDIT_TLINE_PHASE2           1353
 #define IDC_STATIC_ANALYSIS_FREQ        1353
-#define IDC_EDIT_PASSWORD               1353
 #define IDC_EDIT_LASTNAME               1353
 #define IDC_EDIT_TLINE_PHASE3           1354
-#define IDC_EDIT_CORPID                 1354
 #define IDC_EDIT_FIRSTNAME              1354
-#define IDC_STATIC_ERROR                1355
 #define IDC_EDIT_PWD                    1355
 #define IDC_EDIT_PHONE                  1356
 #define IDC_EDIT_ADDRESS2               1357
-#define IDC_EDIT_SUBJECT                1357
 #define IDC_EDIT_ADDRESS1               1358
-#define IDC_EDIT_MESSAGE                1358
 #define IDC_EDIT_CITY                   1359
-#define IDC_BUTTON_SEND                 1359
 #define IDC_EDIT_ZIP                    1360
 #define IDC_BUTTON1                     1360
-#define IDC_BUTTON_PROXY                1360
 #define IDC_BUTTON_CLEAR                1360
 #define IDC_EDIT_STATE                  1361
 #define IDC_EDIT_COMPANY                1362
@@ -488,7 +477,10 @@
 #define IDC_EDIT_USER                   1367
 #define IDC_EDIT4                       1368
 #define IDC_EDIT_PASS                   1368
-#define IDC_ZOOMCURSOR					1369
+#define IDC_ZOOMCURSOR                  1369
+#define ID_VIEW_ZOOMIN                  31793
+#define ID_VIEW_ZOOMOUT                 31794
+#define ID_VIEW_ZOOMFULL                31795
 #define ID_VIEW_VIEW1                   32771
 #define ID_VIEW_VIEW2                   32772
 #define ID_VIEW_VIEW3                   32773
@@ -501,13 +493,7 @@
 #define ID_PLIST                        32785
 #define ID_SAVE_METAFILE                32786
 #define ID_FILE_IMPORTPP2               32787
-#define ID_FILE_RELEASELICENSE          32790
-#define ID_HELP_CONTACTSUPPORT          32791
 #define ID_HELP_CHECKFORUPDATES         32792
-#define ID_VIEW_ZOOMIN					31793
-#define ID_VIEW_ZOOMOUT					31794
-#define ID_VIEW_ZOOMFULL				31795
-
 
 // Next default values for new objects
 // 

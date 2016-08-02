@@ -26,12 +26,6 @@
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Developer Studio will insert additional declarations immediately before the previous line.
 
-#include <Softpub.h>
-#include <wincrypt.h>
-#include <wintrust.h>
-
-#include "nlm_commands.h"
-#include "nlm_constants.h"
 #include <afxhtml.h>
 
 #define PHASOR_PRODUCT "920ScqM1rKHUVKwm6EZ8"
