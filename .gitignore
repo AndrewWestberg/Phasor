@@ -1,0 +1,9 @@
+Debug/
+Release/
+Phasor.ncb
+Phasor.suo
+*.user
+Phasor.sdf
+Phasor.opensdf
+ipch/
+ReleaseHarris*
