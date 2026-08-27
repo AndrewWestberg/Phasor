@@ -51,7 +51,6 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="2"
-				AdditionalIncludeDirectories="./nitrolm"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS"
 				StringPooling="true"
 				RuntimeLibrary="0"
@@ -80,11 +79,10 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="gdiplus.lib htmlhelp.lib crypt32.lib wintrust.lib nitrolm.lib"
+				AdditionalDependencies="gdiplus.lib htmlhelp.lib crypt32.lib wintrust.lib"
 				OutputFile=".\Release/Phasor.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
-				AdditionalLibraryDirectories="./nitrolm"
 				EnableUAC="false"
 				ProgramDatabaseFile=".\Release/Phasor.pdb"
 				SubSystem="2"
@@ -112,7 +110,7 @@
 			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Release&#x0D;&#x0A;copy .\parts.dat .\Release&#x0D;&#x0A;copy .\parts_h.dat .\Release&#x0D;&#x0A;"
+				CommandLine="copy .\help\Phasor.chm .\Release&#x0D;&#x0A;copy .\parts.dat .\Release&#x0D;&#x0A;copy .\parts_h.dat .\Release&#x0D;&#x0A;"
 			/>
 		</Configuration>
 		<Configuration
@@ -149,7 +147,6 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="./nitrolm"
 				PreprocessorDefinitions="WIN32;_DEBUG;_WINDOWS"
 				MinimalRebuild="false"
 				BasicRuntimeChecks="3"
@@ -179,11 +176,10 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="gdiplus.lib htmlhelp.lib crypt32.lib wintrust.lib nitrolm.lib"
+				AdditionalDependencies="gdiplus.lib htmlhelp.lib crypt32.lib wintrust.lib"
 				OutputFile=".\Debug/Phasor.exe"
 				LinkIncremental="2"
 				SuppressStartupBanner="true"
-				AdditionalLibraryDirectories="./nitrolm"
 				GenerateDebugInformation="true"
 				ProgramDatabaseFile=".\Debug/Phasor.pdb"
 				SubSystem="2"
@@ -211,7 +207,7 @@
 			/>
 			<Tool
 				Name="VCPostBuildEventTool"
-				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\nitrolm\nitrolm.dll .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug&#x0D;&#x0A;copy .\parts_h.dat .\Debug&#x0D;&#x0A;"
+				CommandLine="copy .\help\Phasor.chm .\Debug&#x0D;&#x0A;copy .\parts.dat .\Debug&#x0D;&#x0A;copy .\parts_h.dat .\Debug&#x0D;&#x0A;"
 			/>
 		</Configuration>
 	</Configurations>
@@ -921,22 +917,6 @@
 				RelativePath=".\SupportDialog.h"
 				>
 			</File>
-			<Filter
-				Name="nitrolm"
-				>
-				<File
-					RelativePath=".\nitrolm\nlm_commands.h"
-					>
-				</File>
-				<File
-					RelativePath=".\nitrolm\nlm_constants.h"
-					>
-				</File>
-				<File
-					RelativePath=".\nitrolm\nlm_errors.h"
-					>
-				</File>
-			</Filter>
 		</Filter>
 		<Filter
 			Name="Resource Files"

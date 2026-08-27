@@ -97,7 +97,6 @@
     </Midl>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
-      <AdditionalIncludeDirectories>./nitrolm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -132,7 +131,6 @@
     </Link>
     <PostBuildEvent>
       <Command>copy .\help\Phasor.chm .\Release
-copy .\nitrolm\nitrolm.dll .\Release
 copy .\parts.dat .\Release
 copy .\parts_h.dat .\Release
 </Command>
@@ -150,7 +148,6 @@ copy .\parts_h.dat .\Release
     </Midl>
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
-      <AdditionalIncludeDirectories>./nitrolm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;HARRISBUILD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -185,7 +182,6 @@ copy .\parts_h.dat .\Release
     </Link>
     <PostBuildEvent>
       <Command>copy .\help\Phasor.chm .\Release
-copy .\nitrolm\nitrolm.dll .\Release
 copy .\parts.dat .\Release
 copy .\parts_h.dat .\Release
 </Command>
@@ -203,7 +199,6 @@ copy .\parts_h.dat .\Release
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>./nitrolm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -239,7 +234,6 @@ copy .\parts_h.dat .\Release
     </Link>
     <PostBuildEvent>
       <Command>copy .\help\Phasor.chm .\Debug
-copy .\nitrolm\nitrolm.dll .\Debug
 copy .\parts.dat .\Debug
 copy .\parts_h.dat .\Debug
 </Command>
@@ -257,7 +251,6 @@ copy .\parts_h.dat .\Debug
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>./nitrolm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;HARRISBUILD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -293,7 +286,6 @@ copy .\parts_h.dat .\Debug
     </Link>
     <PostBuildEvent>
       <Command>copy .\help\Phasor.chm .\Debug
-copy .\nitrolm\nitrolm.dll .\Debug
 copy .\parts.dat .\Debug
 copy .\parts_h.dat .\Debug
 </Command>
